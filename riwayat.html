@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1220">
+  <title>Riwayat data · MISTRAIL</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/nav.css">
+</head>
+<body data-page="riwayat">
+  <div class="shell" id="shell">
+    <div class="content">
+      <main id="main" class="main" tabindex="-1">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Data mentah</div>
+            <h1>Riwayat data</h1>
+            <p>Telusuri bacaan tiap 10 menit, lalu unduh sesuai filter untuk analisis dan laporan. Semua waktu dalam WIB.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn" type="button" id="btnCsv"><svg class="ico"><use href="#i-download"/></svg>Unduh CSV</button>
+            <button class="btn btn-primary" type="button" id="btnXlsx"><svg class="ico"><use href="#i-file"/></svg>Unduh Excel (.xlsx)</button>
+          </div>
+        </div>
+
+        <section class="card" aria-labelledby="fTitle">
+          <div class="card-head">
+            <div class="card-title-ico"><span class="ico-box"><svg class="ico"><use href="#i-filter"/></svg></span><h2 id="fTitle">Filter</h2></div>
+            <button class="link-btn" type="button" id="btnReset">Atur ulang</button>
+          </div>
+          <div class="card-body filters">
+            <fieldset class="field" style="border:0;padding:0;margin:0">
+              <legend class="label" style="font-size:.8rem;font-weight:600;color:var(--text-2);margin-bottom:8px">Node
+                <button class="link-btn xs" type="button" id="allNodes" style="margin-left:8px">Pilih semua</button>
+                <button class="link-btn xs" type="button" id="noNodes" style="margin-left:4px">Kosongkan</button>
+              </legend>
+              <div class="checks" id="fNodes"></div>
+            </fieldset>
+            <div class="filter-row">
+              <div class="field"><label for="fFrom">Dari</label><input class="input" type="datetime-local" id="fFrom"></div>
+              <div class="field"><label for="fTo">Sampai</label><input class="input" type="datetime-local" id="fTo"></div>
+              <div class="field">
+                <span class="label">Rentang cepat</span>
+                <div class="seg" role="group" aria-label="Rentang cepat" id="quick">
+                  <button type="button" data-h="6" aria-pressed="false">6 j</button>
+                  <button type="button" data-h="24" aria-pressed="true">24 j</button>
+                  <button type="button" data-h="72" aria-pressed="false">72 j</button>
+                  <button type="button" data-h="168" aria-pressed="false">7 hari</button>
+                </div>
+              </div>
+            </div>
+            <fieldset class="field" style="border:0;padding:0;margin:0">
+              <legend class="label" style="font-size:.8rem;font-weight:600;color:var(--text-2);margin-bottom:8px">Kelompok data</legend>
+              <div class="checks" id="fGroups"></div>
+            </fieldset>
+          </div>
+        </section>
+
+        <section class="card" style="margin-top:20px" aria-labelledby="sTitle">
+          <div class="card-head">
+            <div><h2 id="sTitle">Ringkasan cepat</h2><div class="sub" id="sSub">—</div></div>
+            <div class="field" style="min-width:220px">
+              <label for="fStat" class="sr-only">Kolom statistik</label>
+              <select class="input" id="fStat"></select>
+            </div>
+          </div>
+          <div class="card-body"><div class="stat-row" id="stats"></div></div>
+        </section>
+
+        <section class="card" style="margin-top:20px" aria-labelledby="tTitle">
+          <div class="card-head" style="padding-bottom:16px">
+            <div><h2 id="tTitle">Bacaan</h2><div class="sub" id="tSub">—</div></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data dense" id="tbl"><caption class="sr-only">Bacaan sensor sesuai filter</caption><thead></thead><tbody></tbody></table>
+          </div>
+          <div class="pager" id="pager"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/simulator.js"></script>
+  <script src="assets/js/guide-content.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages/riwayat.js"></script>
+</body>
+</html>

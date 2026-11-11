@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1220">
+  <title>Pengaturan ambang · MISTRAIL</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/nav.css">
+</head>
+<body data-page="pengaturan">
+  <div class="shell" id="shell">
+    <div class="content">
+      <main id="main" class="main" tabindex="-1">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Konfigurasi</div>
+            <h1>Pengaturan ambang</h1>
+            <p>Batas level bahaya dan ambang sirene yang dipakai sistem, dibaca dari dokumen <code>settings/thresholds</code>.</p>
+          </div>
+          <span class="chip"><svg class="ico"><use href="#i-lock"/></svg>Baca saja · fase 1</span>
+        </div>
+
+        <div class="notice notice-warn" style="margin-bottom:20px">
+          <svg class="ico"><use href="#i-alert"/></svg>
+          <span><b>Perhatian:</b> indeks dan ambang sirene dihitung di node dan gateway. Mengubah ambang di web <b>tidak otomatis</b> mengubah perilaku node atau sirene, kecuali ada mekanisme pengiriman pengaturan ke gateway/node.</span>
+        </div>
+
+        <div class="grid split-even">
+          <section class="card" aria-labelledby="lvT">
+            <div class="card-head"><div><h2 id="lvT">Batas level indeks</h2><div class="sub">Rentang 0–100 untuk keempat bahaya</div></div></div>
+            <div class="card-body">
+              <div id="scale" style="margin-bottom:18px"></div>
+              <div class="table-wrap" style="border:1px solid var(--border);border-radius:10px">
+                <table class="data"><thead><tr><th>Level</th><th>Rentang indeks</th><th>Contoh</th></tr></thead><tbody id="lvRows"></tbody></table>
+              </div>
+              <p class="xs muted" style="margin-top:10px">Batas 25 dan 50 masih <b>asumsi awal</b>; batas Awas 75 sesuai deskripsi proyek.</p>
+            </div>
+          </section>
+          <div class="stack">
+            <section class="card" aria-labelledby="sT">
+              <div class="card-head"><div><h2 id="sT">Sirene &amp; status data</h2></div></div>
+              <div class="card-body"><dl class="kv" id="other"></dl></div>
+            </section>
+            <section class="card" aria-labelledby="mT">
+              <div class="card-head"><div><h2 id="mT">Terakhir diubah</h2></div></div>
+              <div class="card-body"><dl class="kv" id="meta"></dl></div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/simulator.js"></script>
+  <script src="assets/js/guide-content.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    (async function () {
+      await MT.app.boot();
+      const u = MT.u, $ = u.$;
+      function render() {
+        const t = u.thresholds(), L = t.levels, R = u.levelRanges();
+        const segs = [['normal', 0, L.waspada], ['waspada', L.waspada, L.siaga], ['siaga', L.siaga, L.awas], ['awas', L.awas, 100]];
+        $('#scale').innerHTML = `<div style="display:flex;height:34px;border-radius:10px;overflow:hidden">${segs.map(([k, a, b]) => `<div style="flex:${b - a};background:${u.LEVELS[k].bg};color:${u.LEVELS[k].fg};display:grid;place-items:center;font-size:.76rem;font-weight:600">${u.LEVELS[k].label}</div>`).join('')}</div>
+          <div style="position:relative;height:18px;font-size:.72rem;color:var(--muted)" class="tnum">${[0, L.waspada, L.siaga, L.awas, 100].map(v => `<span style="position:absolute;left:${v}%;transform:translateX(${v === 0 ? '0' : v === 100 ? '-100%' : '-50%'});top:4px">${v}</span>`).join('')}</div>`;
+        $('#lvRows').innerHTML = u.LEVEL_ORDER.map(k => `<tr><td><b>${u.LEVELS[k].label}</b></td><td class="tnum">${R[k]}</td><td>${u.badge(k, k === 'normal' ? 12 : k === 'waspada' ? L.waspada + 5 : k === 'siaga' ? L.siaga + 8 : L.awas + 2)}</td></tr>`).join('');
+        $('#other').innerHTML = `
+          <div><dt>Ambang sirene (indeks)</dt><dd>≥ ${t.sirenIndex}</dd></div>
+          <div><dt>Pemicu tambahan</dt><dd>Api terdeteksi (sensor IR)</dd></div>
+          <div><dt>Node dianggap terlambat setelah</dt><dd>${t.staleAfterMinutes} menit <small>(2 siklus)</small></dd></div>
+          <div><dt>Gateway dianggap offline setelah</dt><dd>${MT.config.gatewayOfflineMinutes} menit</dd></div>`;
+        $('#meta').innerHTML = `<div><dt>Diubah pada</dt><dd>${u.dateTime(t.updatedAt)}</dd></div><div><dt>Oleh</dt><dd>${u.esc(t.updatedBy || u.DASH)}</dd></div>`;
+      }
+      render();
+      MT.store.subscribe(r => { if (r === 'data') render(); });
+    })();
+  </script>
+</body>
+</html>

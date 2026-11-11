@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1220">
+  <title>Tentang sistem · MISTRAIL</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/nav.css">
+</head>
+<body data-page="tentang">
+  <div class="shell" id="shell">
+    <div class="content">
+      <main id="main" class="main" tabindex="-1">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Cara kerja</div>
+            <h1>Tentang MISTRAIL</h1>
+            <p>Stasiun cuaca otomatis berbasis IoT berbiaya rendah untuk peringatan dini empat bencana di daerah pegunungan Indonesia.</p>
+          </div>
+        </div>
+
+        <section class="card" aria-labelledby="arT">
+          <div class="card-head"><h2 id="arT">Alur data</h2></div>
+          <div class="card-body">
+            <div class="flow">
+              <div class="box"><b><svg class="ico"><use href="#i-cpu"/></svg>Node sensor</b><p>ESP32 membaca sensor, menghitung empat indeks bahaya (0–100), lalu tidur (deep sleep). Siklus 10 menit.</p></div>
+              <div class="sep" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></div>
+              <div class="box"><b><svg class="ico"><use href="#i-radio"/></svg>LoRa 923,2 MHz</b><p>Paket 42 byte dikirim beberapa kilometer tanpa jaringan seluler.</p></div>
+              <div class="sep" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></div>
+              <div class="box"><b><svg class="ico"><use href="#i-router"/></svg>Gateway desa</b><p>Menyalakan sirene lokal saat indeks ≥ 75 atau api terdeteksi — tanpa internet — lalu mengunggah data.</p></div>
+              <div class="sep" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></div>
+              <div class="box"><b><svg class="ico"><use href="#i-layers"/></svg>Firestore &amp; web</b><p>Dashboard ini membaca data secara real-time dan menampilkannya. Indeks tidak dihitung ulang di web.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="grid g-2" style="margin-top:20px">
+          <section class="card" aria-labelledby="ixT">
+            <div class="card-head"><h2 id="ixT">Empat indeks bahaya</h2></div>
+            <div class="card-body prose">
+              <h3>Longsor</h3><p>Dari curah hujan, kelembapan tanah di tiga kedalaman (20, 50, 100 cm), dan perubahan kemiringan lereng dari IMU. Tanah yang jenuh sampai lapisan dalam ditambah lereng yang mulai bergeser menaikkan indeks.</p>
+              <h3>Banjir bandang</h3><p>Pada pos duga sungai: tinggi dan laju kenaikan muka air (ultrasonik) ditambah hujan. Pada node lereng: dari curah hujan saja. Pos hulu memberi waktu tenggang sebelum air sampai ke desa.</p>
+              <h3>Cuaca ekstrem</h3><p>Dari hembusan angin, petir (jumlah sambaran dan jarak badai), serta penurunan tekanan udara yang biasanya mendahului badai.</p>
+              <h3>Kebakaran hutan</h3><p>Dari kadar asap MQ-2, sensor api inframerah, suhu, dan kekeringan udara. Api yang terdeteksi langsung memicu sirene.</p>
+            </div>
+          </section>
+          <section class="card" aria-labelledby="lvT">
+            <div class="card-head"><h2 id="lvT">Level &amp; sirene</h2></div>
+            <div class="card-body">
+              <div class="steps">
+                <div class="step"><div><b><span class="badge lv-normal">Normal 0–24</span></b><p>Kondisi aman.</p></div></div>
+                <div class="step"><div><b><span class="badge lv-waspada">Waspada 25–49</span></b><p>Perhatikan perkembangan.</p></div></div>
+                <div class="step"><div><b><span class="badge lv-siaga">Siaga 50–74</span></b><p>Bersiap mengungsi.</p></div></div>
+                <div class="step"><div><b><span class="badge lv-awas">Awas 75–100</span></b><p>Sirene menyala otomatis. Segera evakuasi.</p></div></div>
+              </div>
+              <p class="xs muted" style="margin-top:14px">Warna selalu disertai teks level agar tetap terbaca oleh penyandang buta warna.</p>
+            </div>
+          </section>
+        </div>
+
+        <div class="grid g-2" style="margin-top:20px">
+          <section class="card" aria-labelledby="snT">
+            <div class="card-head"><h2 id="snT">Sensor per node</h2></div>
+            <div class="table-wrap"><table class="data dense">
+              <thead><tr><th>Sensor</th><th>Data</th><th>Indeks</th></tr></thead>
+              <tbody>
+                <tr><td>Tipping-bucket</td><td>Curah hujan (mm)</td><td>Longsor, banjir</td></tr>
+                <tr><td>3× kapasitif</td><td>Kelembapan tanah 20/50/100 cm</td><td>Longsor</td></tr>
+                <tr><td>MPU6050</td><td>Kemiringan lereng</td><td>Longsor</td></tr>
+                <tr><td>Anemometer &amp; wind vane</td><td>Kecepatan &amp; arah angin</td><td>Cuaca</td></tr>
+                <tr><td>BME280</td><td>Suhu, kelembapan, tekanan</td><td>Cuaca</td></tr>
+                <tr><td>AS3935</td><td>Sambaran petir, jarak badai</td><td>Cuaca</td></tr>
+                <tr><td>MQ-2 &amp; sensor api IR</td><td>Asap, api</td><td>Kebakaran</td></tr>
+                <tr><td>Ultrasonik*</td><td>Tinggi muka air</td><td>Banjir</td></tr>
+              </tbody></table></div>
+            <div class="card-foot"><span class="xs muted">* Hanya pada node pos duga sungai.</span></div>
+          </section>
+          <section class="card" aria-labelledby="idwT">
+            <div class="card-head"><h2 id="idwT">Peta interpolasi IDW</h2></div>
+            <div class="card-body prose">
+              <p>Peta bahaya mengisi area di antara node dengan metode <b>Inverse Distance Weighting</b> (pangkat p = 2): titik peta mengikuti node terdekat lebih kuat daripada node yang jauh.</p>
+              <p class="num" style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:.95rem">nilai = Σ(wᵢ·vᵢ) / Σ(wᵢ), &nbsp; wᵢ = 1 / (dᵢ² + ε)</p>
+              <p>d adalah jarak ke node (km) dan ε = 0,0004 km² mencegah pembagian nol. Peta butuh minimal 3 node aktif. Hasilnya perkiraan, bukan pengukuran — keputusan evakuasi tetap mengacu pada level di tiap node.</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="card" style="margin-top:20px" aria-labelledby="prT">
+          <div class="card-head"><h2 id="prT">Status prototipe</h2></div>
+          <div class="card-body prose" style="max-width:none">
+            <ul>
+              <li>Saat ini ada <b>1 node fisik</b> dan <b>1 gateway</b> (koneksi WiFi; modul 4G ditunda).</li>
+              <li>Node dicatu 5 V lewat USB, sehingga data baterai dan pengisian surya belum ada dan ditampilkan sebagai “—”.</li>
+              <li>Fitur jaringan (peta IDW, lead time banjir, perambatan badai) didemokan dengan <b>11 node virtual</b> berisi data sintetis, ditandai badge <span class="tag tag-virtual">virtual</span>.</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/simulator.js"></script>
+  <script src="assets/js/guide-content.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>MT.app.boot();</script>
+</body>
+</html>

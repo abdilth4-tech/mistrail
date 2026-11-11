@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#04070D">
+  <title>MISTRAIL — Peringatan Dini Bencana Desa Pegunungan</title>
+  <meta name="description" content="MISTRAIL: stasiun cuaca IoT berbiaya rendah untuk peringatan dini longsor, banjir bandang, cuaca ekstrem, dan kebakaran hutan di desa pegunungan Indonesia.">
+  <meta property="og:title" content="MISTRAIL — Peringatan dini, sebelum bencana tiba">
+  <meta property="og:description" content="Stasiun cuaca IoT + LoRa + sirene desa yang tetap bekerja tanpa internet.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+</head>
+<body class="landing">
+  <a class="sr-only" href="#main">Lewati ke konten</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Navigasi -->
+  <header class="l-nav" id="nav">
+    <div class="l-nav-in">
+      <a class="l-brand" href="#top" aria-label="MISTRAIL — beranda"><span class="logo" data-logo></span>MISTRAIL</a>
+      <nav class="l-links" aria-label="Navigasi halaman">
+        <a href="#bahaya">Bahaya</a>
+        <a href="#stasiun">Stasiun</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#hasil">Hasil</a>
+        <a href="panduan.html">Panduan warga</a>
+      </nav>
+      <div class="l-actions">
+        <a class="l-btn l-btn-ghost l-btn-sm" href="login.html">Masuk</a>
+        <a class="l-btn l-btn-primary l-btn-sm" href="login.html">Mulai <svg class="ico ico-r"><use href="#i-arrow-right"/></svg></a>
+        <button class="l-menu-btn" type="button" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="drawer"><svg class="ico"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="l-drawer" id="drawer" aria-hidden="true">
+    <button class="l-menu-btn l-drawer-close" type="button" id="menuClose" aria-label="Tutup menu"><svg class="ico"><use href="#i-x"/></svg></button>
+    <a class="dl" href="#bahaya">Bahaya</a>
+    <a class="dl" href="#stasiun">Stasiun</a>
+    <a class="dl" href="#dashboard">Dashboard</a>
+    <a class="dl" href="#hasil">Hasil</a>
+    <a class="dl" href="panduan.html">Panduan warga</a>
+    <a class="l-btn l-btn-primary" href="login.html">Masuk ke dashboard <svg class="ico ico-r"><use href="#i-arrow-right"/></svg></a>
+  </div>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <canvas id="hero3d" aria-hidden="true"></canvas>
+      <div class="l-container hero-inner">
+        <span class="eyebrow-pill rv"><b>IoT · LoRa</b>Stasiun cuaca otomatis untuk desa pegunungan</span>
+        <h1 id="heroTitle" class="rv" style="--d:.08s">Membaca tanda alam, <em>sebelum bencana tiba.</em></h1>
+        <p class="lead rv" style="--d:.16s">MISTRAIL memantau lereng, sungai, udara, dan hutan setiap 10 menit — lalu membunyikan sirene desa secara otomatis, bahkan saat internet terputus.</p>
+        <div class="hero-cta rv" style="--d:.24s">
+          <a class="l-btn l-btn-primary" href="login.html">Buka dashboard <svg class="ico ico-r"><use href="#i-arrow-right"/></svg></a>
+          <a class="l-btn l-btn-ghost" href="panduan.html"><svg class="ico"><use href="#i-book"/></svg>Panduan warga</a>
+        </div>
+        <div class="hero-stats rv" style="--d:.32s">
+          <div><div class="v" data-count="4">0</div><div class="k">bahaya dipantau dari satu stasiun</div></div>
+          <div><div class="v"><span data-count="10">0</span><small>menit</small></div><div class="k">siklus baca &amp; kirim data</div></div>
+          <div><div class="v"><span data-count="923.2" data-dec="1">0</span><small>MHz</small></div><div class="k">jaringan LoRa tanpa sinyal seluler</div></div>
+          <div><div class="v"><span data-count="0">0</span><small>internet</small></div><div class="k">yang dibutuhkan sirene desa</div></div>
+        </div>
+      </div>
+      <aside class="hero-hud" aria-label="Contoh tampilan indeks">
+        <div class="hud-head"><span>Indeks bahaya · ilustrasi</span><span class="hud-live"><i></i>LIVE</span></div>
+        <div class="hud-row"><span>Longsor</span><div class="bar"><i data-w="78" style="background:#DC2626"></i></div><b>78</b></div>
+        <div class="hud-row"><span>Banjir</span><div class="bar"><i data-w="41" style="background:#CA8A04"></i></div><b>41</b></div>
+        <div class="hud-row"><span>Cuaca</span><div class="bar"><i data-w="58" style="background:#EA580C"></i></div><b>58</b></div>
+        <div class="hud-row"><span>Kebakaran</span><div class="bar"><i data-w="12" style="background:#16A34A"></i></div><b>12</b></div>
+        <div class="hud-note">Nilai 0–100 dihitung langsung di node sensor.</div>
+      </aside>
+      <a class="scroll-cue" href="#bahaya" aria-label="Gulir ke bawah"></a>
+    </section>
+
+    <div class="marquee" aria-label="Teknologi yang digunakan">
+      <div class="marquee-track">
+        <span>ESP32</span><span>LoRa 923,2 MHz</span><span>BME280</span><span>AS3935 Lightning</span><span>MPU6050</span><span>Sensor tanah kapasitif</span><span>MQ-2</span><span>Sensor api IR</span><span>Ultrasonik muka air</span><span>Cloud Firestore</span><span>Interpolasi IDW</span>
+        <span aria-hidden="true">ESP32</span><span aria-hidden="true">LoRa 923,2 MHz</span><span aria-hidden="true">BME280</span><span aria-hidden="true">AS3935 Lightning</span><span aria-hidden="true">MPU6050</span><span aria-hidden="true">Sensor tanah kapasitif</span><span aria-hidden="true">MQ-2</span><span aria-hidden="true">Sensor api IR</span><span aria-hidden="true">Ultrasonik muka air</span><span aria-hidden="true">Cloud Firestore</span><span aria-hidden="true">Interpolasi IDW</span>
+      </div>
+    </div>
+
+    <!-- Empat bahaya -->
+    <section class="l-section" id="bahaya" aria-labelledby="hzTitle">
+      <div class="l-container">
+        <div class="l-head rv">
+          <span class="l-kicker">Empat bahaya, satu stasiun</span>
+          <h2 id="hzTitle">Satu perangkat untuk ancaman yang <span class="dim">datang bersamaan.</span></h2>
+          <p>Di pegunungan, hujan deras memicu longsor dan banjir bandang sekaligus. MISTRAIL membaca semuanya dari satu node dan memberi setiap bahaya indeks 0–100 yang mudah dipahami.</p>
+        </div>
+        <div class="hz-grid">
+          <article class="hz3d rv" style="--c:#EF4444;--d:0s" data-tilt><span class="num">01</span><div class="orb"><svg class="ico"><use href="#i-mountain"/></svg></div>
+            <h3>Longsor</h3><p>Kejenuhan tanah di tiga kedalaman, curah hujan, dan pergeseran lereng sekecil apa pun.</p>
+            <div class="sens"><span>Hujan</span><span>Tanah 20/50/100 cm</span><span>IMU kemiringan</span></div></article>
+          <article class="hz3d rv" style="--c:#3B82F6;--d:.08s" data-tilt><span class="num">02</span><div class="orb"><svg class="ico"><use href="#i-waves"/></svg></div>
+            <h3>Banjir bandang</h3><p>Pos duga sungai di hulu memberi waktu tenggang sebelum air sampai ke desa.</p>
+            <div class="sens"><span>Muka air</span><span>Laju kenaikan</span><span>Hujan</span></div></article>
+          <article class="hz3d rv" style="--c:#A855F7;--d:.16s" data-tilt><span class="num">03</span><div class="orb"><svg class="ico"><use href="#i-storm"/></svg></div>
+            <h3>Cuaca ekstrem</h3><p>Hembusan angin, sambaran petir, dan anjloknya tekanan udara sebelum badai.</p>
+            <div class="sens"><span>Angin</span><span>Petir</span><span>Tekanan</span></div></article>
+          <article class="hz3d rv" style="--c:#F59E0B;--d:.24s" data-tilt><span class="num">04</span><div class="orb"><svg class="ico"><use href="#i-flame"/></svg></div>
+            <h3>Kebakaran hutan</h3><p>Asap terdeteksi lebih awal, api terdeteksi langsung memicu sirene desa.</p>
+            <div class="sens"><span>Asap MQ-2</span><span>Api IR</span><span>Suhu</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stasiun 3D -->
+    <section class="l-section" id="stasiun" aria-labelledby="stTitle" style="padding-top:40px">
+      <div class="l-container station">
+        <div class="station-stage rv" id="stage">
+          <canvas id="station3d" aria-label="Model 3D stasiun MISTRAIL" role="img"></canvas>
+          <div id="stLabels"></div>
+          <div class="st-hint"><svg class="ico" style="width:14px;height:14px"><use href="#i-target"/></svg>Seret untuk memutar</div>
+        </div>
+        <div>
+          <div class="l-head rv" style="margin-bottom:36px">
+            <span class="l-kicker">Dari lereng ke sirene desa</span>
+            <h2 id="stTitle">Bekerja mandiri. <span class="dim">Bahkan tanpa internet.</span></h2>
+          </div>
+          <div class="steps-l" id="steps">
+            <div class="step-l rv"><h3>Membaca sensor</h3><p>Hujan, tanah, kemiringan, angin, udara, petir, asap, api, dan muka air dibaca setiap 10 menit, lalu node kembali tidur hemat daya.</p></div>
+            <div class="step-l rv"><h3>Menghitung indeks di node</h3><p>Empat indeks bahaya 0–100 beserta levelnya dihitung langsung di ESP32 — keputusan diambil sedekat mungkin dengan sumber bahaya.</p></div>
+            <div class="step-l rv"><h3>Mengirim lewat LoRa</h3><p>Paket 42 byte melompat beberapa kilometer di 923,2 MHz menuju gateway desa, tanpa bergantung pada sinyal seluler.</p></div>
+            <div class="step-l rv"><h3>Sirene &amp; dashboard</h3><p>Gateway menyalakan sirene saat indeks ≥ 75 atau api terdeteksi, lalu mengunggah data ke cloud untuk petugas.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="l-section" id="dashboard" aria-labelledby="dbTitle" style="padding-bottom:80px">
+      <div class="l-container">
+        <div class="l-head center rv">
+          <span class="l-kicker">Dashboard petugas</span>
+          <h2 id="dbTitle">Seluruh lereng, <span class="dim">dalam satu layar.</span></h2>
+          <p>Peta bahaya hasil interpolasi, riwayat data, peringatan real-time, dan kesehatan perangkat — nyaman di desktop maupun ponsel.</p>
+        </div>
+        <div class="mock-wrap rv">
+          <div class="mock" id="mock" aria-hidden="true">
+            <div class="mock-top"><i></i><i></i><i></i><span class="url">mistrail-id.web.app/dashboard</span></div>
+            <div class="mock-body">
+              <div class="mock-side"><b></b><b></b><b></b><b></b><b></b></div>
+              <div class="mock-main">
+                <div class="mock-cards">
+                  <div class="mc"><span class="lv" style="background:#FEE2E2;color:#991B1B">AWAS</span><div class="t">Longsor</div><div class="v">78</div><div class="b"><i style="width:78%;background:#DC2626"></i></div></div>
+                  <div class="mc"><span class="lv" style="background:#FEF9C3;color:#854D0E">WASPADA</span><div class="t">Banjir</div><div class="v">37</div><div class="b"><i style="width:37%;background:#CA8A04"></i></div></div>
+                  <div class="mc"><span class="lv" style="background:#DCFCE7;color:#166534">NORMAL</span><div class="t">Cuaca</div><div class="v">8</div><div class="b"><i style="width:8%;background:#16A34A"></i></div></div>
+                  <div class="mc"><span class="lv" style="background:#DCFCE7;color:#166534">NORMAL</span><div class="t">Kebakaran</div><div class="v">6</div><div class="b"><i style="width:6%;background:#16A34A"></i></div></div>
+                </div>
+                <div class="mock-row">
+                  <div class="mock-map">
+                    <u style="left:30%;top:30%;background:#DC2626;color:#DC2626"></u><u style="left:46%;top:56%;background:#EA580C;color:#EA580C"></u>
+                    <u style="left:70%;top:40%;background:#CA8A04;color:#CA8A04"></u><u style="left:58%;top:78%;background:#CA8A04;color:#CA8A04"></u>
+                    <u style="left:82%;top:76%;background:#16A34A;color:#16A34A"></u><u style="left:20%;top:70%;background:#EA580C;color:#EA580C"></u>
+                  </div>
+                  <div class="mock-list">
+                    <div class="ml">N01 · Longsor<b style="background:#FEE2E2;color:#991B1B">75 Awas</b></div>
+                    <div class="ml">N09 · Longsor<b style="background:#FFEDD5;color:#9A3412">50 Siaga</b></div>
+                    <div class="ml">N12 · Banjir<b style="background:#FEE2E2;color:#991B1B">81 Awas</b></div>
+                    <div class="ml">N04 · Banjir<b style="background:#FFEDD5;color:#9A3412">62 Siaga</b></div>
+                    <div class="ml">N11 · Kebakaran<b style="background:#FEF9C3;color:#854D0E">31 Waspada</b></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feat-row">
+          <div class="feat rv"><span class="ico-w"><svg class="ico"><use href="#i-layers"/></svg></span><h3>Peta bahaya IDW</h3><p>Nilai di antara node diperkirakan dengan Inverse Distance Weighting, sehingga sebaran bahaya terlihat utuh.</p></div>
+          <div class="feat rv" style="--d:.08s"><span class="ico-w"><svg class="ico"><use href="#i-bell"/></svg></span><h3>Peringatan real-time</h3><p>Setiap perubahan level langsung muncul, lengkap dengan garis waktu perambatan antar-node dan log sirene.</p></div>
+          <div class="feat rv" style="--d:.16s"><span class="ico-w"><svg class="ico"><use href="#i-download"/></svg></span><h3>Data siap dianalisis</h3><p>Riwayat bacaan tiap 10 menit dapat difilter dan diunduh sebagai CSV atau Excel untuk laporan.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hasil simulasi -->
+    <section class="l-section" id="hasil" aria-labelledby="hsTitle" style="padding-top:60px">
+      <div class="l-container">
+        <div class="l-head rv">
+          <span class="l-kicker">Waktu adalah nyawa</span>
+          <h2 id="hsTitle">Setiap menit tambahan <span class="dim">untuk mengungsi.</span></h2>
+        </div>
+        <div class="nums rv">
+          <div><span class="v" data-count="7.7" data-dec="1">0</span><span class="u">jam</span><div class="k">antara Siaga dan Awas pada node longsor</div></div>
+          <div><span class="v" data-count="70">0</span><span class="u">menit</span><div class="k">lead time banjir dari pos hulu ke desa</div></div>
+          <div><span class="v" data-count="40">0</span><span class="u">menit</span><div class="k">squall line terlacak melintasi jaringan node</div></div>
+          <div><span class="v" data-count="40">0</span><span class="u">menit</span><div class="k">asap terdeteksi setelah api mulai menyala</div></div>
+        </div>
+        <p class="nums-src rv">Sumber: simulasi 72 jam, 12 node, lereng 4 × 4 km.</p>
+
+        <div style="margin-top:120px">
+          <div class="l-head rv" style="margin-bottom:56px">
+            <span class="l-kicker">Bahasa yang sama untuk semua</span>
+            <h2>Empat level. <span class="dim">Satu tindakan jelas.</span></h2>
+          </div>
+          <div class="lvl-band rv" id="lvlBand">
+            <div class="lvl-track">
+              <div style="background:#DCFCE7;color:#166534">Normal<small>0–24</small></div>
+              <div style="background:#FEF9C3;color:#854D0E">Waspada<small>25–49</small></div>
+              <div style="background:#FFEDD5;color:#9A3412">Siaga<small>50–74</small></div>
+              <div style="background:#FEE2E2;color:#991B1B">Awas<small>75–100</small></div>
+            </div>
+            <div class="lvl-marker" id="lvlMarker"><b id="lvlVal">0</b></div>
+          </div>
+          <div class="lvl-cols">
+            <div class="rv"><b>Normal</b>Beraktivitas seperti biasa, kenali jalur evakuasi.</div>
+            <div class="rv" style="--d:.06s"><b>Waspada</b>Perhatikan retakan, rembesan, dan kenaikan air.</div>
+            <div class="rv" style="--d:.12s"><b>Siaga</b>Siapkan tas siaga dan bantu kelompok rentan.</div>
+            <div class="rv" style="--d:.18s"><b>Awas</b>Sirene menyala — segera menuju titik kumpul.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="l-container" aria-labelledby="ctaTitle">
+      <div class="cta rv">
+        <div class="cta-rings" aria-hidden="true"><span></span><span></span><span></span></div>
+        <span class="l-kicker" style="position:relative">Siap memantau</span>
+        <h2 id="ctaTitle" style="position:relative;margin-top:18px">Lindungi desa Anda dengan data, bukan dugaan.</h2>
+        <p style="position:relative">Petugas masuk ke dashboard dengan akun Google. Warga dapat membuka panduan dan status bahaya kapan saja, tanpa login.</p>
+        <div class="hero-cta" style="position:relative">
+          <a class="l-btn l-btn-primary" href="login.html">Masuk ke dashboard <svg class="ico ico-r"><use href="#i-arrow-right"/></svg></a>
+          <a class="l-btn l-btn-ghost" href="panduan.html"><svg class="ico"><use href="#i-book"/></svg>Buka Panduan warga</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="l-foot">
+    <div class="l-container">
+      <div class="l-foot-in">
+        <div>
+          <a class="l-brand" href="#top"><span class="logo" data-logo></span>MISTRAIL</a>
+          <p>Stasiun cuaca otomatis berbasis IoT berbiaya rendah untuk peringatan dini longsor, banjir bandang, cuaca ekstrem, dan kebakaran hutan.</p>
+        </div>
+        <nav aria-label="Tautan kaki">
+          <div><b>Produk</b><a href="login.html">Dashboard</a><a href="panduan.html">Panduan warga</a><a href="tentang.html">Tentang sistem</a></div>
+          <div><b>Halaman</b><a href="#bahaya">Bahaya</a><a href="#stasiun">Stasiun</a><a href="#hasil">Hasil</a></div>
+        </nav>
+      </div>
+      <div class="l-legal"><span>© <span id="yr"></span> MISTRAIL · <span id="locName"></span></span><span>Dibuat untuk desa pegunungan Indonesia</span></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/landing-ui.js"></script>
+  <script type="module" src="assets/js/landing-3d.js"></script>
+</body>
+</html>

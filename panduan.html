@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1220">
+  <meta name="description" content="Panduan warga MISTRAIL: status bahaya saat ini, arti tiap level, arti sirene, jalur evakuasi, dan nomor darurat.">
+  <title>Panduan warga · MISTRAIL</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/nav.css">
+</head>
+<body data-page="panduan">
+  <main id="main" class="pub-main" tabindex="-1">
+    <section class="hero-status" aria-labelledby="stTitle">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
+        <div>
+          <h1 id="stTitle">Status bahaya saat ini</h1>
+          <div class="when" id="stWhen">Memuat…</div>
+        </div>
+        <div id="sirenNow"></div>
+      </div>
+      <div class="status-list" id="stList"></div>
+    </section>
+
+    <section style="margin-top:28px" aria-labelledby="lvTitle">
+      <div class="section-title" style="flex-wrap:wrap">
+        <div><h2 id="lvTitle" style="font-size:1.25rem">Arti tiap level &amp; apa yang harus dilakukan</h2>
+          <p class="muted small" style="margin:4px 0 0">Pilih jenis bahaya.</p></div>
+      </div>
+      <div class="seg" role="group" aria-label="Jenis bahaya" id="hzSeg" style="margin-bottom:14px"></div>
+      <div class="grid g-2" id="lvCards"></div>
+    </section>
+
+    <section class="card" style="margin-top:28px" aria-labelledby="srTitle">
+      <div class="card-head"><div class="card-title-ico"><span class="ico-box" style="background:#FEE2E2;color:#B91C1C"><svg class="ico"><use href="#i-siren"/></svg></span><h2 id="srTitle">Arti bunyi sirene</h2></div></div>
+      <div class="card-body">
+        <p class="muted" id="srNote"></p>
+        <div class="steps" id="srList"></div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:28px" aria-labelledby="evTitle">
+      <div class="card-head"><div class="card-title-ico"><span class="ico-box" style="background:#DCFCE7;color:#166534"><svg class="ico"><use href="#i-route"/></svg></span><div><h2 id="evTitle">Jalur evakuasi &amp; titik kumpul</h2><div class="sub">Ikuti garis hijau putus-putus menuju titik kumpul terdekat</div></div></div></div>
+      <div class="card-body">
+        <div class="map-wrap"><div class="map" id="evMap" role="region" aria-label="Peta jalur evakuasi dan titik kumpul" style="height:380px"></div></div>
+        <div class="legend">
+          <span class="sw"><i style="background:#16A34A;border-radius:50%"></i>Titik kumpul</span>
+          <span class="sw"><i style="width:22px;height:0;border:0;border-top:3px dashed #16A34A;border-radius:0"></i>Jalur evakuasi</span>
+          <span class="sw river"><i></i>Sungai</span>
+          <span class="sw"><i style="background:rgba(220,38,38,.12);border:1.5px dashed #DC2626"></i>Lereng rawan longsor</span>
+        </div>
+        <div class="grid g-2" id="apList" style="margin-top:16px;gap:12px"></div>
+      </div>
+    </section>
+
+    <section style="margin-top:28px" aria-labelledby="emTitle">
+      <h2 id="emTitle" style="font-size:1.25rem;margin-bottom:12px">Nomor darurat</h2>
+      <div class="call-grid" id="emList"></div>
+    </section>
+
+    <p class="xs faint" style="margin-top:28px;text-align:center">MISTRAIL · <span id="loc"></span> · Isi panduan dikelola perangkat desa.</p>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/simulator.js"></script>
+  <script src="assets/js/guide-content.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="assets/js/map.js"></script>
+  <script src="assets/js/pages/panduan.js"></script>
+</body>
+</html>

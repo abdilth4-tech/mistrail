@@ -1,0 +1,247 @@
+/* MISTRAIL — Halaman Perangkat (/perangkat dan /perangkat?id=N01) */
+(async function () {
+  'use strict';
+  await MT.app.boot();
+  const u = MT.u, S = MT.store, $ = u.$, C = MT.charts;
+  const H = 3600000;
+  const id = (u.param('id') || '').toUpperCase();
+  const admin = MT.auth.isAdmin();
+  const user = MT.auth.user();
+  const ROLE = { admin: 'Admin', operator: 'Operator', viewer: 'Pemantau' };
+
+  function devStatus(n, now = Date.now()) {
+    const st = u.nodeStatus(n, now);
+    if (st.key === 'nodata') return { cls: 'status-off', dot: 'dot-gray', label: 'Offline · belum ada data' };
+    if (st.late > 6 * 60) return { cls: 'status-off', dot: 'dot-red', label: `Offline · ${u.duration(st.late)}` };
+    if (st.key === 'late') return { cls: 'status-late', dot: 'dot-amber', label: st.label };
+    return { cls: 'status-ok', dot: 'dot-green', label: 'Online' };
+  }
+
+  // =====================================================================
+  // Daftar
+  // =====================================================================
+  async function renderList() {
+    const now = Date.now();
+    const gws = S.gateways();
+    $('#gwCards').innerHTML = gws.map(g => {
+      const gs = u.gatewayStatus(g, now);
+      return `<article class="card"><div class="card-head"><div class="card-title-ico"><span class="ico-box">${u.icon('router')}</span><div><h2>${u.esc(g.id)}</h2><div class="sub">${u.esc(g.name)}</div></div></div>
+        <span class="status ${gs.online ? 'status-ok' : 'status-off'}"><span class="dot ${gs.online ? 'dot-green' : 'dot-red'}"></span>${gs.online ? 'Online' : 'Offline'}</span></div>
+        <div class="card-body"><dl class="kv">
+          <div><dt>Koneksi</dt><dd>${gs.net}</dd></div>
+          <div><dt>Terakhir terlihat</dt><dd>${u.time(g.lastSeenAt)} WIB <small>· ${u.ago(g.lastSeenAt, now)}</small></dd></div>
+          <div><dt>Unggah terakhir</dt><dd>${u.time(g.lastUploadAt)} WIB</dd></div>
+          <div><dt>Sirene</dt><dd>${g.siren && g.siren.on ? `<span class="siren-flag">${u.icon('siren')}Menyala sejak ${u.time(g.siren.since)}</span>` : 'Mati'}</dd></div>
+          <div><dt>Node terhubung</dt><dd>${S.nodes().filter(n => n.gatewayId === g.id).length}</dd></div>
+        </dl></div></article>`;
+    }).join('') + `<article class="card"><div class="card-head"><div class="card-title-ico"><span class="ico-box">${u.icon('radio')}</span><div><h2>Tautan LoRa</h2><div class="sub">Parameter jaringan</div></div></div></div>
+      <div class="card-body"><dl class="kv">
+        <div><dt>Frekuensi</dt><dd>923,2 MHz</dd></div><div><dt>Ukuran paket</dt><dd>42 byte</dd></div>
+        <div><dt>Siklus kirim</dt><dd>10 menit</dd></div><div><dt>Node dianggap terlambat</dt><dd>&gt; ${u.thresholds().staleAfterMinutes} menit</dd></div>
+      </dl></div></article>`;
+
+    const nodes = S.nodes();
+    const counts = await Promise.all(nodes.map(n => n.lastSeenAt ? S.getReadings(n.id, now - 24 * H, now + 600000).then(r => r.length) : 0));
+    $('#dSub').textContent = `${nodes.length} node · ${nodes.filter(n => devStatus(n, now).cls === 'status-ok').length} online`;
+    $('#dTbl').tBodies[0].innerHTML = nodes.map((n, i) => {
+      const l = n.latest, ds = devStatus(n, now);
+      return `<tr>
+        <td class="sticky-col nowrap"><a class="node-link" href="perangkat.html?id=${encodeURIComponent(n.id)}">${u.esc(n.id)}</a> ${u.virtualTag(n)}<span class="cell-sub">${u.esc(n.name)}</span></td>
+        <td class="nowrap">${u.NODE_TYPE[n.type] || u.esc(n.type)}</td>
+        <td><span class="status ${ds.cls}"><span class="dot ${ds.dot}"></span>${ds.label}</span></td>
+        <td class="r tnum nowrap">${u.num(l && l.device.batteryV, 2, 'V')}</td>
+        <td class="r tnum nowrap">${u.num(l && l.device.rssiDbm, 0, 'dBm')}</td>
+        <td class="r tnum nowrap">${u.num(l && l.device.snrDb, 1, 'dB')}</td>
+        <td class="r tnum nowrap">${counts[i]} / 144</td>
+        <td class="nowrap">${u.time(n.lastSeenAt)} WIB<span class="cell-sub">${u.ago(n.lastSeenAt, now)}</span></td>
+        <td class="r"><a class="btn btn-sm btn-ghost" href="perangkat.html?id=${encodeURIComponent(n.id)}">${admin ? 'Kelola' : 'Detail'}${u.icon('chevron-right')}</a></td>
+      </tr>`;
+    }).join('');
+  }
+
+  // ---------- Formulir data node (dipakai di dialog & detail) ----------
+  function infoFields(n, editable, isNew) {
+    const dis = editable ? '' : ' disabled';
+    const gws = S.gateways();
+    return `<div class="form-grid">
+      <div class="field"><label for="fId">ID node</label><input class="input" id="fId" name="id" value="${u.esc(n.id || '')}" ${isNew ? 'required pattern="[A-Za-z0-9_-]{2,12}" placeholder="mis. N13"' : 'readonly'}${dis}></div>
+      <div class="field"><label for="fName">Nama</label><input class="input" id="fName" name="name" value="${u.esc(n.name || '')}" required placeholder="mis. Lereng utara"${dis}></div>
+      <div class="field"><label for="fType">Jenis</label><select class="input" id="fType" name="type"${dis}>
+        <option value="slope"${n.type !== 'river_gauge' ? ' selected' : ''}>Lereng</option><option value="river_gauge"${n.type === 'river_gauge' ? ' selected' : ''}>Pos duga sungai</option></select></div>
+      <div class="field"><label for="fGw">Gateway</label><select class="input" id="fGw" name="gatewayId"${dis}>${gws.map(g => `<option value="${u.esc(g.id)}"${g.id === n.gatewayId ? ' selected' : ''}>${u.esc(g.id)}</option>`).join('')}</select></div>
+      <div class="field"><label for="fLat">Lintang</label><input class="input" id="fLat" name="lat" inputmode="decimal" value="${n.location ? n.location.lat : ''}" required${dis}></div>
+      <div class="field"><label for="fLng">Bujur</label><input class="input" id="fLng" name="lng" inputmode="decimal" value="${n.location ? n.location.lng : ''}" required${dis}></div>
+      <div class="field"><label for="fElev">Elevasi (m dpl)</label><input class="input" id="fElev" name="elev" inputmode="numeric" value="${n.location && n.location.elevationM != null ? n.location.elevationM : ''}"${dis}></div>
+    </div>
+    ${editable ? `<div class="field" style="margin-top:14px"><span class="label">Klik peta untuk mengisi koordinat</span><div class="pick-map" id="pickMap"></div></div>` : ''}`;
+  }
+  function readInfo(form, base) {
+    const g = k => form.querySelector(`[name="${k}"]`).value.trim();
+    const lat = parseFloat(g('lat').replace(',', '.')), lng = parseFloat(g('lng').replace(',', '.'));
+    const elev = g('elev') === '' ? null : parseInt(g('elev'), 10);
+    const errs = [];
+    if (!/^[A-Za-z0-9_-]{2,12}$/.test(g('id'))) errs.push('ID node 2–12 karakter (huruf, angka, - atau _).');
+    if (!g('name')) errs.push('Nama wajib diisi.');
+    if (!(lat >= -90 && lat <= 90) || !(lng >= -180 && lng <= 180)) errs.push('Koordinat tidak valid.');
+    if (elev != null && isNaN(elev)) errs.push('Elevasi harus angka.');
+    return {
+      errs, node: {
+        id: g('id').toUpperCase(), name: g('name'), type: g('type'), gatewayId: g('gatewayId'),
+        location: Object.assign({}, base && base.location, { lat, lng, elevationM: elev })
+      }
+    };
+  }
+  function bindPicker(form) {
+    const el = form.querySelector('#pickMap'); if (!el) return;
+    const lat = parseFloat(form.querySelector('[name=lat]').value), lng = parseFloat(form.querySelector('[name=lng]').value);
+    setTimeout(() => {
+      const m = MT.map.pickerMap(el, isNaN(lat) ? null : { lat, lng }, p => { form.querySelector('[name=lat]').value = p.lat; form.querySelector('[name=lng]').value = p.lng; });
+      if (m) setTimeout(() => m.invalidateSize(), 50);
+    }, 30);
+  }
+
+  // ---------- Dialog tambah ----------
+  const dlg = $('#addDlg');
+  $('#btnAdd').addEventListener('click', () => {
+    $('#addBody').innerHTML = `<div class="notice notice-info" style="margin-bottom:16px">${u.icon('info')}<span>Node baru tampil setelah mengirim paket pertama lewat gateway.</span></div>` + infoFields({ gatewayId: 'GW01' }, true, true) + `<div class="notice notice-danger" id="addErr" role="alert" hidden style="margin-top:14px"></div>`;
+    dlg.showModal();
+    bindPicker($('#addForm'));
+  });
+  u.$$('[data-close]', dlg).forEach(b => b.addEventListener('click', () => dlg.close()));
+  $('#addForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const { errs, node } = readInfo(e.target);
+    if (S.node(node.id)) errs.push(`ID ${node.id} sudah dipakai.`);
+    const box = $('#addErr');
+    if (errs.length) { box.innerHTML = errs.map(u.esc).join('<br>'); box.hidden = false; return; }
+    node.isVirtual = false;
+    node.calibration = { soil: { d20: { dryRaw: null, wetRaw: null }, d50: { dryRaw: null, wetRaw: null }, d100: { dryRaw: null, wetRaw: null } }, tiltBaseline: { pitchDeg: 0, rollDeg: 0 }, waterZeroCm: null };
+    try { await S.saveNode(node, true); dlg.close(); u.toast(`Node ${node.id} ditambahkan.`); renderList(); }
+    catch (ex) { box.textContent = ex.message; box.hidden = false; }
+  });
+
+  // =====================================================================
+  // Detail
+  // =====================================================================
+  function renderDetail() {
+    const n = S.node(id), now = Date.now(), ds = devStatus(n, now);
+    document.title = `${n.id} · Perangkat · MISTRAIL`;
+    $('#pdTitle').innerHTML = `${u.esc(n.id)} · ${u.esc(n.name)} ${u.virtualTag(n)}`;
+    $('#pdMeta').innerHTML = `<span class="chip">${u.NODE_TYPE[n.type]}</span><span class="chip"><span class="dot ${ds.dot}"></span><span class="${ds.cls}">${ds.label}</span></span><span class="chip">${u.icon('router')}${u.esc(n.gatewayId)}</span><span class="chip">${u.icon('calendar')}Dipasang ${u.date(n.installedAt)}</span>`;
+    $('#pdNodeLink').href = 'node.html?id=' + encodeURIComponent(n.id);
+  }
+  function renderInfoForm() {
+    const n = S.node(id);
+    const f = $('#infoForm');
+    f.innerHTML = infoFields(n, admin, false) + (admin ? `<div class="notice notice-danger" id="infoErr" role="alert" hidden style="margin-top:14px"></div><div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn btn-primary" type="submit">${u.icon('check')}Simpan data node</button></div>` : '');
+    if (admin) bindPicker(f);
+  }
+  $('#infoForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!admin) return;
+    const { errs, node } = readInfo(e.target, S.node(id));
+    const box = $('#infoErr');
+    if (errs.length) { box.innerHTML = errs.map(u.esc).join('<br>'); box.hidden = false; return; }
+    box.hidden = true;
+    try { await S.saveNode(node); u.toast('Data node disimpan.'); renderDetail(); }
+    catch (ex) { box.textContent = ex.message; box.hidden = false; }
+  });
+
+  function renderCalForm() {
+    const n = S.node(id), c = n.calibration || {};
+    const soil = c.soil || {};
+    const dis = admin ? '' : ' disabled';
+    const l = n.latest;
+    const hasRaw = !!(l && l.soilRaw);
+    const depth = ['d20', 'd50', 'd100'];
+    $('#calForm').innerHTML = `
+      <h3 style="margin-bottom:4px">Kelembapan tanah</h3>
+      <p class="xs muted">Nilai mentah ADC saat tanah <b>kering</b> dan <b>basah</b> untuk tiap kedalaman.</p>
+      <div class="table-wrap" style="border:1px solid var(--border);border-radius:10px;margin:8px 0 10px">
+        <table class="data dense"><thead><tr><th>Kedalaman</th><th>Kering (mentah)</th><th>Basah (mentah)</th></tr></thead><tbody>
+        ${depth.map(d => `<tr><td class="nowrap"><b>${d.slice(1)} cm</b></td>
+          <td><input class="input" style="min-width:100px" name="${d}_dry" inputmode="numeric" aria-label="Kering ${d.slice(1)} cm" value="${soil[d] && soil[d].dryRaw != null ? soil[d].dryRaw : ''}"${dis}></td>
+          <td><input class="input" style="min-width:100px" name="${d}_wet" inputmode="numeric" aria-label="Basah ${d.slice(1)} cm" value="${soil[d] && soil[d].wetRaw != null ? soil[d].wetRaw : ''}"${dis}></td></tr>`).join('')}
+        </tbody></table></div>
+      ${admin ? `<button class="btn btn-sm" type="button" id="btnRaw" ${hasRaw ? '' : 'disabled aria-describedby="rawHint"'}>${u.icon('target')}Ambil nilai sekarang</button>
+        ${hasRaw ? '' : '<p class="xs muted" id="rawHint" style="margin-top:6px">Node ini belum mengirim nilai mentah sensor tanah, jadi nilai harus diisi manual.</p>'}` : ''}
+
+      <h3 style="margin:20px 0 4px">Kemiringan (IMU)</h3>
+      <dl class="kv">
+        <div><dt>Acuan tersimpan</dt><dd>pitch ${u.num(c.tiltBaseline && c.tiltBaseline.pitchDeg, 2)}° · roll ${u.num(c.tiltBaseline && c.tiltBaseline.rollDeg, 2)}°</dd></div>
+        <div><dt>Posisi saat ini</dt><dd>${l ? `pitch ${u.num(l.tilt.pitchDeg, 2)}° · roll ${u.num(l.tilt.rollDeg, 2)}°` : u.DASH}</dd></div>
+      </dl>
+      ${admin ? `<button class="btn btn-sm" type="button" id="btnTilt" ${l ? '' : 'disabled'} style="margin-top:8px">${u.icon('target')}Jadikan posisi saat ini sebagai acuan</button>` : ''}
+
+      ${n.type === 'river_gauge' ? `<h3 style="margin:20px 0 8px">Muka air</h3>
+        <div class="field" style="max-width:260px"><label for="fZero">Jarak sensor ke dasar / titik nol (cm)</label><input class="input" id="fZero" name="waterZero" inputmode="numeric" value="${c.waterZeroCm != null ? c.waterZeroCm : ''}"${dis}></div>` : ''}
+      ${admin ? `<div class="notice notice-danger" id="calErr" role="alert" hidden style="margin-top:14px"></div><div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn btn-primary" type="submit">${u.icon('check')}Simpan kalibrasi</button></div>` : ''}`;
+    if (!admin) return;
+    const btnTilt = $('#btnTilt');
+    if (btnTilt) btnTilt.addEventListener('click', async () => {
+      const cur = S.node(id).latest;
+      await S.saveNode({ id, calibration: { tiltBaseline: { pitchDeg: cur.tilt.pitchDeg, rollDeg: cur.tilt.rollDeg } } });
+      u.toast('Acuan kemiringan diperbarui.'); renderCalForm();
+    });
+    const btnRaw = $('#btnRaw');
+    if (btnRaw && hasRaw) btnRaw.addEventListener('click', () => {
+      const raw = S.node(id).latest.soilRaw;
+      depth.forEach(d => { if (raw[d] != null) $('#calForm').querySelector(`[name=${d}_dry]`).value = raw[d]; });
+      u.toast('Nilai mentah terbaru diisikan ke kolom kering. Sesuaikan bila perlu.');
+    });
+  }
+  $('#calForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!admin) return;
+    const f = e.target, box = $('#calErr');
+    const val = name => { const el = f.querySelector(`[name=${name}]`); if (!el || el.value.trim() === '') return null; const v = Number(el.value.replace(',', '.')); return isNaN(v) ? NaN : v; };
+    const soil = {}, errs = [];
+    for (const d of ['d20', 'd50', 'd100']) {
+      const dry = val(d + '_dry'), wet = val(d + '_wet');
+      if (Number.isNaN(dry) || Number.isNaN(wet)) errs.push(`Nilai ${d.slice(1)} cm harus angka.`);
+      else if (dry != null && wet != null && dry === wet) errs.push(`Nilai kering dan basah ${d.slice(1)} cm tidak boleh sama.`);
+      soil[d] = { dryRaw: dry, wetRaw: wet };
+    }
+    const zero = S.node(id).type === 'river_gauge' ? val('waterZero') : null;
+    if (Number.isNaN(zero)) errs.push('Titik nol muka air harus angka.');
+    if (errs.length) { box.innerHTML = errs.map(u.esc).join('<br>'); box.hidden = false; return; }
+    box.hidden = true;
+    try { await S.saveNode({ id, calibration: { soil, waterZeroCm: zero } }); u.toast('Kalibrasi disimpan.'); }
+    catch (ex) { box.textContent = ex.message; box.hidden = false; }
+  });
+
+  async function drawHealth() {
+    try { await C.load(); } catch (e) { u.$$('#detailView .chart-box').forEach(b => C.failBox(b)); return; }
+    const n = S.node(id);
+    const end = n.lastSeenAt || Date.now();
+    const list = await S.getReadings(id, end - 7 * 24 * H, end + 600000);
+    const mk = (canvas, pick, color, unit, d) => {
+      const s = u.hourly(list, pick);
+      C.draw(canvas, {
+        type: 'line',
+        data: { labels: s.map(x => u.dateShort(x.ts) + ' ' + u.time(x.ts)), datasets: [{ label: unit, data: s.map(x => x.v), borderColor: color, borderWidth: 1.6, spanGaps: false }] },
+        options: { scales: { x: Object.assign(C.axisX(5), { ticks: { maxTicksLimit: 5, maxRotation: 0, callback(v) { const l = this.getLabelForValue(v); return l.split(' ').slice(0, 2).join(' '); } } }), y: C.axisY('') }, plugins: { tooltip: C.tooltipUnit(unit, d) } }
+      });
+    };
+    mk('chRssi', r => r.device.rssiDbm, '#0F766E', 'dBm', 0);
+    mk('chSnr', r => r.device.snrDb, '#7C3AED', 'dB', 1);
+    if (list.some(r => r.device.batteryV != null)) mk('chBat', r => r.device.batteryV, '#CA8A04', 'V', 2);
+    else $('#boxBat').innerHTML = `<div class="empty" style="padding:24px 8px">${u.icon('battery')}<b>${u.DASH}</b><span class="small">Node dicatu USB 5 V — data baterai belum tersedia.</span></div>`;
+  }
+
+  // =====================================================================
+  if (id) {
+    if (!S.node(id)) { $('#nfView').hidden = false; return; }
+    $('#detailView').hidden = false;
+    $('#roNote2').hidden = admin;
+    renderDetail(); renderInfoForm(); renderCalForm(); drawHealth();
+    S.subscribe(r => { if (r !== 'prefs') renderDetail(); });
+  } else {
+    $('#listView').hidden = false;
+    $('#btnAdd').hidden = !admin;
+    $('#roNote').hidden = admin;
+    $('#roRole').textContent = user ? ROLE[user.role] || user.role : '';
+    renderList();
+    S.subscribe(r => { if (r !== 'prefs') renderList(); });
+  }
+})();

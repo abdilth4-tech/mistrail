@@ -1,0 +1,1 @@
+{ "name": "mistrail-scripts", "private": true, "description": "Skrip admin MISTRAIL (seed node virtual)", "dependencies": { "firebase-admin": "^12.7.0" } }

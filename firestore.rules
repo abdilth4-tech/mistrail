@@ -1,0 +1,45 @@
+rules_version = '2';
+// MISTRAIL — Firestore Security Rules (bagian 8 spesifikasi)
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function role() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role; }
+    function isAdmin() { return signedIn() && role() == 'admin'; }
+    // Akun khusus gateway: custom claim { gateway: true } yang diset lewat Admin SDK.
+    function isGateway() { return signedIn() && request.auth.token.gateway == true; }
+
+    // Publik: isi Panduan warga dan ringkasan status (tanpa data teknis)
+    match /content/{doc} { allow read: if true; allow write: if isAdmin(); }
+    match /public/{doc}  { allow read: if true; allow write: if isGateway() || isAdmin(); }
+
+    // Node: dibaca pengguna login; data & kalibrasi hanya admin.
+    // Gateway boleh memperbarui field latest/lastSeenAt saja.
+    match /nodes/{nodeId} {
+      allow read: if signedIn();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || (isGateway() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['latest', 'lastSeenAt']));
+
+      match /readings/{readingId} {
+        allow read: if signedIn();
+        allow write: if isGateway();
+      }
+    }
+    // collection group query untuk halaman Riwayat data
+    match /{path=**}/readings/{readingId} { allow read: if signedIn(); }
+
+    match /alerts/{id}      { allow read: if signedIn(); allow write: if isGateway(); }
+    match /gateways/{id}    { allow read: if signedIn(); allow write: if isGateway(); }
+    match /sirenEvents/{id} { allow read: if signedIn(); allow write: if isGateway(); }
+    match /analysis/{id}    { allow read: if signedIn(); allow write: if isAdmin(); }
+    match /settings/{id}    { allow read: if signedIn(); allow write: if isAdmin(); }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      // Pengguna baru boleh membuat dokumennya sendiri hanya dengan peran "viewer".
+      allow create: if isAdmin() || (signedIn() && request.auth.uid == uid && request.resource.data.role == 'viewer');
+      allow update, delete: if isAdmin();
+    }
+  }
+}

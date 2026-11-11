@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1220">
+  <meta name="description" content="MISTRAIL — dashboard peringatan dini longsor, banjir bandang, cuaca ekstrem dan kebakaran hutan.">
+  <title>Ringkasan · MISTRAIL</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/nav.css">
+</head>
+<body data-page="ringkasan">
+  <div class="shell" id="shell">
+    <div class="content">
+      <main id="main" class="main" tabindex="-1">
+
+        <div class="page-head">
+          <div>
+            <div class="eyebrow"><span class="dot dot-green"></span> Pemantauan langsung</div>
+            <h1>Ringkasan jaringan</h1>
+            <p>Kondisi empat bahaya di seluruh node dalam satu layar. Data diperbarui otomatis setiap siklus 10 menit.</p>
+          </div>
+          <div class="page-actions">
+            <label class="switch">
+              <input type="checkbox" id="toggleVirtual" checked>
+              <span class="track" aria-hidden="true"></span>
+              Tampilkan node virtual
+            </label>
+          </div>
+        </div>
+
+        <section aria-label="Indeks bahaya tertinggi" class="grid g-4" id="hazardCards">
+          <div class="card hz-card skel" style="height:170px"></div>
+          <div class="card hz-card skel" style="height:170px"></div>
+          <div class="card hz-card skel" style="height:170px"></div>
+          <div class="card hz-card skel" style="height:170px"></div>
+        </section>
+
+        <div class="grid split" style="margin-top:20px">
+          <section class="card card-fill" aria-labelledby="mapTitle">
+            <div class="card-head">
+              <div>
+                <h2 id="mapTitle">Peta bahaya</h2>
+                <div class="sub" id="mapSub">Interpolasi IDW</div>
+              </div>
+              <div class="seg" role="group" aria-label="Pilih jenis bahaya" id="hazardSeg"></div>
+            </div>
+            <div class="card-body">
+              <div class="map-wrap">
+                <div id="map" class="map" role="region" aria-label="Peta bahaya interpolasi IDW"></div>
+                <div class="map-msg" id="mapMsg" hidden></div>
+              </div>
+              <div class="legend" id="mapLegend"></div>
+            </div>
+          </section>
+
+          <div class="stack">
+            <section class="card" id="gateway" aria-labelledby="gwTitle">
+              <div class="card-head">
+                <div class="card-title-ico"><span class="ico-box"><svg class="ico"><use href="#i-router"/></svg></span>
+                  <div><h2 id="gwTitle">Gateway &amp; sirene</h2><div class="sub" id="gwName">—</div></div>
+                </div>
+              </div>
+              <div class="card-body" id="gwBody"></div>
+            </section>
+
+            <section class="card" aria-labelledby="anTitle">
+              <div class="card-head">
+                <div><h2 id="anTitle">Analisis kejadian</h2><div class="sub" id="anSource">—</div></div>
+              </div>
+              <div class="card-body"><div class="grid g-2" id="analysis" style="gap:12px"></div></div>
+            </section>
+          </div>
+        </div>
+
+        <section class="card" style="margin-top:20px" aria-labelledby="alTitle">
+          <div class="card-head">
+            <div><h2 id="alTitle">Peringatan terbaru</h2><div class="sub">6 perubahan level terakhir</div></div>
+            <a class="btn btn-sm" href="peringatan.html">Lihat semua <svg class="ico"><use href="#i-arrow-right"/></svg></a>
+          </div>
+          <div class="card-body" style="padding:8px 0 4px"><ul class="alist" id="alertList"></ul></div>
+        </section>
+
+        <section class="card" style="margin-top:20px" aria-labelledby="tbTitle">
+          <div class="card-head" style="padding-bottom:16px">
+            <div><h2 id="tbTitle">Status node</h2><div class="sub" id="tbSub">Klik judul kolom untuk mengurutkan</div></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data" id="nodeTable">
+              <caption class="sr-only">Status semua node</caption>
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/simulator.js"></script>
+  <script src="assets/js/guide-content.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="assets/js/map.js"></script>
+  <script src="assets/js/pages/ringkasan.js"></script>
+</body>
+</html>

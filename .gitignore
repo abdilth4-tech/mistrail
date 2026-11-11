@@ -1,0 +1,18 @@
+# Dependensi
+node_modules/
+
+# Cache Firebase CLI
+.firebase/
+*-debug.log
+firebase-debug.log*
+firestore-debug.log*
+
+# Kredensial — jangan pernah di-commit
+service-account*.json
+*.serviceaccount.json
+.env
+.env.*
+
+# Sistem
+.DS_Store
+Thumbs.db
