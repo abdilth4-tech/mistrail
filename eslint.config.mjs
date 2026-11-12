@@ -22,7 +22,7 @@ export default [
       'no-empty': ['error', { allowEmptyCatch: true }]
     }
   },
-  { files: ['assets/js/landing-3d.js'], languageOptions: { sourceType: 'module' } },
+  { files: ['assets/js/landing-3d.js', 'assets/js/login-3d.js'], languageOptions: { sourceType: 'module' } },
   // Simulator = sumber data sintetis (nama node dsb. adalah DATA, bukan teks antarmuka) — sama seperti data Firestore.
   { files: ['assets/js/simulator.js'], rules: { 'mistrail/no-untranslated': 'off' } },
   {

@@ -98,7 +98,7 @@ function hero() {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(DPR);
   renderer.setClearColor(0x000000, 0);
-  const centered = mobile || !!canvas.closest('.auth-hero');   // panel login: bingkai di tengah
+  const centered = mobile;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
   const glow = glowTexture();
@@ -272,7 +272,7 @@ function hero() {
     const sc = Math.min(1, scrollY / innerHeight);
     const intro = 1 - easeOut(age / 2.6);        // kamera turun dari atas saat intro
     const ang = Math.sin(t * .05) * .22 + mouse.x * .35 + (centered ? 0 : -.18) + intro * .5;
-    const R = 25 - sc * 6 + intro * 6 + (canvas.closest('.auth-hero') ? 5 : 0), H = 10.5 + mouse.y * 2 - sc * 2 + intro * 9;
+    const R = 25 - sc * 6 + intro * 6, H = 10.5 + mouse.y * 2 - sc * 2 + intro * 9;
     camera.position.set(Math.sin(ang) * R + (centered ? 0 : -4), H, Math.cos(ang) * R);
     camera.lookAt(centered ? 0 : -3.5, 0.6, 0);
 

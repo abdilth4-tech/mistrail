@@ -156,9 +156,12 @@ h2, h3 { font-weight: 700; }
   color: var(--text); margin: 14px 0 14px 14px; border-radius: 28px; border: 1px solid var(--border); box-shadow: var(--sh-3);
   background: radial-gradient(900px 520px at 85% 15%, #DDF3EF 0%, transparent 60%), radial-gradient(700px 500px at 100% 100%, #E0EEFB 0%, transparent 60%), linear-gradient(180deg, #F9FBFD, #F1F5F9);
 }
-.auth-hero #hero3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.auth-hero #login3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.auth-hero { justify-content: flex-start; gap: 44px; }
+.auth-hero > p.xs { margin-top: auto !important; }
 .auth-hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
-  background: linear-gradient(180deg, rgba(248, 250, 252, .9) 0%, rgba(248, 250, 252, .35) 30%, rgba(248, 250, 252, 0) 55%, rgba(248, 250, 252, .85) 100%); }
+  background: linear-gradient(180deg, rgba(248, 250, 252, .92) 0%, rgba(248, 250, 252, .7) 30%, rgba(248, 250, 252, 0) 52%), linear-gradient(0deg, rgba(248, 250, 252, .75) 0%, rgba(248, 250, 252, 0) 14%); }
+@media (max-width: 1023.98px) { .auth-hero::after { background: linear-gradient(180deg, rgba(248, 250, 252, .9) 0%, rgba(248, 250, 252, .55) 55%, rgba(248, 250, 252, .85) 100%); } }
 .auth-hero > *:not(canvas) { position: relative; z-index: 1; }
 .auth-hero .brand { color: var(--text); }
 .auth-hero h1 { color: var(--text); font-size: clamp(2rem, 3.4vw, 3.1rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.04; max-width: 15ch; }
@@ -184,12 +187,13 @@ h2, h3 { font-weight: 700; }
 .auth-secure { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: .74rem; color: var(--faint); }
 .auth-secure .ico { width: 14px; height: 14px; }
 @media (max-width: 1023.98px) {
-  .auth-page { grid-template-columns: 1fr; }
+  .auth-page { grid-template-columns: minmax(0, 1fr); }
   .auth-hero { margin: 12px 12px 0; min-height: 300px; }
   .auth-form-wrap { padding: 24px 16px 40px; }
 }
 @media (max-width: 767.98px) {
-  .auth-hero { min-height: 220px; border-radius: 22px; }
+  .auth-hero { min-height: 0; border-radius: 22px; }
+  .auth-hero #login3d { display: none; }
   .auth-form { padding: 24px 20px; border-radius: 20px; }
 }
 
@@ -208,3 +212,9 @@ h2, h3 { font-weight: 700; }
 @media (min-width: 768px) { .mb-lang, .sheet-lang { display: none; } }
 /* HP sangat sempit: app bar tidak muat → pengalih bahasa cukup di lembar "Lainnya" */
 @media (max-width: 479.98px) { .mb-lang { display: none; } }
+/* Login di layar kecil: formulir selalu pas lebar layar (grid place-items:center membuatnya ikut lebar isi) */
+@media (max-width: 1023.98px) {
+  .auth-form-wrap { display: block; }
+  .auth-form { margin: 0 auto; min-width: 0; }
+  .auth-form .input, .auth-form .btn { min-width: 0; max-width: 100%; }
+}

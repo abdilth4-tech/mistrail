@@ -11,12 +11,12 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/light.css">
-  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
 </head>
 <body data-page="login">
   <div class="auth-page">
     <section class="auth-hero">
-      <canvas id="hero3d" aria-hidden="true"></canvas>
+      <canvas id="login3d" aria-hidden="true"></canvas>
       <a data-i18n-attr="aria-label" class="brand" href="index.html" style="position:relative" aria-label="MISTRAIL — beranda">
         <span class="logo" id="heroLogo"></span>
         <span data-i18n-html class="brand-text"><b>MISTRAIL</b><small>Early Warning System</small></span>
@@ -82,6 +82,6 @@
   <script src="assets/js/store.js"></script>
   <script src="assets/js/layout.js"></script>
   <script src="assets/js/pages/login.js"></script>
-  <script type="module" src="assets/js/landing-3d.js"></script>
+  <script type="module" src="assets/js/login-3d.js"></script>
 </body>
 </html>
