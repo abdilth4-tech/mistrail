@@ -18,8 +18,8 @@
       const L = lv ? u.LEVELS[lv] : null;
       const action = lv && g.headline[h.key] ? g.headline[h.key][lv] : 'status belum tersedia';
       return `<div class="status-item">
-        <span class="ico-box" style="background:${L ? L.bg : '#334155'};color:${L ? L.fg : '#fff'}">${u.icon(h.icon)}</span>
-        <div><b>${h.label}: <span class="lvl" style="color:${L ? (lv === 'normal' ? '#86EFAC' : lv === 'waspada' ? '#FDE047' : lv === 'siaga' ? '#FDBA74' : '#FCA5A5') : '#fff'}">${L ? L.label.toUpperCase() : u.DASH}</span></b>
+        <span class="ico-box" style="background:${L ? L.bg : 'var(--surface-3)'};color:${L ? L.fg : 'var(--muted)'}">${u.icon(h.icon)}</span>
+        <div><b>${h.label}: <span class="lvl" style="color:${L ? L.fg : 'var(--muted)'}">${L ? L.label.toUpperCase() : u.DASH}</span></b>
         <p>${u.esc(action.charAt(0).toUpperCase() + action.slice(1))}</p></div>
       </div>`;
     }).join('');

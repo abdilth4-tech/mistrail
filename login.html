@@ -3,34 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0B1220">
+  <meta name="theme-color" content="#F6F8FB">
   <title>Masuk · MISTRAIL</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/light.css">
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
 </head>
 <body data-page="login">
   <div class="auth-page">
     <section class="auth-hero">
-      <svg class="contours" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <g fill="none" stroke="#5EEAD4" stroke-width="1">
-          <path d="M-20 420C80 360 160 400 240 340S400 220 520 260 640 200 640 200"/>
-          <path d="M-20 450C90 390 170 430 250 370S410 250 530 290 640 230 640 230"/>
-          <path d="M-20 480C100 420 180 460 260 400S420 280 540 320 640 260 640 260"/>
-          <path d="M-20 510C110 450 190 490 270 430S430 310 550 350 640 290 640 290"/>
-          <path d="M-20 540C120 480 200 520 280 460S440 340 560 380 640 320 640 320"/>
-          <path d="M-20 570C130 510 210 550 290 490S450 370 570 410 640 350 640 350"/>
-          <path d="M-20 600C140 540 220 580 300 520S460 400 580 440 640 380 640 380"/>
-        </g>
-      </svg>
+      <canvas id="hero3d" aria-hidden="true"></canvas>
       <a class="brand" href="index.html" style="position:relative" aria-label="MISTRAIL — beranda">
         <span class="logo" id="heroLogo"></span>
         <span class="brand-text"><b>MISTRAIL</b><small>Early Warning System</small></span>
       </a>
       <div style="position:relative">
-        <h1>Peringatan dini bencana untuk desa pegunungan.</h1>
+        <span class="auth-pill"><b>IoT · LoRa</b>Dashboard petugas</span>
+        <h1>Membaca tanda alam, <em>sebelum bencana tiba.</em></h1>
         <p style="margin-top:14px">Stasiun cuaca IoT berbiaya rendah yang memantau lereng, sungai, udara, dan hutan setiap 10 menit — dan membunyikan sirene desa tanpa perlu internet.</p>
         <div class="auth-hz" id="heroHz"></div>
       </div>
@@ -74,6 +67,7 @@
           </div>
         </div>
         <a class="btn btn-ghost btn-block" href="panduan.html"><svg class="ico"><use href="#i-book"/></svg>Buka Panduan warga (tanpa login)</a>
+        <div class="auth-secure"><svg class="ico"><use href="#i-lock"/></svg>Login aman dengan Firebase Authentication</div>
       </form>
     </section>
   </div>
@@ -85,5 +79,6 @@
   <script src="assets/js/store.js"></script>
   <script src="assets/js/layout.js"></script>
   <script src="assets/js/pages/login.js"></script>
+  <script type="module" src="assets/js/landing-3d.js"></script>
 </body>
 </html>

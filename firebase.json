@@ -1,7 +1,7 @@
 {
   "hosting": {
     "public": ".",
-    "ignore": ["firebase.json", ".firebaserc", "firestore.rules", "firestore.indexes.json", "scripts/**", "**/node_modules/**", "*.md", "**/.*"],
+    "ignore": ["firebase.json", ".firebaserc", "firestore.rules", "firestore.indexes.json", "scripts/**", "**/node_modules/**", "*.md", "**/.*", "**/.*/**", "README*"],
     "cleanUrls": false,
     "headers": [
       { "source": "**/*.@(js|css)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=60" }] },
