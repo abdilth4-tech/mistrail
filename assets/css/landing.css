@@ -327,3 +327,15 @@ body.landing {
   .marquee-track, .scroll-cue::after, .hero-hud, .hero-float { animation: none; }
 }
 .auth-back { position: relative; display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; color: var(--ink-text); margin-bottom: 8px; }
+
+/* ---------- Pengalih bahasa ID/EN ---------- */
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 11px; background: rgba(255, 255, 255, .85); border: 1px solid var(--l-border); flex: none; }
+.lang-switch button { min-width: 32px; height: 32px; padding: 0 7px; border: 0; border-radius: 8px; background: transparent; color: var(--l-muted); font: 700 .74rem/1 var(--font); letter-spacing: .05em; cursor: pointer; transition: background .15s, color .15s; }
+.lang-switch button:hover { color: var(--l-text); background: rgba(15, 23, 42, .05); }
+.lang-switch button.on, .lang-switch button[aria-pressed="true"] { background: var(--l-brand); color: #fff; }
+.lang-switch button:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(20, 184, 166, .35); }
+.l-lang-drawer { display: none; }
+.l-drawer .l-lang-drawer { display: inline-flex; align-self: flex-start; margin-top: 24px; }
+.l-drawer .l-lang-drawer button { min-width: 48px; height: 40px; font-size: .86rem; }
+.l-drawer .l-btn { margin-top: auto; }
+@media (max-width: 860px) { .l-nav .l-lang { display: none; } }

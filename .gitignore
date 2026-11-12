@@ -16,3 +16,6 @@ service-account*.json
 # Sistem
 .DS_Store
 Thumbs.db
+
+# Katalog Lingui terkompilasi (antara; hasil akhirnya assets/js/i18n-catalogs.js)
+src/locales/*/messages.mjs

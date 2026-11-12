@@ -76,3 +76,34 @@ scripts/seed-virtual-nodes.js  seed node virtual ke Firestore
 
 Nama lokasi/desa dan koordinat (`config.js`), batas level final, apakah node mengirim nilai mentah
 sensor tanah, isi panduan warga, jalur evakuasi, titik kumpul (`guide-content.js`), dan nomor darurat.
+
+## Dwibahasa (Indonesia / English) — Lingui
+
+Bahasa utama **Indonesia** (`id`, sekaligus ID pesan) dan **Inggris** (`en`), memakai `@lingui/core` + `@lingui/cli`
+(tanpa React — situs ini HTML/JS murni).
+
+- **Ganti bahasa:** tombol **ID/EN** (navbar landing, login, topbar aplikasi, lembar "Lainnya" di HP, bar Panduan warga).
+  Pilihan disimpan di `localStorage` (`mt.lang`); bila belum pernah memilih, mengikuti bahasa peramban.
+  Semua teks langsung berganti **tanpa memuat ulang halaman**.
+- **Teks HTML:** tandai dengan `data-i18n` (teks), `data-i18n-html` (teks + tag inline), atau
+  `data-i18n-attr="placeholder aria-label title"`. Alat bantu: `npm run i18n:annotate` (tinjau hasilnya dengan `git diff`).
+- **Teks JS:** `MT.t('Teks Indonesia', { nilai })` untuk teks yang ditampilkan; `MT.tm('…')` untuk menandai data
+  (mis. isi panduan) yang diterjemahkan saat dirender. Saat bahasa berganti, store memancarkan event `'lang'`.
+- **Katalog:** `src/locales/{id,en}/messages.po`. Terjemahan Inggris ditulis manual di `scripts/translations.en.mjs`.
+- **Data tidak diterjemahkan:** nama node/gateway/lokasi yang diisi operator (sama seperti data Firestore).
+
+Alur setelah menambah/mengubah teks:
+
+```
+npm install          # sekali
+npm run build        # lint → cek HTML → ekstrak → sinkron EN → compile --strict → bundel runtime
+```
+
+Pengaman (build gagal bila ada yang terlewat):
+1. **ESLint** `mistrail/no-untranslated` — teks antarmuka di JS wajib lewat `t()`/`tm()`.
+2. **`npm run i18n:check`** — semua teks/atribut HTML yang terlihat wajib ditandai; skrip inline panjang dilarang.
+3. **Ekstraksi otomatis** (`lingui extract`) + **`i18n:sync`** — gagal bila ada pesan tanpa terjemahan Inggris.
+4. **`lingui compile --strict`** — gagal bila katalog Inggris belum lengkap.
+
+`firebase deploy` menjalankan `npm run build` otomatis (predeploy). Berkas runtime yang dihasilkan
+(`assets/js/vendor/lingui-core.js`, `assets/js/i18n-catalogs.js`) ikut di-commit agar situs tetap bisa dibuka tanpa build.

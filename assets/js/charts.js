@@ -100,7 +100,7 @@ window.MT = window.MT || {};
     return { callbacks: { label: (c) => ` ${c.dataset.label}: ${u.num(c.parsed.y, d)}${unit ? ' ' + unit : ''}` } };
   }
   function failBox(el, msg) {
-    el.innerHTML = `<div class="empty">${u.icon('activity')}<b>Grafik tidak dapat dimuat</b><span class="small">${u.esc(msg || 'Periksa koneksi internet (Chart.js dimuat dari CDN).')}</span></div>`;
+    el.innerHTML = `<div class="empty">${u.icon('activity')}<b>${MT.t('Grafik tidak dapat dimuat')}</b><span class="small">${u.esc(msg || MT.t('Periksa koneksi internet (Chart.js dimuat dari CDN).'))}</span></div>`;
   }
 
   MT.charts = { load, draw, levelBands, markers, axisX, axisY, tooltipUnit, failBox };

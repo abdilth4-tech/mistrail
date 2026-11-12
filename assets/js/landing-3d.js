@@ -442,11 +442,13 @@ function station() {
 
   // Label HTML yang mengikuti posisi 3D
   const LABELS = [
-    ['Antena LoRa 923,2 MHz', antTip], ['Anemometer', rotor], ['Penunjuk arah angin', vhead], ['BME280 · suhu & tekanan', shield],
-    ['Panel surya', panel], ['Penakar hujan', gauge], ['ESP32 · indeks dihitung di sini', led], ['Sensor tanah 20 / 50 / 100 cm', probes[1]]
+    [MT.tm('Antena LoRa 923,2 MHz'), antTip], [MT.tm('Anemometer'), rotor], [MT.tm('Penunjuk arah angin'), vhead], [MT.tm('BME280 · suhu & tekanan'), shield],
+    [MT.tm('Panel surya'), panel], [MT.tm('Penakar hujan'), gauge], [MT.tm('ESP32 · indeks dihitung di sini'), led], [MT.tm('Sensor tanah 20 / 50 / 100 cm'), probes[1]]
   ];
   const host = document.getElementById('stLabels');
-  const labelEls = LABELS.map(([txt]) => { const d = document.createElement('div'); d.className = 'st-label'; d.innerHTML = `<i></i><span>${txt}</span>`; host.appendChild(d); return d; });
+  const labelEls = LABELS.map(([txt]) => { const d = document.createElement('div'); d.className = 'st-label'; d.innerHTML = '<i></i><span></span>'; host.appendChild(d); return d; });
+  const drawLabels = () => LABELS.forEach(([txt], i) => { labelEls[i].lastChild.textContent = MT.t(txt); });
+  drawLabels(); MT.i18n.onChange(drawLabels);
   const v3 = new THREE.Vector3();
 
   const drag = dragRotate(stage);
@@ -566,7 +568,7 @@ function simulation() {
   const range = $('simRange'), play = $('simPlay');
   const ICON_PAUSE = play.innerHTML, ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 7 5.5Z"/></svg>';
   let hour = reduce ? 66 : 40, playing = !reduce;
-  const setPlaying = (p) => { playing = p; play.innerHTML = p ? ICON_PAUSE : ICON_PLAY; play.setAttribute('aria-label', p ? 'Jeda simulasi' : 'Putar simulasi'); };
+  const setPlaying = (p) => { playing = p; play.innerHTML = p ? ICON_PAUSE : ICON_PLAY; play.setAttribute('aria-label', p ? MT.t('Jeda simulasi') : MT.t('Putar simulasi')); };
   setPlaying(playing);
   play.addEventListener('click', () => { if (!playing && hour >= 72) hour = 0; setPlaying(!playing); });
   range.addEventListener('input', () => { hour = +range.value; setPlaying(false); apply(hour); if (reduce) renderer.render(scene, camera); });

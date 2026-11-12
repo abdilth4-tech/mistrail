@@ -3,9 +3,11 @@
  * Ganti nilai bertanda [ ... ] setelah lokasi pemasangan ditentukan.
  */
 window.MT = window.MT || {};
+// tm(): penanda teks untuk ekstraksi Lingui; diterjemahkan saat ditampilkan (MT.t).
+MT.tm = MT.tm || ((s) => s);
 MT.config = {
   appName: 'MISTRAIL',
-  tagline: 'Peringatan dini longsor, banjir bandang, cuaca ekstrem & kebakaran hutan',
+  tagline: MT.tm('Peringatan dini longsor, banjir bandang, cuaca ekstrem & kebakaran hutan'),
   locationName: '[NAMA LOKASI]',
   villageName: '[NAMA DESA]',
 
@@ -38,7 +40,7 @@ MT.config = {
     sirenIndex: 75,
     staleAfterMinutes: 20,
     updatedAt: null,
-    updatedBy: 'bawaan sistem'
+    updatedBy: MT.tm('bawaan sistem')
   },
 
   // Gateway dianggap offline jika tidak terlihat lebih lama dari ini (menit).
@@ -46,9 +48,9 @@ MT.config = {
 
   // Nomor darurat (placeholder) — tampil di Panduan warga.
   emergency: [
-    { label: 'BPBD', number: '[NOMOR BPBD]' },
-    { label: 'Kepala Desa', number: '[NOMOR KEPALA DESA]' },
-    { label: 'Puskesmas', number: '[NOMOR PUSKESMAS]' },
-    { label: 'Darurat nasional', number: '112' }
+    { label: MT.tm('BPBD'), number: '[NOMOR BPBD]' },
+    { label: MT.tm('Kepala Desa'), number: '[NOMOR KEPALA DESA]' },
+    { label: MT.tm('Puskesmas'), number: '[NOMOR PUSKESMAS]' },
+    { label: MT.tm('Darurat nasional'), number: '112' }
   ]
 };

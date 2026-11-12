@@ -13,7 +13,7 @@ window.MT = window.MT || {};
   function kmToLatLng(x, y) { return MT.sim.kmToLatLng(MT.config.origin, x, y); }
   function hasLeaflet() { return typeof window.L !== 'undefined'; }
   function fail(el) {
-    el.innerHTML = `<div class="empty">${u.icon('pin')}<b>Peta tidak dapat dimuat</b><span class="small">Periksa koneksi internet (Leaflet & ubin OpenStreetMap dimuat dari internet).</span></div>`;
+    el.innerHTML = `<div class="empty">${u.icon('pin')}<b>${MT.t('Peta tidak dapat dimuat')}</b><span class="small">${MT.t('Periksa koneksi internet (Leaflet & ubin OpenStreetMap dimuat dari internet).')}</span></div>`;
   }
 
   function baseMap(el, opts = {}) {
@@ -21,6 +21,7 @@ window.MT = window.MT || {};
     const c = kmToLatLng(2, 2);
     map.setView([c.lat, c.lng], 14);   // tampilan awal sebelum lapisan ditambahkan
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      // eslint-disable-next-line mistrail/no-untranslated -- atribusi lisensi OSM (nama merek)
       maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(map);
     L.control.scale({ metric: true, imperial: false, position: 'bottomright' }).addTo(map);
@@ -28,7 +29,7 @@ window.MT = window.MT || {};
       options: { position: 'topright' },
       onAdd() {
         const d = L.DomUtil.create('div', 'north');
-        d.setAttribute('role', 'img'); d.setAttribute('aria-label', 'Arah utara');
+        d.setAttribute('role', 'img'); d.setAttribute('aria-label', MT.t('Arah utara'));
         d.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2 6 20l6-4 6 4z" fill="#0E1726"/><path d="M12 2v14l6 4z" fill="#94A3B8"/></svg>';
         return d;
       }
@@ -142,13 +143,13 @@ window.MT = window.MT || {};
       const pts = r.points.map(([x, y]) => { const p = kmToLatLng(x, y); return [p.lat, p.lng]; });
       all.push(...pts);
       L.polyline(pts, { color: '#fff', weight: 8, opacity: .9 }).addTo(map);
-      L.polyline(pts, { color: '#16A34A', weight: 4.5, dashArray: '10 8' }).addTo(map).bindTooltip(u.esc(r.name), { sticky: true });
+      L.polyline(pts, { color: '#16A34A', weight: 4.5, dashArray: '10 8' }).addTo(map).bindTooltip(u.esc(MT.t(r.name)), { sticky: true });
     }
     for (const a of guide.assemblyPoints || []) {
       const p = kmToLatLng(a.xKm, a.yKm);
       all.push([p.lat, p.lng]);
       const icon = L.divIcon({ className: 'node-marker', iconSize: [34, 34], iconAnchor: [17, 17], html: `<div class="node-pin" style="background:#16A34A;width:34px;height:34px">${'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>'}</div>` });
-      L.marker([p.lat, p.lng], { icon, title: a.name }).addTo(map).bindPopup(`<b>${u.esc(a.name)}</b><br>${u.esc(a.note || '')}`);
+      L.marker([p.lat, p.lng], { icon, title: MT.t(a.name) }).addTo(map).bindPopup(`<b>${u.esc(MT.t(a.name))}</b><br>${u.esc(MT.t(a.note || ''))}`);
     }
     // area rawan: lereng atas (indikatif)
     const zone = [[0.3, 0.3], [3.7, 0.3], [3.7, 2.1], [0.3, 2.1]].map(([x, y]) => { const p = kmToLatLng(x, y); return [p.lat, p.lng]; });

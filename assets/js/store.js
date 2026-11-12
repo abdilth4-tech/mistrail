@@ -24,6 +24,8 @@ window.MT = window.MT || {};
   const mode = authMode === 'firebase' && cfg.dataSource === 'firestore' ? 'firebase' : 'demo';
 
   function emit(reason) { for (const fn of listeners) { try { fn(reason); } catch (e) { console.error(e); } } }
+  // Ganti bahasa (i18n.js) → semua pelanggan merender ulang teks dinamisnya.
+  window.addEventListener('mt:lang', () => emit('lang'));
 
   // =====================================================================
   // MODE DEMO
@@ -42,7 +44,7 @@ window.MT = window.MT || {};
     build() {
       const d = MT.sim.generate({
         origin: cfg.origin, thresholds: state.thresholds, scenarioEnd: demo.anchorMs, now: Date.now(),
-        gatewayName: 'Gateway ' + cfg.villageName
+        gatewayName: 'Gateway ' + cfg.villageName   // eslint-disable-line mistrail/no-untranslated -- nama perangkat (data)
       });
       demo.end = d.end;
       state.readings = d.readings;
@@ -203,7 +205,7 @@ window.MT = window.MT || {};
       return readyPromise || (readyPromise = (async () => {
         if (authMode === 'firebase') await fbAuth.init();
         await src.init();
-      })().catch(e => { console.error(e); u.toast('Gagal memuat: ' + e.message, 'error'); }));
+      })().catch(e => { console.error(e); u.toast(MT.t('Gagal memuat: {msg}', { msg: e.message }), 'error'); }));
     },
     subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
     thresholds() { return state.thresholds; },
@@ -246,11 +248,11 @@ window.MT = window.MT || {};
       u.ls.set('mt.showVirtual', !!v); emit('prefs');
     },
     saveNode(node, isNew) {
-      if (!MT.auth.isAdmin()) return Promise.reject(new Error('Hanya admin yang dapat mengubah data node.'));
+      if (!MT.auth.isAdmin()) return Promise.reject(new Error(MT.t('Hanya admin yang dapat mengubah data node.')));
       return src.saveNode(node, isNew);
     },
     saveThresholds(th) {
-      if (!MT.auth.isAdmin()) return Promise.reject(new Error('Hanya admin yang dapat mengubah ambang.'));
+      if (!MT.auth.isAdmin()) return Promise.reject(new Error(MT.t('Hanya admin yang dapat mengubah ambang.')));
       return src.saveThresholds(th);
     }
   };
@@ -280,7 +282,7 @@ window.MT = window.MT || {};
     },
     /** Masuk dengan akun Google (popup; jatuh ke redirect bila popup diblokir). */
     async loginGoogle() {
-      if (authMode !== 'firebase') throw new Error('Login Google membutuhkan konfigurasi Firebase.');
+      if (authMode !== 'firebase') throw new Error(MT.t('Login Google membutuhkan konfigurasi Firebase.'));
       await MT.store.ready();
       const p = new firebase.auth.GoogleAuthProvider();
       p.setCustomParameters({ prompt: 'select_account' });
@@ -295,7 +297,7 @@ window.MT = window.MT || {};
       }
     },
     loginDemo(role) {
-      const names = { admin: 'Admin Demo', operator: 'Operator Demo', viewer: 'Pemantau Demo' };
+      const names = { admin: MT.tm('Admin Demo'), operator: MT.tm('Operator Demo'), viewer: MT.tm('Pemantau Demo') };
       u.ls.set('mt.demo.user', { email: role + '@demo.mistrail', name: names[role], role });
     },
     async logout() {

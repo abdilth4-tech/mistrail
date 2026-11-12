@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#F6F8FB">
-  <title>Perangkat · MISTRAIL</title>
+  <title data-i18n>Perangkat · MISTRAIL</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,66 +24,69 @@
         <div id="listView" hidden>
           <div class="page-head">
             <div>
-              <div class="eyebrow">Jaringan</div>
-              <h1>Perangkat</h1>
-              <p>Node sensor dan gateway desa: status koneksi, daya, kualitas sinyal LoRa, dan kalibrasi sensor.</p>
+              <div data-i18n class="eyebrow">Jaringan</div>
+              <h1 data-i18n>Perangkat</h1>
+              <p data-i18n>Node sensor dan gateway desa: status koneksi, daya, kualitas sinyal LoRa, dan kalibrasi sensor.</p>
             </div>
-            <div class="page-actions"><button class="btn btn-primary" type="button" id="btnAdd" hidden><svg class="ico"><use href="#i-plus"/></svg>Tambah node</button></div>
+            <div class="page-actions"><button class="btn btn-primary" type="button" id="btnAdd" hidden><svg class="ico"><use href="#i-plus"/></svg><span data-i18n>Tambah node</span></button></div>
           </div>
-          <div class="notice notice-muted" id="roNote" hidden style="margin-bottom:20px"><svg class="ico"><use href="#i-lock"/></svg><span>Anda masuk sebagai <b id="roRole"></b>. Data perangkat hanya bisa dilihat; perubahan data node dan kalibrasi khusus admin.</span></div>
-          <section class="grid g-3" id="gwCards" aria-label="Gateway"></section>
+          <div class="notice notice-muted" id="roNote" hidden style="margin-bottom:20px"><svg class="ico"><use href="#i-lock"/></svg><span><span data-i18n>Anda masuk sebagai</span> <b id="roRole"></b><span data-i18n>. Data perangkat hanya bisa dilihat; perubahan data node dan kalibrasi khusus admin.</span></span></div>
+          <section data-i18n-attr="aria-label" class="grid g-3" id="gwCards" aria-label="Gateway"></section>
           <section class="card" style="margin-top:20px" aria-labelledby="dTitle">
-            <div class="card-head" style="padding-bottom:16px"><div><h2 id="dTitle">Node sensor</h2><div class="sub" id="dSub">—</div></div></div>
-            <div class="table-wrap"><table class="data" id="dTbl"><caption class="sr-only">Daftar node</caption>
-              <thead><tr><th scope="col" class="sticky-col">Node</th><th scope="col">Jenis</th><th scope="col">Status</th><th scope="col" class="r">Baterai</th><th scope="col" class="r">RSSI</th><th scope="col" class="r">SNR</th><th scope="col" class="r">Paket 24 jam</th><th scope="col">Data terakhir</th><th scope="col"><span class="sr-only">Aksi</span></th></tr></thead>
+            <div class="card-head" style="padding-bottom:16px"><div><h2 data-i18n id="dTitle">Node sensor</h2><div class="sub" id="dSub">—</div></div></div>
+            <div class="table-wrap"><table class="data" id="dTbl"><caption data-i18n class="sr-only">Daftar node</caption>
+              <thead><tr><th data-i18n scope="col" class="sticky-col">Node</th><th data-i18n scope="col">Jenis</th><th data-i18n scope="col">Status</th><th data-i18n scope="col" class="r">Baterai</th><th data-i18n scope="col" class="r">RSSI</th><th data-i18n scope="col" class="r">SNR</th><th data-i18n scope="col" class="r">Paket 24 jam</th><th data-i18n scope="col">Data terakhir</th><th data-i18n-html scope="col"><span class="sr-only">Aksi</span></th></tr></thead>
               <tbody></tbody></table></div>
           </section>
         </div>
 
         <!-- Detail perangkat -->
         <div id="detailView" hidden>
-          <a class="back" href="perangkat.html"><svg class="ico"><use href="#i-arrow-left"/></svg>Kembali ke perangkat</a>
+          <a class="back" href="perangkat.html"><svg class="ico"><use href="#i-arrow-left"/></svg><span data-i18n>Kembali ke perangkat</span></a>
           <div class="page-head">
             <div><h1 id="pdTitle">—</h1><div class="meta-row" id="pdMeta"></div></div>
-            <div class="page-actions"><a class="btn btn-sm" id="pdNodeLink" href="#"><svg class="ico"><use href="#i-activity"/></svg>Lihat data sensor</a></div>
+            <div class="page-actions"><a class="btn btn-sm" id="pdNodeLink" href="#"><svg class="ico"><use href="#i-activity"/></svg><span data-i18n>Lihat data sensor</span></a></div>
           </div>
-          <div class="notice notice-muted" id="roNote2" hidden style="margin-bottom:20px"><svg class="ico"><use href="#i-lock"/></svg><span>Mode baca saja — hanya admin yang dapat mengubah data node dan kalibrasi.</span></div>
+          <div class="notice notice-muted" id="roNote2" hidden style="margin-bottom:20px"><svg class="ico"><use href="#i-lock"/></svg><span data-i18n>Mode baca saja — hanya admin yang dapat mengubah data node dan kalibrasi.</span></div>
           <div class="grid g-2">
             <section class="card" aria-labelledby="infoTitle">
-              <div class="card-head"><div><h2 id="infoTitle">Data node</h2><div class="sub">Disimpan di nodes/{nodeId}</div></div></div>
+              <div class="card-head"><div><h2 data-i18n id="infoTitle">Data node</h2><div data-i18n class="sub">Disimpan di nodes/{nodeId}</div></div></div>
               <div class="card-body"><form id="infoForm" novalidate></form></div>
             </section>
             <section class="card" aria-labelledby="calTitle">
-              <div class="card-head"><div><h2 id="calTitle">Kalibrasi sensor</h2><div class="sub">Disimpan di Firestore; pengiriman ke node ditentukan terpisah</div></div></div>
+              <div class="card-head"><div><h2 data-i18n id="calTitle">Kalibrasi sensor</h2><div data-i18n class="sub">Disimpan di Firestore; pengiriman ke node ditentukan terpisah</div></div></div>
               <div class="card-body"><form id="calForm" novalidate></form></div>
             </section>
           </div>
           <section class="card" style="margin-top:20px" aria-labelledby="hTitle">
-            <div class="card-head"><div><h2 id="hTitle">Riwayat kesehatan perangkat</h2><div class="sub">7 hari terakhir · rata-rata per jam</div></div></div>
+            <div class="card-head"><div><h2 data-i18n id="hTitle">Riwayat kesehatan perangkat</h2><div data-i18n class="sub">7 hari terakhir · rata-rata per jam</div></div></div>
             <div class="card-body">
               <div class="grid g-3">
-                <div><h3 class="small" style="margin-bottom:8px">RSSI (dBm)</h3><div class="chart-box sm"><canvas id="chRssi" role="img" aria-label="Grafik RSSI 7 hari"></canvas></div></div>
-                <div><h3 class="small" style="margin-bottom:8px">SNR (dB)</h3><div class="chart-box sm"><canvas id="chSnr" role="img" aria-label="Grafik SNR 7 hari"></canvas></div></div>
-                <div><h3 class="small" style="margin-bottom:8px">Baterai (V)</h3><div class="chart-box sm" id="boxBat"><canvas id="chBat" role="img" aria-label="Grafik baterai 7 hari"></canvas></div></div>
+                <div><h3 data-i18n class="small" style="margin-bottom:8px">RSSI (dBm)</h3><div class="chart-box sm"><canvas data-i18n-attr="aria-label" id="chRssi" role="img" aria-label="Grafik RSSI 7 hari"></canvas></div></div>
+                <div><h3 data-i18n class="small" style="margin-bottom:8px">SNR (dB)</h3><div class="chart-box sm"><canvas data-i18n-attr="aria-label" id="chSnr" role="img" aria-label="Grafik SNR 7 hari"></canvas></div></div>
+                <div><h3 data-i18n class="small" style="margin-bottom:8px">Baterai (V)</h3><div class="chart-box sm" id="boxBat"><canvas data-i18n-attr="aria-label" id="chBat" role="img" aria-label="Grafik baterai 7 hari"></canvas></div></div>
               </div>
             </div>
           </section>
         </div>
 
-        <div id="nfView" hidden><div class="card"><div class="empty" style="padding:64px 20px"><svg class="ico"><use href="#i-alert"/></svg><b>Node tidak ditemukan</b><a class="btn btn-primary" href="perangkat.html">Ke daftar perangkat</a></div></div></div>
+        <div id="nfView" hidden><div class="card"><div class="empty" style="padding:64px 20px"><svg class="ico"><use href="#i-alert"/></svg><b data-i18n>Node tidak ditemukan</b><a data-i18n class="btn btn-primary" href="perangkat.html">Ke daftar perangkat</a></div></div></div>
       </main>
     </div>
   </div>
 
   <dialog class="modal" id="addDlg" aria-labelledby="addTitle">
     <form method="dialog" id="addForm" novalidate>
-      <div class="modal-head"><h2 id="addTitle">Tambah node</h2><button class="icon-btn" type="button" data-close aria-label="Tutup"><svg class="ico"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h2 data-i18n id="addTitle">Tambah node</h2><button data-i18n-attr="aria-label" class="icon-btn" type="button" data-close aria-label="Tutup"><svg class="ico"><use href="#i-x"/></svg></button></div>
       <div class="modal-body" id="addBody"></div>
-      <div class="modal-foot"><button class="btn" type="button" data-close>Batal</button><button class="btn btn-primary" type="submit">Simpan node</button></div>
+      <div class="modal-foot"><button data-i18n class="btn" type="button" data-close>Batal</button><button data-i18n class="btn btn-primary" type="submit">Simpan node</button></div>
     </form>
   </dialog>
 
   <script src="assets/js/config.js"></script>
+  <script src="assets/js/vendor/lingui-core.js"></script>
+  <script src="assets/js/i18n-catalogs.js"></script>
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/utils.js"></script>
   <script src="assets/js/simulator.js"></script>
   <script src="assets/js/guide-content.js"></script>

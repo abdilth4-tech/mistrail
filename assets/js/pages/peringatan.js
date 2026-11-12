@@ -2,20 +2,25 @@
 (async function () {
   'use strict';
   await MT.app.boot();
-  const u = MT.u, S = MT.store, $ = u.$;
+  const u = MT.u, S = MT.store, $ = u.$, t = MT.t;
   const H = 3600000;
   let shown = 30;
   let tlHazard = 'landslide';
   const seen = new Set(S.alerts().map(a => a.id));
 
   // ---------- Filter ----------
-  $('#fHz').insertAdjacentHTML('beforeend', u.HAZARDS.map(h => `<option value="${h.key}">${h.label}</option>`).join(''));
+  // Opsi pertama ("Semua …") ada di HTML; sisanya diisi ulang saat bahasa berganti, pilihan tetap dipertahankan.
+  function fillOptions(sel, html) { const el = $(sel), v = el.value; while (el.options.length > 1) el.remove(1); el.insertAdjacentHTML('beforeend', html); el.value = v; }
+  const drawFilters = () => {
+    fillOptions('#fHz', u.HAZARDS.map(h => `<option value="${h.key}">${u.esc(h.label)}</option>`).join(''));
+    fillOptions('#fLv', u.LEVEL_ORDER.map(k => `<option value="${k}">${u.esc(u.LEVELS[k].label)}</option>`).join(''));
+    $('#fTo').placeholder = t('sekarang');
+  };
+  drawFilters();
   $('#fNode').insertAdjacentHTML('beforeend', S.nodes().map(n => `<option value="${u.esc(n.id)}">${u.esc(n.id)} · ${u.esc(n.name)}</option>`).join(''));
-  $('#fLv').insertAdjacentHTML('beforeend', u.LEVEL_ORDER.map(k => `<option value="${k}">${u.LEVELS[k].label}</option>`).join(''));
   const end0 = S.lastUpdate() || Date.now();
   $('#fFrom').value = u.toInput(end0 - 72 * H);
   $('#fTo').value = '';
-  $('#fTo').placeholder = 'sekarang';
   const f = () => ({
     hz: $('#fHz').value, node: $('#fNode').value, lv: $('#fLv').value, siren: $('#fSiren').checked,
     from: u.fromInput($('#fFrom').value), to: u.fromInput($('#fTo').value)
@@ -41,7 +46,7 @@
 
   // ---------- Daftar ----------
   function renderList(list) {
-    $('#lsSub').textContent = `${u.num(list.length)} peringatan sesuai filter · terbaru di atas`;
+    $('#lsSub').textContent = t('{n} peringatan sesuai filter · terbaru di atas', { n: u.num(list.length) });
     $('#list').innerHTML = list.slice(0, shown).map(a => {
       const n = S.node(a.nodeId), h = u.HAZARD[a.hazard];
       const up = u.levelRank(a.toLevel) > u.levelRank(a.fromLevel);
@@ -50,26 +55,29 @@
         <div class="t">${u.time(a.ts)}<small>${u.dateShort(a.ts)}</small></div>
         <span class="ico-box hz-ico" title="${h.label}">${u.icon(h.icon)}</span>
         <div class="what">
-          <div><b>${h.label}</b> ${up ? 'naik' : 'turun'} · <a href="node.html?id=${encodeURIComponent(a.nodeId)}">${u.esc(a.nodeId)}</a> ${n ? u.esc(n.name) : ''} ${u.virtualTag(n)}</div>
-          <div class="meta">${a.note ? u.esc(a.note) : (n ? u.NODE_TYPE[n.type] : '')}</div>
+          <div><b>${h.label}</b> ${up ? t('naik') : t('turun')} · <a href="node.html?id=${encodeURIComponent(a.nodeId)}">${u.esc(a.nodeId)}</a> ${n ? u.esc(n.name) : ''} ${u.virtualTag(n)}</div>
+          <div class="meta">${a.note || a.noteMsg ? u.esc(u.alertNote(a)) : (n ? u.NODE_TYPE[n.type] : '')}</div>
         </div>
         <div class="right">
-          <span class="badge lv-${a.fromLevel}">${u.LEVELS[a.fromLevel].label}</span><span class="arrow" aria-label="menjadi">→</span>${u.badge(a.toLevel, a.value)}
-          ${a.sirenTriggered ? `<span class="siren-flag">${u.icon('siren')}Sirene</span>` : ''}
+          <span class="badge lv-${a.fromLevel}">${u.LEVELS[a.fromLevel].label}</span><span class="arrow" aria-label="${t('menjadi')}">→</span>${u.badge(a.toLevel, a.value)}
+          ${a.sirenTriggered ? `<span class="siren-flag">${u.icon('siren')}${t('Sirene')}</span>` : ''}
         </div>
       </li>`;
-    }).join('') || `<li class="empty">${u.icon('bell')}<b>Tidak ada peringatan</b><span class="small">Coba longgarkan filter.</span></li>`;
+    }).join('') || `<li class="empty">${u.icon('bell')}<b>${t('Tidak ada peringatan')}</b><span class="small">${t('Coba longgarkan filter.')}</span></li>`;
     $('#more').hidden = list.length <= shown;
-    $('#moreTxt').textContent = `Menampilkan ${Math.min(shown, list.length)} dari ${list.length}`;
+    $('#moreTxt').textContent = t('Menampilkan {a} dari {b}', { a: Math.min(shown, list.length), b: list.length });
   }
   $('#btnMore').addEventListener('click', () => { shown += 30; render(); });
 
   // ---------- Garis waktu ----------
   const tlSeg = $('#tlSeg');
-  tlSeg.innerHTML = u.HAZARDS.map(h => `<button type="button" data-hz="${h.key}" aria-pressed="${h.key === tlHazard}">${h.short}</button>`).join('');
+  const drawTlControls = () => {
+    tlSeg.innerHTML = u.HAZARDS.map(h => `<button type="button" data-hz="${h.key}" aria-pressed="${h.key === tlHazard}">${u.esc(h.short)}</button>`).join('');
+    $('#tlLegend').innerHTML = u.LEVEL_ORDER.map(k => `<span class="sw"><i style="background:${u.LEVELS[k].strong}"></i>${u.LEVELS[k].label}</span>`).join('') + `<span class="sw"><i style="background:#fff;border:2px solid #0E1726;border-radius:50%"></i>${t('Titik = waktu perubahan level')}</span>`;
+  };
+  drawTlControls();
   function setTl(k) { tlHazard = k; u.$$('button', tlSeg).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.hz === k))); }
   tlSeg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; setTl(b.dataset.hz); renderTimeline(); });
-  $('#tlLegend').innerHTML = u.LEVEL_ORDER.map(k => `<span class="sw"><i style="background:${u.LEVELS[k].strong}"></i>${u.LEVELS[k].label}</span>`).join('') + `<span class="sw"><i style="background:#fff;border:2px solid #0E1726;border-radius:50%"></i>Titik = waktu perubahan level</span>`;
 
   function renderTimeline() {
     const x = f();
@@ -81,10 +89,10 @@
     for (const a of al) { if (!byNode.has(a.nodeId)) byNode.set(a.nodeId, []); byNode.get(a.nodeId).push(a); }
     // urutkan baris menurut waktu kenaikan pertama (memperlihatkan perambatan, mis. hulu → tengah → desa)
     const order = [...byNode.entries()].sort((a, b) => a[1][0].ts - b[1][0].ts);
-    $('#tlSub').textContent = `${u.HAZARD[tlHazard].label} · ${u.dateTime(t0)} – ${u.dateTime(t1)} WIB · baris diurutkan menurut perubahan pertama`;
+    $('#tlSub').textContent = t('{hazard} · {from} – {to} WIB · baris diurutkan menurut perubahan pertama', { hazard: u.HAZARD[tlHazard].label, from: u.dateTime(t0), to: u.dateTime(t1) });
     const ticks = [];
     for (let i = 0; i <= 6; i++) { const ts = t0 + span * i / 6; ticks.push(`<span style="left:${(i / 6 * 100).toFixed(2)}%">${span > 30 * H ? u.dateShort(ts) + ' ' : ''}${u.time(ts)}</span>`); }
-    if (!order.length) { $('#timeline').innerHTML = `<div class="empty">${u.icon('activity')}<b>Tidak ada perubahan level</b><span class="small">Tidak ada peringatan ${u.HAZARD[tlHazard].label.toLowerCase()} dalam rentang ini.</span></div>`; return; }
+    if (!order.length) { $('#timeline').innerHTML = `<div class="empty">${u.icon('activity')}<b>${t('Tidak ada perubahan level')}</b><span class="small">${t('Tidak ada peringatan {hazard} dalam rentang ini.', { hazard: u.HAZARD[tlHazard].label.toLowerCase() })}</span></div>`; return; }
     $('#timeline').innerHTML = `<div class="tl-axis">${ticks.join('')}</div>` + order.map(([id, list]) => {
       const n = S.node(id);
       const segs = [];
@@ -111,14 +119,14 @@
       const dur = u.duration(((e.offAt || Date.now()) - e.onAt) / 60000);
       return `<tr>
         <td class="nowrap tnum">${u.dateTime(e.onAt)}</td>
-        <td class="nowrap tnum">${e.offAt ? u.dateTime(e.offAt) : '<span class="siren-flag">' + u.icon('siren') + 'Masih menyala</span>'}</td>
+        <td class="nowrap tnum">${e.offAt ? u.dateTime(e.offAt) : '<span class="siren-flag">' + u.icon('siren') + t('Masih menyala') + '</span>'}</td>
         <td class="nowrap">${dur}</td>
         <td class="nowrap"><a class="node-link" href="node.html?id=${encodeURIComponent(e.reason.nodeId)}">${u.esc(e.reason.nodeId)}</a> <span class="muted">${n ? u.esc(n.name) : ''}</span></td>
         <td class="nowrap">${u.HAZARD[e.reason.hazard] ? u.HAZARD[e.reason.hazard].label : u.esc(e.reason.hazard)}</td>
         <td class="r">${u.badge(u.levelOf(e.reason.value), e.reason.value)}</td>
         <td>${u.esc(e.gatewayId)}</td>
       </tr>`;
-    }).join('') || `<tr><td colspan="7"><div class="empty">${u.icon('siren')}<b>Tidak ada aktivitas sirene</b></div></td></tr>`;
+    }).join('') || `<tr><td colspan="7"><div class="empty">${u.icon('siren')}<b>${t('Tidak ada aktivitas sirene')}</b></div></td></tr>`;
   }
 
   function render() {
@@ -127,5 +135,8 @@
     renderList(list); renderTimeline(); renderSiren();
   }
   render();
-  S.subscribe(reason => { if (reason !== 'prefs') render(); });
+  S.subscribe(reason => {
+    if (reason === 'lang') { drawFilters(); drawTlControls(); }
+    if (reason !== 'prefs') render();
+  });
 })();

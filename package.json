@@ -1,0 +1,26 @@
+{
+  "name": "mistrail-web",
+  "private": true,
+  "description": "MISTRAIL web app — tooling i18n (Lingui) & lint",
+  "scripts": {
+    "lint": "eslint .",
+    "i18n:check": "node scripts/i18n/check-html.mjs",
+    "i18n:extract": "lingui extract --clean",
+    "i18n:sync": "node scripts/i18n/sync-en.mjs",
+    "i18n:compile": "lingui compile --strict",
+    "i18n:bundle": "node scripts/i18n/bundle.mjs",
+    "i18n:annotate": "node scripts/i18n/annotate-html.mjs",
+    "i18n": "npm run i18n:extract && npm run i18n:sync && npm run i18n:compile && npm run i18n:bundle",
+    "build": "npm run lint && npm run i18n:check && npm run i18n",
+    "serve": "python -m http.server 8080"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@lingui/cli": "^6.12.0",
+    "@lingui/core": "^6.12.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.14.0",
+    "globals": "^17.14.0",
+    "node-html-parser": "^9.0.7"
+  }
+}

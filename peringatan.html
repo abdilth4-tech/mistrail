@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#F6F8FB">
-  <title>Peringatan · MISTRAIL</title>
+  <title data-i18n>Peringatan · MISTRAIL</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,26 +20,26 @@
       <main id="main" class="main" tabindex="-1">
         <div class="page-head">
           <div>
-            <div class="eyebrow">Kejadian</div>
-            <h1>Peringatan</h1>
-            <p>Semua perubahan level bahaya di tiap node dan aktivitas sirene gateway. Peringatan baru muncul otomatis di atas daftar.</p>
+            <div data-i18n class="eyebrow">Kejadian</div>
+            <h1 data-i18n>Peringatan</h1>
+            <p data-i18n>Semua perubahan level bahaya di tiap node dan aktivitas sirene gateway. Peringatan baru muncul otomatis di atas daftar.</p>
           </div>
         </div>
 
-        <div class="tabs" role="tablist" aria-label="Jenis log">
-          <button role="tab" id="tabA" aria-controls="panelA" aria-selected="true">Perubahan level <span class="count" id="cntA">0</span></button>
-          <button role="tab" id="tabS" aria-controls="panelS" aria-selected="false" tabindex="-1">Log sirene <span class="count" id="cntS">0</span></button>
+        <div data-i18n-attr="aria-label" class="tabs" role="tablist" aria-label="Jenis log">
+          <button role="tab" id="tabA" aria-controls="panelA" aria-selected="true"><span data-i18n>Perubahan level</span> <span class="count" id="cntA">0</span></button>
+          <button role="tab" id="tabS" aria-controls="panelS" aria-selected="false" tabindex="-1"><span data-i18n>Log sirene</span> <span class="count" id="cntS">0</span></button>
         </div>
 
-        <section class="card" aria-label="Filter">
+        <section data-i18n-attr="aria-label" class="card" aria-label="Filter">
           <div class="card-body filters">
             <div class="filter-row">
-              <div class="field"><label for="fHz">Bahaya</label><select class="input" id="fHz"><option value="">Semua bahaya</option></select></div>
-              <div class="field"><label for="fNode">Node</label><select class="input" id="fNode"><option value="">Semua node</option></select></div>
-              <div class="field"><label for="fLv">Level tujuan</label><select class="input" id="fLv"><option value="">Semua level</option></select></div>
-              <div class="field"><label for="fFrom">Dari</label><input class="input" type="datetime-local" id="fFrom"></div>
-              <div class="field"><label for="fTo">Sampai</label><input class="input" type="datetime-local" id="fTo"></div>
-              <label class="switch" style="align-self:end"><input type="checkbox" id="fSiren"><span class="track" aria-hidden="true"></span>Hanya yang memicu sirene</label>
+              <div class="field"><label data-i18n for="fHz">Bahaya</label><select class="input" id="fHz"><option data-i18n value="">Semua bahaya</option></select></div>
+              <div class="field"><label data-i18n for="fNode">Node</label><select class="input" id="fNode"><option data-i18n value="">Semua node</option></select></div>
+              <div class="field"><label data-i18n for="fLv">Level tujuan</label><select class="input" id="fLv"><option data-i18n value="">Semua level</option></select></div>
+              <div class="field"><label data-i18n for="fFrom">Dari</label><input class="input" type="datetime-local" id="fFrom"></div>
+              <div class="field"><label data-i18n for="fTo">Sampai</label><input class="input" type="datetime-local" id="fTo"></div>
+              <label class="switch" style="align-self:end"><input type="checkbox" id="fSiren"><span class="track" aria-hidden="true"></span><span data-i18n>Hanya yang memicu sirene</span></label>
             </div>
           </div>
         </section>
@@ -47,8 +47,8 @@
         <div id="panelA" role="tabpanel" aria-labelledby="tabA">
           <section class="card" style="margin-top:20px" aria-labelledby="tlTitle">
             <div class="card-head">
-              <div><h2 id="tlTitle">Garis waktu</h2><div class="sub" id="tlSub">Urutan level per node dalam rentang terpilih</div></div>
-              <div class="seg" role="group" aria-label="Bahaya untuk garis waktu" id="tlSeg"></div>
+              <div><h2 data-i18n id="tlTitle">Garis waktu</h2><div data-i18n class="sub" id="tlSub">Urutan level per node dalam rentang terpilih</div></div>
+              <div data-i18n-attr="aria-label" class="seg" role="group" aria-label="Bahaya untuk garis waktu" id="tlSeg"></div>
             </div>
             <div class="card-body">
               <div class="tl-scroll"><div class="tl-inner tl" id="timeline"></div></div>
@@ -58,18 +58,18 @@
 
           <section class="card" style="margin-top:20px" aria-labelledby="lsTitle">
             <div class="card-head" style="padding-bottom:12px">
-              <div><h2 id="lsTitle">Daftar peringatan</h2><div class="sub" id="lsSub">—</div></div>
+              <div><h2 data-i18n id="lsTitle">Daftar peringatan</h2><div class="sub" id="lsSub">—</div></div>
             </div>
             <ul class="alist" id="list" style="border-top:1px solid var(--border)"></ul>
-            <div class="card-foot" id="more" hidden><span class="muted" id="moreTxt"></span><button class="btn btn-sm" type="button" id="btnMore">Muat lebih banyak</button></div>
+            <div class="card-foot" id="more" hidden><span class="muted" id="moreTxt"></span><button data-i18n class="btn btn-sm" type="button" id="btnMore">Muat lebih banyak</button></div>
           </section>
         </div>
 
         <div id="panelS" role="tabpanel" aria-labelledby="tabS" hidden>
           <section class="card" style="margin-top:20px" aria-labelledby="sTitle">
-            <div class="card-head" style="padding-bottom:16px"><div><h2 id="sTitle">Log sirene</h2><div class="sub">Dari sirenEvents gateway · sirene menyala tanpa internet saat indeks ≥ ambang atau api terdeteksi</div></div></div>
-            <div class="table-wrap"><table class="data" id="sTbl"><caption class="sr-only">Log sirene</caption>
-              <thead><tr><th scope="col">Nyala</th><th scope="col">Mati</th><th scope="col">Durasi</th><th scope="col">Pemicu</th><th scope="col">Bahaya</th><th scope="col" class="r">Nilai</th><th scope="col">Gateway</th></tr></thead>
+            <div class="card-head" style="padding-bottom:16px"><div><h2 data-i18n id="sTitle">Log sirene</h2><div data-i18n class="sub">Dari sirenEvents gateway · sirene menyala tanpa internet saat indeks ≥ ambang atau api terdeteksi</div></div></div>
+            <div class="table-wrap"><table class="data" id="sTbl"><caption data-i18n class="sr-only">Log sirene</caption>
+              <thead><tr><th data-i18n scope="col">Nyala</th><th data-i18n scope="col">Mati</th><th data-i18n scope="col">Durasi</th><th data-i18n scope="col">Pemicu</th><th data-i18n scope="col">Bahaya</th><th data-i18n scope="col" class="r">Nilai</th><th data-i18n scope="col">Gateway</th></tr></thead>
               <tbody></tbody></table></div>
           </section>
         </div>
@@ -78,6 +78,9 @@
   </div>
 
   <script src="assets/js/config.js"></script>
+  <script src="assets/js/vendor/lingui-core.js"></script>
+  <script src="assets/js/i18n-catalogs.js"></script>
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/utils.js"></script>
   <script src="assets/js/simulator.js"></script>
   <script src="assets/js/guide-content.js"></script>

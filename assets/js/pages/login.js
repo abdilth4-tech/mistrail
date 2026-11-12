@@ -5,7 +5,9 @@
   MT.app.sprite();
   $('#heroLogo').innerHTML = MT.app.LOGO;
   $('#loc').textContent = MT.config.locationName;
-  $('#heroHz').innerHTML = u.HAZARDS.map(h => `<span>${u.icon(h.icon)}${h.label}</span>`).join('');
+  const t = MT.t;
+  const drawHz = () => { $('#heroHz').innerHTML = u.HAZARDS.map(h => `<span>${u.icon(h.icon)}${u.esc(h.label)}</span>`).join(''); };
+  drawHz();
 
   const raw = u.param('next') || 'dashboard.html';
   const next = /^[a-z-]+\.html(\?[\w=&%.-]*)?$/i.test(raw) ? raw : 'dashboard.html';   // cegah open redirect
@@ -14,7 +16,9 @@
   $('#demoRoles').hidden = !demo;
   $('#googleWrap').hidden = demo;
   const err = $('#err');
-  const showErr = (msg) => { err.textContent = msg; err.hidden = false; };
+  let errFn = null;   // pesan galat disimpan sebagai fungsi agar ikut berganti bahasa
+  const showErr = (fn) => { errFn = fn; err.textContent = fn(); err.hidden = false; };
+  MT.i18n.onChange(() => { drawHz(); if (errFn && !err.hidden) err.textContent = errFn(); });
 
   // Sudah masuk? langsung lanjut (termasuk kembali dari redirect Google)
   if (demo) { if (MT.auth.user()) location.replace(next); }
@@ -28,28 +32,28 @@
 
   function authMessage(ex) {
     const c = ex.code || '';
-    if (/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)) return 'Email atau kata sandi salah.';
-    if (/too-many-requests/.test(c)) return 'Terlalu banyak percobaan. Coba lagi beberapa saat lagi.';
-    if (/popup-closed-by-user/.test(c)) return 'Jendela login Google ditutup sebelum selesai.';
-    if (/unauthorized-domain/.test(c)) return 'Domain ini belum diizinkan di Firebase Authentication.';
-    if (/network-request-failed/.test(c)) return 'Koneksi internet bermasalah.';
-    return 'Gagal masuk: ' + (ex.message || c);
+    if (/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)) return () => t('Email atau kata sandi salah.');
+    if (/too-many-requests/.test(c)) return () => t('Terlalu banyak percobaan. Coba lagi beberapa saat lagi.');
+    if (/popup-closed-by-user/.test(c)) return () => t('Jendela login Google ditutup sebelum selesai.');
+    if (/unauthorized-domain/.test(c)) return () => t('Domain ini belum diizinkan di Firebase Authentication.');
+    if (/network-request-failed/.test(c)) return () => t('Koneksi internet bermasalah.');
+    return () => t('Gagal masuk: {msg}', { msg: ex.message || c });
   }
 
   $('#loginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     err.hidden = true;
     const email = $('#email').value.trim(), pw = $('#password').value;
-    if (!/^\S+@\S+\.\S+$/.test(email)) { showErr('Masukkan alamat email yang valid.'); $('#email').focus(); return; }
-    if (!demo && !pw) { showErr('Masukkan kata sandi.'); $('#password').focus(); return; }
+    if (!/^\S+@\S+\.\S+$/.test(email)) { showErr(() => t('Masukkan alamat email yang valid.')); $('#email').focus(); return; }
+    if (!demo && !pw) { showErr(() => t('Masukkan kata sandi.')); $('#password').focus(); return; }
     const btn = $('button[type=submit]', e.target);
-    btn.disabled = true; btn.textContent = 'Memproses…';
+    btn.disabled = true; btn.textContent = t('Memproses…');
     try {
       await MT.auth.login(email, pw);
       location.replace(next);
     } catch (ex) {
       showErr(authMessage(ex));
-      btn.disabled = false; btn.textContent = 'Masuk';
+      btn.disabled = false; btn.textContent = t('Masuk');
     }
   });
 

@@ -13,6 +13,10 @@
   else { root.MT = root.MT || {}; root.MT.sim = factory(); }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
+  // tm(): penanda ekstraksi Lingui. Catatan disimpan sebagai { id, values } (noteMsg) agar UI dapat menerjemahkannya;
+  // field `note` (teks Indonesia jadi) tetap ada untuk kompatibilitas data/gateway.
+  const tm = (s) => s;
+  const msg = (id, values = {}) => ({ id, values, text: id.replace(/\{(\w+)\}/g, (_, k) => (k in values ? values[k] : '{' + k + '}')) });
 
   const STEP = 10 * 60 * 1000;
   const H = 60 * 60 * 1000;
@@ -259,7 +263,7 @@
                 id: id + '-' + hz + '-' + ts, ts, nodeId: id, hazard: hz,
                 fromLevel: LEVEL_ORDER[prevLv[hz]], toLevel: to, value: indices[hz],
                 sirenTriggered: indices[hz] >= sirenIndex || (hz === 'fire' && flame),
-                note: rising ? noteFor(hz, rec, type) : (lvIdx[hz] === 0 ? 'Kondisi kembali normal' : 'Kondisi mereda')
+                ...noteFields(rising ? noteFor(hz, rec, type) : msg(lvIdx[hz] === 0 ? tm('Kondisi kembali normal') : tm('Kondisi mereda')))
               });
             }
             prevLv[hz] = lvIdx[hz];
@@ -325,21 +329,22 @@
 
     const analysis = {
       siagaToAwasHours: 7.7, floodLeadTimeMin: 70, squallPropagationMin: 40, smokeDetectionMin: 40,
-      source: 'simulasi 72 jam, 12 node, lereng 4 × 4 km'
+      source: tm('simulasi 72 jam, 12 node, lereng 4 × 4 km')
     };
 
     return { start, end, scenarioStart: scen0, scenarioEnd: scenEnd, nodes, readings, alerts, sirenEvents, gateways: [gateway], analysis };
   }
 
+  function noteFields(m) { return m ? { note: m.text, noteMsg: { id: m.id, values: m.values } } : { note: null }; }
   function noteFor(hz, rd, type) {
-    if (hz === 'landslide') return `Tanah 50 cm ${f1(rd.soil.d50)}% · kemiringan berubah ${f1(rd.tilt.deltaDeg)}°`;
+    if (hz === 'landslide') return msg(tm('Tanah 50 cm {soil}% · kemiringan berubah {tilt}°'), { soil: f1(rd.soil.d50), tilt: f1(rd.tilt.deltaDeg) });
     if (hz === 'flood') return type === 'river_gauge' && rd.water
-      ? `Muka air ${rd.water.levelCm} cm, naik ${rd.water.rise10mCm} cm/10 menit`
-      : `Hujan 1 jam ${f1(rd.rain.mm1h)} mm`;
+      ? msg(tm('Muka air {level} cm, naik {rise} cm/10 menit'), { level: rd.water.levelCm, rise: rd.water.rise10mCm })
+      : msg(tm('Hujan 1 jam {mm} mm'), { mm: f1(rd.rain.mm1h) });
     if (hz === 'weather') return rd.lightning.strikes10m > 0 && rd.lightning.distanceKm != null
-      ? `Petir terdeteksi ${rd.lightning.distanceKm} km · hembusan ${f1(rd.wind.gustMs)} m/s`
-      : `Hembusan ${f1(rd.wind.gustMs)} m/s`;
-    if (hz === 'fire') return rd.flame.detected ? 'Api terdeteksi sensor IR' : `Asap MQ-2 naik ke ${f1(rd.smoke.mq2Rel)}`;
+      ? msg(tm('Petir terdeteksi {km} km · hembusan {gust} m/s'), { km: rd.lightning.distanceKm, gust: f1(rd.wind.gustMs) })
+      : msg(tm('Hembusan {gust} m/s'), { gust: f1(rd.wind.gustMs) });
+    if (hz === 'fire') return rd.flame.detected ? msg(tm('Api terdeteksi sensor IR')) : msg(tm('Asap MQ-2 naik ke {v}'), { v: f1(rd.smoke.mq2Rel) });
     return null;
   }
 

@@ -192,3 +192,19 @@ h2, h3 { font-weight: 700; }
   .auth-hero { min-height: 220px; border-radius: 22px; }
   .auth-form { padding: 24px 20px; border-radius: 20px; }
 }
+
+/* ---------------------------------------------------------------- Pengalih bahasa ID/EN */
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 12px; background: #fff; border: 1px solid var(--border); box-shadow: var(--sh-1); flex: none; }
+.lang-switch button { min-width: 34px; height: 32px; padding: 0 8px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: 700 .74rem/1 var(--font); letter-spacing: .05em; cursor: pointer; transition: background .15s, color .15s; }
+.lang-switch button:hover { color: var(--text); background: var(--surface-3); }
+.lang-switch button.on, .lang-switch button[aria-pressed="true"] { background: var(--brand); color: #fff; box-shadow: 0 4px 10px -4px rgba(15, 118, 110, .6); }
+.lang-switch button:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(20, 184, 166, .35); }
+.mbar .lang-switch { padding: 2px; border-radius: 11px; }
+.mbar .lang-switch button { min-width: 30px; height: 30px; padding: 0 6px; font-size: .7rem; }
+.sheet-profile .lang-switch { margin-right: 4px; }
+.pubbar-actions { display: flex; align-items: center; gap: 8px; }
+.auth-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+@media (max-width: 767.98px) { .tb-lang { display: none; } }
+@media (min-width: 768px) { .mb-lang, .sheet-lang { display: none; } }
+/* HP sangat sempit: app bar tidak muat → pengalih bahasa cukup di lembar "Lainnya" */
+@media (max-width: 479.98px) { .mb-lang { display: none; } }

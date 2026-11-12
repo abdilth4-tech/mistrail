@@ -1,12 +1,50 @@
 {
   "hosting": {
     "public": ".",
-    "ignore": ["firebase.json", ".firebaserc", "firestore.rules", "firestore.indexes.json", "scripts/**", "**/node_modules/**", "*.md", "**/.*", "**/.*/**", "README*"],
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      "firestore.rules",
+      "firestore.indexes.json",
+      "scripts/**",
+      "**/node_modules/**",
+      "*.md",
+      "**/.*",
+      "**/.*/**",
+      "README*",
+      "src/**",
+      "lingui.config.mjs",
+      "eslint.config.mjs",
+      "package.json",
+      "package-lock.json",
+      "**/*.po"
+    ],
     "cleanUrls": false,
     "headers": [
-      { "source": "**/*.@(js|css)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=60" }] },
-      { "source": "**/*.html", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+      {
+        "source": "**/*.@(js|css)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=60"
+          }
+        ]
+      },
+      {
+        "source": "**/*.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      }
+    ],
+    "predeploy": [
+      "npm run build"
     ]
   },
-  "firestore": { "rules": "firestore.rules" }
+  "firestore": {
+    "rules": "firestore.rules"
+  }
 }

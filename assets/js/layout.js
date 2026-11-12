@@ -6,6 +6,7 @@ window.MT = window.MT || {};
 (function (MT) {
   'use strict';
   const u = MT.u, cfg = MT.config;
+  const t = (s, v) => (MT.t ? MT.t(s, v) : s);
 
   const ICONS = {
     dashboard: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
@@ -66,15 +67,15 @@ window.MT = window.MT || {};
   const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="url(#mt-logo-grad)"/><path d="M6 22.5 12.5 11l4 6.5 3-4.5L26 22.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 26c2-1.2 3.6-1.2 5.5 0s3.6 1.2 5.5 0 3.6-1.2 5.5 0" fill="none" stroke="#99F6E4" stroke-width="1.8" stroke-linecap="round"/></svg>';
 
   const NAV = [
-    { group: 'Pemantauan' },
-    { key: 'ringkasan', href: 'dashboard.html', label: 'Ringkasan', icon: 'dashboard', tab: true },
-    { key: 'peringatan', href: 'peringatan.html', label: 'Peringatan', icon: 'bell', tab: true, count: true },
-    { key: 'riwayat', href: 'riwayat.html', label: 'Riwayat data', short: 'Riwayat', icon: 'table', tab: true },
-    { key: 'perangkat', href: 'perangkat.html', label: 'Perangkat', icon: 'radio', tab: true },
-    { group: 'Informasi' },
-    { key: 'panduan', href: 'panduan.html', label: 'Panduan warga', icon: 'book' },
-    { key: 'pengaturan', href: 'pengaturan.html', label: 'Pengaturan ambang', icon: 'sliders' },
-    { key: 'tentang', href: 'tentang.html', label: 'Tentang sistem', icon: 'info' }
+    { get group() { return t('Pemantauan'); } },
+    { key: 'ringkasan', href: 'dashboard.html', get label() { return t('Ringkasan'); }, icon: 'dashboard', tab: true },
+    { key: 'peringatan', href: 'peringatan.html', get label() { return t('Peringatan'); }, icon: 'bell', tab: true, count: true },
+    { key: 'riwayat', href: 'riwayat.html', get label() { return t('Riwayat data'); }, get short() { return t('Riwayat'); }, icon: 'table', tab: true },
+    { key: 'perangkat', href: 'perangkat.html', get label() { return t('Perangkat'); }, icon: 'radio', tab: true },
+    { get group() { return t('Informasi'); } },
+    { key: 'panduan', href: 'panduan.html', get label() { return t('Panduan warga'); }, icon: 'book' },
+    { key: 'pengaturan', href: 'pengaturan.html', get label() { return t('Pengaturan ambang'); }, icon: 'sliders' },
+    { key: 'tentang', href: 'tentang.html', get label() { return t('Tentang sistem'); }, icon: 'info' }
   ];
 
   function sprite() {
@@ -92,7 +93,7 @@ window.MT = window.MT || {};
     'bell-dot': '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'
   });
 
-  const ROLE = { admin: 'Admin', operator: 'Operator', viewer: 'Pemantau' };
+  const ROLE = { get admin() { return t('Admin'); }, get operator() { return t('Operator'); }, get viewer() { return t('Pemantau'); } };
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || '');
   function initials(name) { return (name || '?').split(/[\s._@-]+/).filter(Boolean).slice(0, 2).map(s => s[0].toUpperCase()).join(''); }
 
@@ -121,7 +122,7 @@ window.MT = window.MT || {};
     pop = document.createElement('div');
     pop.className = 'pop pop-' + kind;
     pop.setAttribute('role', kind === 'user' ? 'menu' : 'dialog');
-    pop.setAttribute('aria-label', kind === 'user' ? 'Menu akun' : 'Notifikasi peringatan');
+    pop.setAttribute('aria-label', kind === 'user' ? t('Menu akun') : t('Notifikasi peringatan'));
     pop.innerHTML = kind === 'user' ? userPanel() : notifPanel();
     document.body.appendChild(pop);
     trigger.setAttribute('aria-expanded', 'true');
@@ -150,7 +151,7 @@ window.MT = window.MT || {};
   function notifPanel() {
     const list = risingAlerts().slice(0, 6);
     const seen = u.ls.get('mt.notifSeen', 0);
-    return `<div class="pop-head"><b>Notifikasi</b><span class="pop-sub">${list.length ? 'Kenaikan level terbaru' : 'Belum ada peringatan'}</span></div>
+    return `<div class="pop-head"><b>${t('Notifikasi')}</b><span class="pop-sub">${list.length ? t('Kenaikan level terbaru') : t('Belum ada peringatan')}</span></div>
       <div class="pop-list">${list.map(a => {
         const h = u.HAZARD[a.hazard], n = MT.store.node(a.nodeId);
         return `<a class="nf-item${a.ts > seen ? ' unread' : ''}" href="node.html?id=${encodeURIComponent(a.nodeId)}">
@@ -158,21 +159,21 @@ window.MT = window.MT || {};
           <span class="nf-body"><b>${h.label} · ${u.esc(a.nodeId)}</b><span>${u.LEVELS[a.fromLevel].label} → ${u.LEVELS[a.toLevel].label}${n ? ' · ' + u.esc(n.name) : ''}</span><small>${u.ago(a.ts)} · ${u.time(a.ts)} WIB</small></span>
           ${u.badge(a.toLevel, a.value)}
         </a>`;
-      }).join('') || `<div class="empty" style="padding:28px 16px">${u.icon('bell')}<span class="small">Semua kondisi tenang.</span></div>`}</div>
-      <a class="pop-foot" href="peringatan.html">Lihat semua peringatan ${u.icon('arrow-right')}</a>`;
+      }).join('') || `<div class="empty" style="padding:28px 16px">${u.icon('bell')}<span class="small">${t('Semua kondisi tenang.')}</span></div>`}</div>
+      <a class="pop-foot" href="peringatan.html">${t('Lihat semua peringatan')} ${u.icon('arrow-right')}</a>`;
   }
   function userPanel() {
     const user = MT.auth.user() || {};
     return `<div class="pu-head"><span class="avatar avatar-lg">${initials(user.name)}</span>
-        <div><b>${u.esc(user.name || 'Tamu')}</b><span>${u.esc(user.email || '')}</span><em class="role-badge">${ROLE[user.role] || user.role || ''}</em></div></div>
-      ${MT.store.mode === 'demo' ? `<div class="pop-note"><span class="dot dot-amber"></span>Menampilkan data dummy — alat belum terpasang</div>` : ''}
+        <div><b>${u.esc(t(user.name || MT.tm('Tamu')))}</b><span>${u.esc(user.email || '')}</span><em class="role-badge">${ROLE[user.role] || user.role || ''}</em></div></div>
+      ${MT.store.mode === 'demo' ? `<div class="pop-note"><span class="dot dot-amber"></span>${t('Menampilkan data dummy — alat belum terpasang')}</div>` : ''}
       <div class="pop-menu">
-        <a role="menuitem" href="panduan.html">${u.icon('book')}Panduan warga</a>
-        <a role="menuitem" href="pengaturan.html">${u.icon('sliders')}Pengaturan ambang</a>
-        <a role="menuitem" href="tentang.html">${u.icon('info')}Tentang sistem</a>
-        <a role="menuitem" href="index.html">${u.icon('mountain')}Beranda MISTRAIL</a>
+        <a role="menuitem" href="panduan.html">${u.icon('book')}${t('Panduan warga')}</a>
+        <a role="menuitem" href="pengaturan.html">${u.icon('sliders')}${t('Pengaturan ambang')}</a>
+        <a role="menuitem" href="tentang.html">${u.icon('info')}${t('Tentang sistem')}</a>
+        <a role="menuitem" href="index.html">${u.icon('mountain')}${t('Beranda MISTRAIL')}</a>
       </div>
-      <button class="pop-logout" role="menuitem" type="button" data-logout>${u.icon('logout')}Keluar</button>`;
+      <button class="pop-logout" role="menuitem" type="button" data-logout>${u.icon('logout')}${t('Keluar')}</button>`;
   }
 
   // =====================================================================
@@ -180,11 +181,11 @@ window.MT = window.MT || {};
   // =====================================================================
   let pal = null;
   function paletteItems() {
-    const items = NAV.filter(n => !n.group).map(n => ({ type: 'Halaman', icon: n.icon, label: n.label, href: n.href }));
-    for (const n of MT.store.nodes()) items.push({ type: 'Node', icon: n.type === 'river_gauge' ? 'waves' : 'mountain', label: `${n.id} · ${n.name}`, sub: u.NODE_TYPE[n.type], href: 'node.html?id=' + encodeURIComponent(n.id) });
-    items.push({ type: 'Aksi', icon: 'download', label: 'Unduh data riwayat (CSV/Excel)', href: 'riwayat.html' });
-    items.push({ type: 'Aksi', icon: 'cpu', label: 'Kelola perangkat & kalibrasi', href: 'perangkat.html' });
-    items.push({ type: 'Aksi', icon: 'logout', label: 'Keluar', action: () => MT.auth.logout() });
+    const items = NAV.filter(n => !n.group).map(n => ({ type: t('Halaman'), icon: n.icon, label: n.label, href: n.href }));
+    for (const n of MT.store.nodes()) items.push({ type: t('Node'), icon: n.type === 'river_gauge' ? 'waves' : 'mountain', label: `${n.id} · ${n.name}`, sub: u.NODE_TYPE[n.type], href: 'node.html?id=' + encodeURIComponent(n.id) });
+    items.push({ type: t('Aksi'), icon: 'download', label: t('Unduh data riwayat (CSV/Excel)'), href: 'riwayat.html' });
+    items.push({ type: t('Aksi'), icon: 'cpu', label: t('Kelola perangkat & kalibrasi'), href: 'perangkat.html' });
+    items.push({ type: t('Aksi'), icon: 'logout', label: t('Keluar'), action: () => MT.auth.logout() });
     return items;
   }
   function openPalette() {
@@ -193,10 +194,10 @@ window.MT = window.MT || {};
     pal = document.createElement('div');
     pal.className = 'palette';
     pal.innerHTML = `<div class="pal-backdrop" data-pal-close></div>
-      <div class="pal-box" role="dialog" aria-modal="true" aria-label="Pencarian cepat">
-        <div class="pal-input">${u.icon('search')}<input type="text" placeholder="Cari halaman, node, atau aksi…" aria-label="Kata kunci" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palList"><kbd>Esc</kbd></div>
+      <div class="pal-box" role="dialog" aria-modal="true" aria-label="${t('Pencarian cepat')}">
+        <div class="pal-input">${u.icon('search')}<input type="text" placeholder="${t('Cari halaman, node, atau aksi…')}" aria-label="${t('Kata kunci')}" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palList"><kbd>Esc</kbd></div>
         <div class="pal-list" id="palList" role="listbox"></div>
-        <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> pilih</span><span><kbd>Enter</kbd> buka</span><span><kbd>Esc</kbd> tutup</span></div>
+        <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> ${t('pilih')}</span><span><kbd>Enter</kbd> ${t('buka')}</span><span><kbd>Esc</kbd> ${t('tutup')}</span></div>
       </div>`;
     document.body.appendChild(pal);
     document.body.classList.add('no-scroll');
@@ -213,7 +214,7 @@ window.MT = window.MT || {};
         lastType = it.type;
         return `${head}<div class="pal-item${i === idx ? ' on' : ''}" role="option" id="pal-${i}" aria-selected="${i === idx}" data-i="${i}">
           <span class="pal-ico">${u.icon(it.icon)}</span><span class="pal-label">${u.esc(it.label)}${it.sub ? `<small>${u.esc(it.sub)}</small>` : ''}</span>${i === idx ? `<span class="pal-enter">${u.icon('corner')}</span>` : ''}</div>`;
-      }).join('') || `<div class="empty" style="padding:32px">${u.icon('search')}<span class="small">Tidak ada hasil untuk “${u.esc(input.value)}”.</span></div>`;
+      }).join('') || `<div class="empty" style="padding:32px">${u.icon('search')}<span class="small">${u.esc(t('Tidak ada hasil untuk “{q}”.', { q: input.value }))}</span></div>`;
       input.setAttribute('aria-activedescendant', shown.length ? 'pal-' + idx : '');
       const on = u.$('.pal-item.on', list); if (on) on.scrollIntoView({ block: 'nearest' });
     };
@@ -243,6 +244,8 @@ window.MT = window.MT || {};
   // Kerangka aplikasi
   // =====================================================================
   function renderApp(page) {
+    // Bisa dipanggil ulang (ganti bahasa): buang kerangka lama dulu
+    u.$$('.sidebar, .topbar, .mbar, .tabbar, #moreSheet').forEach(el => el.remove());
     const shell = u.$('#shell');
     const content = u.$('.content', shell);
     const user = MT.auth.user();
@@ -256,21 +259,21 @@ window.MT = window.MT || {};
     aside.className = 'sidebar';
     aside.innerHTML = `
       <div class="sb-head">
-        <a class="brand" href="dashboard.html" aria-label="MISTRAIL — Ringkasan">
+        <a class="brand" href="dashboard.html" aria-label="${t('MISTRAIL — Ringkasan')}">
           <span class="logo">${LOGO}</span>
-          <span class="brand-text"><b>MISTRAIL</b><small>Early Warning System</small></span>
+          <span class="brand-text"><b>MISTRAIL</b><small>${t('Early Warning System')}</small></span>
         </a>
-        <button class="sb-collapse" type="button" data-collapse aria-label="Ciutkan sidebar" title="Ciutkan / lebarkan sidebar">${u.icon('panel-left')}</button>
+        <button class="sb-collapse" type="button" data-collapse aria-label="${t('Ciutkan sidebar')}" title="${t('Ciutkan / lebarkan sidebar')}">${u.icon('panel-left')}</button>
       </div>
-      <button class="sb-search" type="button" data-palette data-tip="Cari (${kbd})" aria-label="Cari halaman atau node">
-        ${u.icon('search')}<span class="label">Cari menu &amp; node…</span><kbd class="label">${kbd}</kbd>
+      <button class="sb-search" type="button" data-palette data-tip="${t('Cari ({kbd})', { kbd })}" aria-label="${t('Cari halaman atau node')}">
+        ${u.icon('search')}<span class="label">${u.esc(t('Cari menu & node…'))}</span><kbd class="label">${kbd}</kbd>
       </button>
-      <nav class="side-nav" aria-label="Navigasi utama">${navLinks(page, 'nav-item')}</nav>
+      <nav class="side-nav" aria-label="${t('Navigasi utama')}">${navLinks(page, 'nav-item')}</nav>
       <div class="side-foot">
         <div class="sb-status" data-sb-status></div>
-        <button class="sb-user" type="button" data-user-menu aria-haspopup="menu" aria-expanded="false" data-tip="Akun">
+        <button class="sb-user" type="button" data-user-menu aria-haspopup="menu" aria-expanded="false" data-tip="${t('Akun')}">
           <span class="avatar" data-u-init>${initials(user && user.name)}</span>
-          <span class="who label"><b data-u-name>${u.esc(user ? user.name : 'Memuat…')}</b><small data-u-role>${user ? ROLE[user.role] || user.role : ''}</small></span>
+          <span class="who label"><b data-u-name>${u.esc(user ? t(user.name) : t('Memuat…'))}</b><small data-u-role>${user ? ROLE[user.role] || user.role : ''}</small></span>
           <span class="label sb-user-ico">${u.icon('chevrons-ud')}</span>
         </button>
       </div>`;
@@ -281,26 +284,28 @@ window.MT = window.MT || {};
     top.className = 'topbar';
     top.innerHTML = `
       <div class="tb-context">
-        <nav class="crumb" aria-label="Lokasi halaman"><a href="dashboard.html">MISTRAIL</a>${u.icon('chevron-right')}<span>${u.esc(group)}</span>${u.icon('chevron-right')}<b aria-current="page">${u.esc(cur ? cur.label : '')}</b></nav>
-        <span class="tb-sub">${u.icon('pin')}${u.esc(cfg.locationName)}<span class="tb-sep"></span>${u.esc(cfg.tagline)}</span>
+        <nav class="crumb" aria-label="${t('Lokasi halaman')}"><a href="dashboard.html">MISTRAIL</a>${u.icon('chevron-right')}<span>${u.esc(group)}</span>${u.icon('chevron-right')}<b aria-current="page">${u.esc(cur ? cur.label : '')}</b></nav>
+        <span class="tb-sub">${u.icon('pin')}${u.esc(cfg.locationName)}<span class="tb-sep"></span>${u.esc(t(cfg.tagline))}</span>
       </div>
       <div class="tb-right">
         <div class="capsule" data-status role="status" aria-live="polite"></div>
-        <button class="tb-btn tb-search" type="button" data-palette aria-label="Cari (${kbd})">${u.icon('search')}<span>Cari</span><kbd>${kbd}</kbd></button>
-        <button class="tb-btn" type="button" data-notif aria-haspopup="dialog" aria-expanded="false" aria-label="Notifikasi">${u.icon('bell')}<span class="tb-dot" data-notif-dot hidden></span></button>
-        <button class="tb-avatar" type="button" data-user-menu aria-haspopup="menu" aria-expanded="false" aria-label="Menu akun"><span class="avatar" data-u-init>${initials(user && user.name)}</span></button>
+        <button class="tb-btn tb-search" type="button" data-palette aria-label="${t('Cari ({kbd})', { kbd })}">${u.icon('search')}<span>${t('Cari')}</span><kbd>${kbd}</kbd></button>
+        ${MT.i18n.switchHtml('tb-lang')}
+        <button class="tb-btn" type="button" data-notif aria-haspopup="dialog" aria-expanded="false" aria-label="${t('Notifikasi')}">${u.icon('bell')}<span class="tb-dot" data-notif-dot hidden></span></button>
+        <button class="tb-avatar" type="button" data-user-menu aria-haspopup="menu" aria-expanded="false" aria-label="${t('Menu akun')}"><span class="avatar" data-u-init>${initials(user && user.name)}</span></button>
       </div>`;
 
     // ---- App bar (HP)
     const mbar = document.createElement('header');
     mbar.className = 'mbar';
     mbar.innerHTML = `
-      <a class="brand brand-sm" href="dashboard.html" aria-label="MISTRAIL — Ringkasan"><span class="logo">${LOGO}</span>
+      <a class="brand brand-sm" href="dashboard.html" aria-label="${t('MISTRAIL — Ringkasan')}"><span class="logo">${LOGO}</span>
         <span class="mb-title"><b>MISTRAIL</b><small>${u.esc(cur ? cur.label : '')}</small></span></a>
       <div class="mbar-actions">
         <span data-status-mini></span>
-        <button class="mb-btn" type="button" data-palette aria-label="Cari">${u.icon('search')}</button>
-        <button class="mb-btn" type="button" data-notif aria-haspopup="dialog" aria-expanded="false" aria-label="Notifikasi">${u.icon('bell')}<span class="tb-dot" data-notif-dot hidden></span></button>
+        ${MT.i18n.switchHtml('mb-lang')}
+        <button class="mb-btn" type="button" data-palette aria-label="${t('Cari')}">${u.icon('search')}</button>
+        <button class="mb-btn" type="button" data-notif aria-haspopup="dialog" aria-expanded="false" aria-label="${t('Notifikasi')}">${u.icon('bell')}<span class="tb-dot" data-notif-dot hidden></span></button>
       </div>`;
     content.prepend(top);
     content.prepend(mbar);
@@ -308,7 +313,7 @@ window.MT = window.MT || {};
     // ---- Tab bar bawah (HP), mengambang
     const tab = document.createElement('nav');
     tab.className = 'tabbar';
-    tab.setAttribute('aria-label', 'Navigasi utama');
+    tab.setAttribute('aria-label', t('Navigasi utama'));
     const tabs = NAV.filter(n => n.tab);
     const inMore = !tabs.some(t => t.key === page);
     tab.innerHTML = tabs.map(n => `
@@ -316,7 +321,7 @@ window.MT = window.MT || {};
         <span class="tab-ico">${u.icon(n.icon)}${n.count ? '<span class="tab-dot" data-alert-dot hidden></span>' : ''}</span><span class="tab-label">${n.short || n.label}</span>
       </a>`).join('') + `
       <button class="tab${inMore ? ' active' : ''}" type="button" data-sheet-open aria-haspopup="dialog" aria-controls="moreSheet">
-        <span class="tab-ico">${u.icon('more')}</span><span class="tab-label">Lainnya</span>
+        <span class="tab-ico">${u.icon('more')}</span><span class="tab-label">${t('Lainnya')}</span>
       </button>`;
     document.body.appendChild(tab);
 
@@ -326,7 +331,7 @@ window.MT = window.MT || {};
     sheet.id = 'moreSheet';
     sheet.setAttribute('role', 'dialog');
     sheet.setAttribute('aria-modal', 'true');
-    sheet.setAttribute('aria-label', 'Menu lainnya');
+    sheet.setAttribute('aria-label', t('Menu lainnya'));
     sheet.hidden = true;
     sheet.innerHTML = `
       <div class="sheet-backdrop" data-sheet-close></div>
@@ -334,14 +339,15 @@ window.MT = window.MT || {};
         <div class="sheet-handle" aria-hidden="true"></div>
         <div class="sheet-profile">
           <span class="avatar avatar-lg" data-u-init>${initials(user && user.name)}</span>
-          <div class="who"><b data-u-name>${u.esc(user ? user.name : 'Memuat…')}</b><small><span data-u-role>${user ? ROLE[user.role] || user.role : ''}</span>${MT.store.mode === 'demo' ? ' · Data dummy' : ''}</small></div>
-          <button class="icon-btn" type="button" data-sheet-close aria-label="Tutup">${u.icon('x')}</button>
+          <div class="who"><b data-u-name>${u.esc(user ? t(user.name) : t('Memuat…'))}</b><small><span data-u-role>${user ? ROLE[user.role] || user.role : ''}</span>${MT.store.mode === 'demo' ? ' · ' + t('Data dummy') : ''}</small></div>
+          ${MT.i18n.switchHtml('sheet-lang')}
+          <button class="icon-btn" type="button" data-sheet-close aria-label="${t('Tutup')}">${u.icon('x')}</button>
         </div>
         <div class="sheet-status" data-status-sheet></div>
         <div class="sheet-grid">${NAV.filter(n => !n.group).map(n => `
           <a class="sheet-tile${n.key === page ? ' active' : ''}" href="${n.href}"${n.key === page ? ' aria-current="page"' : ''}><span class="st-ico">${u.icon(n.icon)}</span><span>${n.label}</span></a>`).join('')}
         </div>
-        <button class="sheet-logout" type="button" data-logout>${u.icon('logout')} Keluar</button>
+        <button class="sheet-logout" type="button" data-logout>${u.icon('logout')} ${t('Keluar')}</button>
       </div>`;
     document.body.appendChild(sheet);
 
@@ -349,7 +355,7 @@ window.MT = window.MT || {};
     const closeSheet = () => { sheet.classList.remove('open'); document.body.classList.remove('no-scroll'); setTimeout(() => { sheet.hidden = true; }, 240); };
     u.$('[data-sheet-open]', tab).addEventListener('click', openSheet);
     u.$$('[data-sheet-close]', sheet).forEach(b => b.addEventListener('click', closeSheet));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
+    if (!renderApp.escBound) { renderApp.escBound = true; document.addEventListener('keydown', e => { const sh = u.$('#moreSheet'); if (e.key === 'Escape' && sh && !sh.hidden) { sh.classList.remove('open'); document.body.classList.remove('no-scroll'); setTimeout(() => { sh.hidden = true; }, 240); } }); }
     u.$$('[data-logout]').forEach(b => b.addEventListener('click', () => MT.auth.logout()));
     u.$$('[data-palette]').forEach(b => b.addEventListener('click', openPalette));
     u.$$('[data-notif]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openPop(b, 'notif'); }));
@@ -370,27 +376,27 @@ window.MT = window.MT || {};
     const late = MT.store.nodes().filter(n => u.nodeStatus(n, now).key === 'late').length;
 
     const cap = `
-      <span class="cap-seg${lateUpd ? ' warn' : ''}" title="Waktu data terbaru dari node mana pun">${u.icon('clock')}<span><b>${u.time(last)}</b><em class="cap-lbl"> WIB</em></span></span>
-      <span class="cap-seg ${gs.online ? 'ok' : 'bad'}" title="${gs.online ? 'Gateway online, terakhir terlihat ' + u.ago(gw.lastSeenAt, now) : 'Gateway tidak memberi kabar'}"><span class="dot ${gs.online ? 'dot-green' : 'dot-red'}"></span><span>${gs.online ? 'Online' : 'Offline'}<em class="cap-lbl"> · ${gs.net || '—'}</em></span></span>
-      <span class="cap-seg ${siren ? 'siren' : ''}" title="${siren ? 'Sirene menyala sejak ' + u.time(gw.siren.since) + ' WIB' : 'Sirene tidak aktif'}">${u.icon('siren')}<span>${siren ? '<b>Sirene menyala</b>' : 'Sirene mati'}</span></span>`;
+      <span class="cap-seg${lateUpd ? ' warn' : ''}" title="${t('Waktu data terbaru dari node mana pun')}">${u.icon('clock')}<span><b>${u.time(last)}</b><em class="cap-lbl"> WIB</em></span></span>
+      <span class="cap-seg ${gs.online ? 'ok' : 'bad'}" title="${gs.online ? t('Gateway online, terakhir terlihat {ago}', { ago: u.ago(gw.lastSeenAt, now) }) : t('Gateway tidak memberi kabar')}"><span class="dot ${gs.online ? 'dot-green' : 'dot-red'}"></span><span>${gs.online ? t('Online') : t('Offline')}<em class="cap-lbl"> · ${gs.net || '—'}</em></span></span>
+      <span class="cap-seg ${siren ? 'siren' : ''}" title="${siren ? t('Sirene menyala sejak {time} WIB', { time: u.time(gw.siren.since) }) : t('Sirene tidak aktif')}">${u.icon('siren')}<span>${siren ? `<b>${t('Sirene menyala')}</b>` : t('Sirene mati')}</span></span>`;
     const s = u.$('[data-status]'); if (s) s.innerHTML = cap;
     const sh = u.$('[data-status-sheet]');
     if (sh) sh.innerHTML = `
-      <div class="ss-item"><span class="ss-k">Diperbarui</span><b>${u.time(last)} WIB</b></div>
-      <div class="ss-item"><span class="ss-k">Gateway</span><b class="${gs.online ? 'ok' : 'bad'}"><span class="dot ${gs.online ? 'dot-green' : 'dot-red'}"></span>${gs.online ? 'Online' : 'Offline'}</b></div>
-      <div class="ss-item${siren ? ' siren' : ''}"><span class="ss-k">Sirene</span><b>${siren ? 'MENYALA' : 'Mati'}</b></div>`;
+      <div class="ss-item"><span class="ss-k">${t('Diperbarui')}</span><b>${u.time(last)} WIB</b></div>
+      <div class="ss-item"><span class="ss-k">${t('Gateway')}</span><b class="${gs.online ? 'ok' : 'bad'}"><span class="dot ${gs.online ? 'dot-green' : 'dot-red'}"></span>${gs.online ? t('Online') : t('Offline')}</b></div>
+      <div class="ss-item${siren ? ' siren' : ''}"><span class="ss-k">${t('Sirene')}</span><b>${siren ? t('MENYALA') : t('Mati')}</b></div>`;
     const sb = u.$('[data-sb-status]');
     if (sb) {
-      const crit = siren ? { cls: 'siren', t: 'Sirene menyala', d: gw.siren.triggeredBy ? `${gw.siren.triggeredBy.nodeId} · sejak ${u.time(gw.siren.since)}` : 'sejak ' + u.time(gw.siren.since) }
-        : !gs.online ? { cls: 'bad', t: 'Gateway offline', d: 'periksa koneksi gateway' }
-          : late ? { cls: 'warn', t: `${late} node terlambat`, d: 'data lain normal' }
-            : { cls: 'ok', t: 'Semua sistem normal', d: 'diperbarui ' + u.time(last) + ' WIB' };
+      const crit = siren ? { cls: 'siren', t: t('Sirene menyala'), d: gw.siren.triggeredBy ? t('{node} · sejak {time}', { node: gw.siren.triggeredBy.nodeId, time: u.time(gw.siren.since) }) : t('sejak {time}', { time: u.time(gw.siren.since) }) }
+        : !gs.online ? { cls: 'bad', t: t('Gateway offline'), d: t('periksa koneksi gateway') }
+          : late ? { cls: 'warn', t: t('{n} node terlambat', { n: late }), d: t('data lain normal') }
+            : { cls: 'ok', t: t('Semua sistem normal'), d: t('diperbarui {time} WIB', { time: u.time(last) }) };
       sb.className = 'sb-status ' + crit.cls;
       sb.setAttribute('data-tip', crit.t);
-      sb.innerHTML = `<span class="sbs-dot"></span><span class="label"><b>${crit.t}</b><small>${u.esc(crit.d)}</small></span>`;
+      sb.innerHTML = `<span class="sbs-dot"></span><span class="label"><b>${u.esc(crit.t)}</b><small>${u.esc(crit.d)}</small></span>`;
     }
     const mini = u.$('[data-status-mini]');
-    if (mini) mini.innerHTML = siren ? `<a class="mb-siren" href="dashboard.html#gateway" title="Sirene menyala">${u.icon('siren')}<span>SIRENE</span></a>` : '';
+    if (mini) mini.innerHTML = siren ? `<a class="mb-siren" href="dashboard.html#gateway" title="${t('Sirene menyala')}">${u.icon('siren')}<span>${t('SIRENE')}</span></a>` : '';
 
     const rising = risingAlerts();
     const n24 = rising.filter(a => now - a.ts < 86400000).length;
@@ -403,7 +409,7 @@ window.MT = window.MT || {};
 
   function renderUser() {
     const user = MT.auth.user();
-    u.$$('[data-u-name]').forEach(el => { el.textContent = user ? user.name : 'Tamu'; });
+    u.$$('[data-u-name]').forEach(el => { el.textContent = user ? t(user.name) : t('Tamu'); });
     u.$$('[data-u-role]').forEach(el => { el.textContent = user ? ROLE[user.role] || user.role : ''; });
     u.$$('[data-u-init]').forEach(el => { el.textContent = initials(user && user.name); });
   }
@@ -414,13 +420,14 @@ window.MT = window.MT || {};
   }
 
   function renderPublic() {
+    u.$$('.pubbar').forEach(el => el.remove());
     const user = MT.auth.user();
     const head = document.createElement('header');
     head.className = 'pubbar';
     head.innerHTML = `
       <div class="pubbar-in">
-        <a class="brand brand-sm" href="panduan.html"><span class="logo">${LOGO}</span><span class="brand-text"><b>MISTRAIL</b><small>Panduan warga</small></span></a>
-        <a class="btn ${user ? 'btn-primary' : 'btn-ghost'} btn-sm" href="${user ? 'dashboard.html' : 'login.html'}">${u.icon(user ? 'dashboard' : 'lock')}<span>${user ? 'Dashboard' : 'Masuk petugas'}</span></a>
+        <a class="brand brand-sm" href="panduan.html"><span class="logo">${LOGO}</span><span class="brand-text"><b>MISTRAIL</b><small>${t('Panduan warga')}</small></span></a>
+        <div class="pubbar-actions">${MT.i18n.switchHtml('pub-lang')}<a class="btn ${user ? 'btn-primary' : 'btn-ghost'} btn-sm" href="${user ? 'dashboard.html' : 'login.html'}">${u.icon(user ? 'dashboard' : 'lock')}<span>${user ? t('Dashboard') : t('Masuk petugas')}</span></a></div>
       </div>`;
     document.body.prepend(head);
   }
@@ -449,6 +456,11 @@ window.MT = window.MT || {};
         renderStatus();
         MT.store.subscribe(renderStatus);
       }
+      MT.store.subscribe(reason => {
+        if (reason !== 'lang') return;
+        closePop(); closePalette();
+        if (opts.layout === 'public') renderPublic(); else { renderApp(page); renderUser(); renderStatus(); }
+      });
       document.body.classList.add('ready');
     },
     sprite,

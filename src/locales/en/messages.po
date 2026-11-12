@@ -1,0 +1,4289 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-11-12 20:57+0700\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#. js-lingui-explicit-id
+#: assets/js/charts.js:103
+msgid "Grafik tidak dapat dimuat"
+msgstr "Chart could not be loaded"
+
+#. js-lingui-explicit-id
+#: assets/js/charts.js:103
+msgid "Periksa koneksi internet (Chart.js dimuat dari CDN)."
+msgstr "Check your internet connection (Chart.js is loaded from a CDN)."
+
+#. js-lingui-explicit-id
+#: assets/js/config.js:10
+msgid "Peringatan dini longsor, banjir bandang, cuaca ekstrem & kebakaran hutan"
+msgstr "Early warning for landslides, flash floods, extreme weather & forest fires"
+
+#. js-lingui-explicit-id
+#: assets/js/config.js:43
+msgid "bawaan sistem"
+msgstr "system default"
+
+#. js-lingui-explicit-id
+#: assets/js/config.js:51
+msgid "BPBD"
+msgstr "BPBD (disaster agency)"
+
+#. js-lingui-explicit-id
+#: assets/js/config.js:52
+msgid "Kepala Desa"
+msgstr "Village Head"
+
+#. js-lingui-explicit-id
+#: assets/js/config.js:53
+msgid "Puskesmas"
+msgstr "Community Health Center"
+
+#. js-lingui-explicit-id
+#: assets/js/config.js:54
+msgid "Darurat nasional"
+msgstr "National emergency"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:10
+msgid "aman, tetap perhatikan retakan tanah"
+msgstr "safe, keep watching for ground cracks"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:10
+msgid "perhatikan tanda retakan dan rembesan"
+msgstr "watch for cracks and seepage"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:10
+msgid "siapkan tas siaga dan bersiap mengungsi"
+msgstr "prepare your go-bag and get ready to evacuate"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:10
+msgid "segera menuju titik kumpul"
+msgstr "go to the assembly point now"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:11
+msgid "aman, aliran sungai normal"
+msgstr "safe, river flow is normal"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:11
+msgid "jauhi bantaran sungai"
+msgstr "stay away from the riverbank"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:11
+msgid "siapkan barang penting, bersiap mengungsi"
+msgstr "prepare important items, get ready to evacuate"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:11
+msgid "segera menjauh dari sungai ke tempat tinggi"
+msgstr "move away from the river to higher ground now"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:12
+msgid "cuaca relatif tenang"
+msgstr "weather is relatively calm"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:12
+msgid "kurangi aktivitas di luar rumah"
+msgstr "limit outdoor activities"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:12
+msgid "berlindung di dalam bangunan kokoh"
+msgstr "take shelter inside a sturdy building"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:12
+msgid "segera berlindung, jauhi pohon & tiang"
+msgstr "take shelter now, stay away from trees & poles"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:13
+msgid "tidak ada tanda kebakaran"
+msgstr "no signs of fire"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:13
+msgid "jangan membakar sampah/lahan"
+msgstr "do not burn trash/land"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:13
+msgid "siapkan air & alat pemadam, laporkan asap"
+msgstr "prepare water & extinguishers, report any smoke"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:13
+msgid "segera menjauh dari hutan, hubungi petugas"
+msgstr "move away from the forest now, contact officials"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:17
+msgid "Tanah stabil dan curah hujan rendah."
+msgstr "Soil is stable and rainfall is low."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:17
+#: assets/js/guide-content.js:23
+#: assets/js/guide-content.js:29
+msgid "Beraktivitas seperti biasa."
+msgstr "Carry on with daily activities."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:17
+msgid "Rawat saluran air di sekitar rumah agar tidak tersumbat."
+msgstr "Keep drains around your home clear."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:17
+msgid "Kenali jalur evakuasi dan titik kumpul terdekat."
+msgstr "Know the evacuation routes and the nearest assembly point."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:18
+msgid "Tanah mulai jenuh air setelah hujan."
+msgstr "Soil is becoming saturated after rain."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:18
+msgid "Perhatikan retakan baru di tanah, dinding, atau lantai."
+msgstr "Watch for new cracks in the ground, walls or floors."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:18
+msgid "Perhatikan rembesan air keruh dari lereng."
+msgstr "Watch for muddy water seeping from the slope."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:18
+msgid "Hindari beraktivitas di kaki lereng saat hujan."
+msgstr "Avoid activities at the foot of slopes when it rains."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:19
+msgid "Tanah sangat jenuh, lereng mulai bergerak sedikit."
+msgstr "Soil is highly saturated; the slope is starting to move slightly."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:19
+msgid "Siapkan tas siaga (dokumen, obat, senter, pakaian)."
+msgstr "Prepare a go-bag (documents, medicine, flashlight, clothes)."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:19
+msgid "Pastikan lansia, anak, dan disabilitas siap dibantu."
+msgstr "Make sure the elderly, children and people with disabilities are ready to be helped."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:19
+msgid "Ikuti arahan perangkat desa dan bersiap mengungsi."
+msgstr "Follow instructions from village officials and get ready to evacuate."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:20
+msgid "Risiko longsor sangat tinggi. Sirene dapat berbunyi."
+msgstr "Very high landslide risk. The siren may sound."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:20
+msgid "Segera tinggalkan rumah menuju titik kumpul."
+msgstr "Leave your home now and go to the assembly point."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:20
+msgid "Lewati jalur evakuasi, jauhi tebing dan aliran air."
+msgstr "Use the evacuation routes; stay away from cliffs and running water."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:20
+msgid "Jangan kembali sebelum ada pernyataan aman dari petugas."
+msgstr "Do not return until officials declare it safe."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:23
+msgid "Tinggi muka air sungai normal."
+msgstr "River water level is normal."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:23
+msgid "Jangan membuang sampah ke sungai."
+msgstr "Do not throw trash into the river."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:24
+msgid "Hujan deras di hulu, air sungai mulai naik."
+msgstr "Heavy rain upstream; the river is starting to rise."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:24
+msgid "Jauhi bantaran dan jembatan rendah."
+msgstr "Stay away from riverbanks and low bridges."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:24
+msgid "Pindahkan ternak dan barang dari dekat sungai."
+msgstr "Move livestock and belongings away from the river."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:25
+msgid "Muka air naik cepat di pos hulu. Banjir dapat tiba dalam ±1 jam."
+msgstr "Water is rising fast at the upstream gauge. Flooding may arrive within ±1 hour."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:25
+msgid "Simpan dokumen penting di tempat tinggi dan kedap air."
+msgstr "Keep important documents in a high, waterproof place."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:25
+msgid "Matikan listrik bila air mendekati rumah."
+msgstr "Turn off the electricity if water approaches your home."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:25
+msgid "Bersiap menuju tempat yang lebih tinggi."
+msgstr "Get ready to move to higher ground."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:26
+msgid "Banjir bandang mengancam. Sirene dapat berbunyi."
+msgstr "A flash flood is imminent. The siren may sound."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:26
+msgid "Segera menjauh dari sungai ke tempat tinggi."
+msgstr "Move away from the river to higher ground now."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:26
+msgid "Jangan menyeberangi arus, walau terlihat dangkal."
+msgstr "Do not cross flowing water, even if it looks shallow."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:26
+msgid "Ikuti arahan petugas di titik kumpul."
+msgstr "Follow officials' instructions at the assembly point."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:29
+msgid "Angin dan petir dalam batas wajar."
+msgstr "Wind and lightning are within normal limits."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:30
+msgid "Angin mulai kencang atau ada petir di kejauhan."
+msgstr "Wind is picking up or there is distant lightning."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:30
+msgid "Kurangi aktivitas di ladang dan tempat terbuka."
+msgstr "Limit activities in fields and open areas."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:30
+msgid "Ikat atap ringan dan benda yang mudah terbang."
+msgstr "Tie down light roofing and objects that can blow away."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:31
+msgid "Badai/squall line mendekat, petir dekat."
+msgstr "A storm/squall line is approaching; lightning is close."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:31
+msgid "Masuk ke bangunan kokoh."
+msgstr "Go inside a sturdy building."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:31
+msgid "Jauhi pohon besar, tiang listrik, dan baliho."
+msgstr "Stay away from large trees, power poles and billboards."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:31
+msgid "Cabut peralatan listrik dari stopkontak."
+msgstr "Unplug electrical appliances."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:32
+msgid "Angin sangat kencang dan petir sangat dekat."
+msgstr "Very strong wind and lightning very close by."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:32
+msgid "Tetap berlindung di dalam bangunan."
+msgstr "Stay sheltered inside the building."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:32
+msgid "Jangan berteduh di bawah pohon."
+msgstr "Do not shelter under trees."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:32
+msgid "Laporkan pohon tumbang atau kabel putus ke petugas."
+msgstr "Report fallen trees or broken power lines to officials."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:35
+msgid "Tidak ada asap atau api terdeteksi."
+msgstr "No smoke or fire detected."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:35
+msgid "Jangan membakar sampah atau lahan sembarangan."
+msgstr "Do not burn trash or land carelessly."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:36
+msgid "Udara kering atau ada sedikit asap."
+msgstr "The air is dry or there is a little smoke."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:36
+msgid "Hindari menyalakan api di dekat hutan."
+msgstr "Avoid lighting fires near the forest."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:36
+msgid "Laporkan bila melihat asap."
+msgstr "Report any smoke you see."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:37
+msgid "Asap terdeteksi di sekitar hutan."
+msgstr "Smoke detected around the forest."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:37
+msgid "Siapkan air dan alat pemadam sederhana."
+msgstr "Prepare water and simple fire extinguishers."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:37
+msgid "Laporkan lokasi asap ke perangkat desa."
+msgstr "Report the location of the smoke to village officials."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:37
+msgid "Gunakan masker bila asap terasa."
+msgstr "Wear a mask if you can smell smoke."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:38
+msgid "Api terdeteksi. Sirene dapat berbunyi."
+msgstr "Fire detected. The siren may sound."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:38
+msgid "Segera menjauh dari hutan, berlawanan arah angin."
+msgstr "Move away from the forest now, against the wind direction."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:38
+msgid "Hubungi petugas dan BPBD."
+msgstr "Contact officials and the disaster agency (BPBD)."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:38
+msgid "Jangan mencoba memadamkan api besar sendiri."
+msgstr "Do not try to put out a large fire yourself."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:42
+msgid "Bunyi panjang terus-menerus"
+msgstr "Continuous long tone"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:42
+msgid "Bahaya tingkat AWAS. Segera menuju titik kumpul lewat jalur evakuasi."
+msgstr "WARNING level. Go to the assembly point now via the evacuation route."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:43
+msgid "Sirene berhenti"
+msgstr "Siren stops"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:43
+msgid "Bukan berarti aman. Tunggu pengumuman resmi dari perangkat desa."
+msgstr "This does not mean it is safe. Wait for the official announcement from village officials."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:44
+msgid "Uji coba (diumumkan sebelumnya)"
+msgstr "Test (announced in advance)"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:44
+msgid "Uji coba rutin. Tidak perlu mengungsi."
+msgstr "Routine test. No need to evacuate."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:46
+msgid "Sirene menyala otomatis dari gateway desa — tanpa perlu internet — saat salah satu indeks bahaya mencapai 75 atau api terdeteksi."
+msgstr "The siren is switched on automatically by the village gateway — no internet needed — when any hazard index reaches 75 or a fire is detected."
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:48
+msgid "Titik kumpul A — Balai desa"
+msgstr "Assembly point A — Village hall"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:48
+msgid "Kapasitas ±300 orang"
+msgstr "Capacity ±300 people"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:49
+msgid "Titik kumpul B — Lapangan desa"
+msgstr "Assembly point B — Village field"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:49
+msgid "Kapasitas ±500 orang"
+msgstr "Capacity ±500 people"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:52
+msgid "Jalur barat"
+msgstr "West route"
+
+#. js-lingui-explicit-id
+#: assets/js/guide-content.js:53
+msgid "Jalur timur"
+msgstr "East route"
+
+#. js-lingui-explicit-id
+#: assets/js/i18n.js:93
+#: index.html:35
+#: index.html:50
+#: login.html:35
+msgid "Bahasa"
+msgstr "Language"
+
+#. js-lingui-explicit-id
+#: assets/js/landing-3d.js:445
+msgid "Antena LoRa 923,2 MHz"
+msgstr "LoRa antenna 923.2 MHz"
+
+#. js-lingui-explicit-id
+#: assets/js/landing-3d.js:445
+msgid "Anemometer"
+msgstr "Anemometer"
+
+#. js-lingui-explicit-id
+#: assets/js/landing-3d.js:445
+msgid "Penunjuk arah angin"
+msgstr "Wind vane"
+
+#. js-lingui-explicit-id
+#: assets/js/landing-3d.js:445
+msgid "BME280 · suhu & tekanan"
+msgstr "BME280 · temperature & pressure"
+
+#. js-lingui-explicit-id
+#: assets/js/landing-3d.js:446
+msgid "Panel surya"
+msgstr "Solar panel"
+
+#. js-lingui-explicit-id
+#: assets/js/landing-3d.js:446
+msgid "Penakar hujan"
+msgstr "Rain gauge"
+
+#. js-lingui-explicit-id
+#: assets/js/landing-3d.js:446
+msgid "ESP32 · indeks dihitung di sini"
+msgstr "ESP32 · index computed here"
+
+#. js-lingui-explicit-id
+#: assets/js/landing-3d.js:446
+msgid "Sensor tanah 20 / 50 / 100 cm"
+msgstr "Soil sensors 20 / 50 / 100 cm"
+
+#. js-lingui-explicit-id
+#: assets/js/landing-3d.js:571
+#: index.html:169
+msgid "Jeda simulasi"
+msgstr "Pause simulation"
+
+#. js-lingui-explicit-id
+#: assets/js/landing-3d.js:571
+msgid "Putar simulasi"
+msgstr "Play simulation"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:70
+msgid "Pemantauan"
+msgstr "Monitoring"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:71
+msgid "Ringkasan"
+msgstr "Overview"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:72
+#: peringatan.html:24
+msgid "Peringatan"
+msgstr "Alerts"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:73
+#: node.html:39
+#: riwayat.html:24
+msgid "Riwayat data"
+msgstr "Data history"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:73
+#: assets/js/pages/riwayat.js:196
+msgid "Riwayat"
+msgstr "History"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:74
+#: assets/js/pages/node.js:258
+#: assets/js/pages/riwayat.js:22
+#: node.html:40
+#: perangkat.html:28
+msgid "Perangkat"
+msgstr "Devices"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:75
+msgid "Informasi"
+msgstr "Information"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:76
+#: assets/js/layout.js:171
+#: assets/js/layout.js:429
+#: index.html:32
+#: index.html:49
+#: index.html:64
+msgid "Panduan warga"
+msgstr "Community guide"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:77
+#: assets/js/layout.js:172
+#: pengaturan.html:24
+msgid "Pengaturan ambang"
+msgstr "Threshold settings"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:78
+#: assets/js/layout.js:173
+msgid "Tentang sistem"
+msgstr "About the system"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:96
+#: assets/js/pages/perangkat.js:10
+#: login.html:64
+msgid "Admin"
+msgstr "Admin"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:96
+#: assets/js/pages/perangkat.js:10
+#: login.html:65
+msgid "Operator"
+msgstr "Operator"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:96
+#: assets/js/pages/perangkat.js:10
+#: login.html:66
+msgid "Pemantau"
+msgstr "Viewer"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:125
+#: assets/js/layout.js:295
+msgid "Menu akun"
+msgstr "Account menu"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:125
+msgid "Notifikasi peringatan"
+msgstr "Alert notifications"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:154
+#: assets/js/layout.js:294
+#: assets/js/layout.js:308
+msgid "Notifikasi"
+msgstr "Notifications"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:154
+msgid "Kenaikan level terbaru"
+msgstr "Latest level increases"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:154
+#: assets/js/pages/ringkasan.js:119
+msgid "Belum ada peringatan"
+msgstr "No alerts yet"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:162
+msgid "Semua kondisi tenang."
+msgstr "All conditions calm."
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:163
+msgid "Lihat semua peringatan"
+msgstr "View all alerts"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:168
+#: assets/js/layout.js:412
+msgid "Tamu"
+msgstr "Guest"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:169
+msgid "Menampilkan data dummy — alat belum terpasang"
+msgstr "Showing dummy data — devices not yet installed"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:174
+msgid "Beranda MISTRAIL"
+msgstr "MISTRAIL home"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:176
+#: assets/js/layout.js:188
+#: assets/js/layout.js:350
+msgid "Keluar"
+msgstr "Sign out"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:184
+msgid "Halaman"
+msgstr "Pages"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:185
+#: assets/js/pages/ringkasan.js:152
+#: assets/js/pages/riwayat.js:89
+#: perangkat.html:38
+#: peringatan.html:38
+#: riwayat.html:40
+msgid "Node"
+msgstr "Node"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:186
+#: assets/js/layout.js:187
+#: assets/js/layout.js:188
+msgid "Aksi"
+msgstr "Actions"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:186
+msgid "Unduh data riwayat (CSV/Excel)"
+msgstr "Download history data (CSV/Excel)"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:187
+msgid "Kelola perangkat & kalibrasi"
+msgstr "Manage devices & calibration"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:197
+msgid "Pencarian cepat"
+msgstr "Quick search"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:198
+msgid "Cari halaman, node, atau aksi…"
+msgstr "Search pages, nodes or actions…"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:198
+msgid "Kata kunci"
+msgstr "Keyword"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:200
+msgid "pilih"
+msgstr "select"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:200
+msgid "buka"
+msgstr "open"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:200
+msgid "tutup"
+msgstr "close"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:217
+msgid "Tidak ada hasil untuk “{q}”."
+msgstr "No results for “{q}”."
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:262
+#: assets/js/layout.js:302
+msgid "MISTRAIL — Ringkasan"
+msgstr "MISTRAIL — Overview"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:264
+msgid "Early Warning System"
+msgstr "Early Warning System"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:266
+msgid "Ciutkan sidebar"
+msgstr "Collapse sidebar"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:266
+msgid "Ciutkan / lebarkan sidebar"
+msgstr "Collapse / expand sidebar"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:268
+#: assets/js/layout.js:292
+msgid "Cari ({kbd})"
+msgstr "Search ({kbd})"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:268
+msgid "Cari halaman atau node"
+msgstr "Search pages or nodes"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:269
+msgid "Cari menu & node…"
+msgstr "Search menu & nodes…"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:271
+#: assets/js/layout.js:316
+msgid "Navigasi utama"
+msgstr "Main navigation"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:274
+msgid "Akun"
+msgstr "Account"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:276
+#: assets/js/layout.js:342
+#: panduan.html:25
+msgid "Memuat…"
+msgstr "Loading…"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:287
+msgid "Lokasi halaman"
+msgstr "Page location"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:292
+#: assets/js/layout.js:307
+msgid "Cari"
+msgstr "Search"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:324
+msgid "Lainnya"
+msgstr "More"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:334
+msgid "Menu lainnya"
+msgstr "More menu"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:342
+msgid "Data dummy"
+msgstr "Dummy data"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:344
+#: perangkat.html:80
+msgid "Tutup"
+msgstr "Close"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:379
+msgid "Waktu data terbaru dari node mana pun"
+msgstr "Time of the latest data from any node"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:380
+msgid "Gateway online, terakhir terlihat {ago}"
+msgstr "Gateway online, last seen {ago}"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:380
+msgid "Gateway tidak memberi kabar"
+msgstr "Gateway is not reporting"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:380
+#: assets/js/layout.js:386
+#: assets/js/pages/node.js:41
+#: assets/js/pages/perangkat.js:23
+#: assets/js/pages/perangkat.js:35
+#: assets/js/pages/ringkasan.js:107
+msgid "Online"
+msgstr "Online"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:380
+#: assets/js/layout.js:386
+#: assets/js/pages/perangkat.js:35
+#: assets/js/pages/ringkasan.js:107
+#: assets/js/utils.js:128
+msgid "Offline"
+msgstr "Offline"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:381
+msgid "Sirene menyala sejak {time} WIB"
+msgstr "Siren on since {time} WIB"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:381
+msgid "Sirene tidak aktif"
+msgstr "Siren inactive"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:381
+#: assets/js/layout.js:390
+#: assets/js/layout.js:399
+msgid "Sirene menyala"
+msgstr "Siren on"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:381
+#: assets/js/pages/ringkasan.js:104
+msgid "Sirene mati"
+msgstr "Siren off"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:385
+msgid "Diperbarui"
+msgstr "Updated"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:386
+#: assets/js/pages/perangkat.js:77
+#: perangkat.html:34
+#: peringatan.html:72
+msgid "Gateway"
+msgstr "Gateway"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:387
+#: assets/js/pages/perangkat.js:40
+#: peringatan.html:72
+msgid "Mati"
+msgstr "Off"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:387
+#: assets/js/pages/perangkat.js:40
+#: assets/js/pages/peringatan.js:63
+#: assets/js/pages/ringkasan.js:131
+msgid "Sirene"
+msgstr "Siren"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:387
+msgid "MENYALA"
+msgstr "ON"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:390
+msgid "{node} · sejak {time}"
+msgstr "{node} · since {time}"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:390
+msgid "sejak {time}"
+msgstr "since {time}"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:391
+#: assets/js/utils.js:125
+#: assets/js/utils.js:129
+msgid "Gateway offline"
+msgstr "Gateway offline"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:391
+msgid "periksa koneksi gateway"
+msgstr "check the gateway connection"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:392
+msgid "{n} node terlambat"
+msgstr "{n} nodes late"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:392
+msgid "data lain normal"
+msgstr "other data normal"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:393
+msgid "Semua sistem normal"
+msgstr "All systems normal"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:393
+msgid "diperbarui {time} WIB"
+msgstr "updated {time} WIB"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:399
+msgid "SIRENE"
+msgstr "SIREN"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:430
+#: index.html:31
+#: index.html:47
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#. js-lingui-explicit-id
+#: assets/js/layout.js:430
+#: login.html:37
+msgid "Masuk petugas"
+msgstr "Staff sign in"
+
+#. js-lingui-explicit-id
+#: assets/js/map.js:16
+msgid "Peta tidak dapat dimuat"
+msgstr "Map could not be loaded"
+
+#. js-lingui-explicit-id
+#: assets/js/map.js:16
+msgid "Periksa koneksi internet (Leaflet & ubin OpenStreetMap dimuat dari internet)."
+msgstr "Check your internet connection (Leaflet & OpenStreetMap tiles are loaded from the internet)."
+
+#. js-lingui-explicit-id
+#: assets/js/map.js:32
+msgid "Arah utara"
+msgstr "North arrow"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/login.js:35
+msgid "Email atau kata sandi salah."
+msgstr "Incorrect email or password."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/login.js:36
+msgid "Terlalu banyak percobaan. Coba lagi beberapa saat lagi."
+msgstr "Too many attempts. Please try again in a moment."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/login.js:37
+msgid "Jendela login Google ditutup sebelum selesai."
+msgstr "The Google sign-in window was closed before finishing."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/login.js:38
+msgid "Domain ini belum diizinkan di Firebase Authentication."
+msgstr "This domain is not yet authorized in Firebase Authentication."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/login.js:39
+msgid "Koneksi internet bermasalah."
+msgstr "Internet connection problem."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/login.js:40
+msgid "Gagal masuk: {msg}"
+msgstr "Sign-in failed: {msg}"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/login.js:47
+msgid "Masukkan alamat email yang valid."
+msgstr "Enter a valid email address."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/login.js:48
+msgid "Masukkan kata sandi."
+msgstr "Enter your password."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/login.js:50
+msgid "Memproses…"
+msgstr "Processing…"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/login.js:56
+#: index.html:36
+#: login.html:60
+msgid "Masuk"
+msgstr "Sign in"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:9
+msgid "Utara"
+msgstr "North"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:9
+msgid "Timur laut"
+msgstr "Northeast"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:9
+msgid "Timur"
+msgstr "East"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:9
+msgid "Tenggara"
+msgstr "Southeast"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:10
+msgid "Selatan"
+msgstr "South"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:10
+msgid "Barat daya"
+msgstr "Southwest"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:10
+msgid "Barat"
+msgstr "West"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:10
+msgid "Barat laut"
+msgstr "Northwest"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:22
+msgid "Tidak ada node dengan ID \"{id}\". Periksa kembali alamat halaman."
+msgstr "There is no node with ID \"{id}\". Please check the page address."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:22
+msgid "ID node tidak disertakan pada alamat halaman."
+msgstr "No node ID was included in the page address."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:23
+msgid "Node tidak ditemukan · MISTRAIL"
+msgstr "Node not found · MISTRAIL"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:43
+msgid "Elevasi {v}"
+msgstr "Elevation {v}"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:43
+msgid "m dpl"
+msgstr "m a.s.l."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:50
+msgid "Belum ada data."
+msgstr "No data yet."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:53
+msgid "Belum cukup data 8 jam terakhir"
+msgstr "Not enough data for the last 8 hours"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:56
+msgid "Naik <b>{d}</b> poin dalam 8 jam terakhir"
+msgstr "Up <b>{d}</b> points in the last 8 hours"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:56
+msgid "Turun <b>{d}</b> poin dalam 8 jam terakhir"
+msgstr "Down <b>{d}</b> points in the last 8 hours"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:56
+msgid "Stabil dalam 8 jam terakhir"
+msgstr "Stable over the last 8 hours"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:58
+msgid "Dari curah hujan saja, tanpa sensor muka air"
+msgstr "From rainfall only, no water-level sensor"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:63
+msgid "Indeks {hazard} {v}, {level}"
+msgstr "{hazard} index {v}, {level}"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:131
+#: assets/js/pages/riwayat.js:21
+msgid "Indeks {hazard}"
+msgstr "{hazard} index"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:133
+#: assets/js/pages/node.js:134
+#: assets/js/pages/riwayat.js:21
+#: tentang.html:72
+msgid "Indeks"
+msgstr "Index"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:140
+msgid "Masuk Siaga pukul {a} dan Awas pukul {b}: selisih {h} jam."
+msgstr "Entered Watch at {a} and Warning at {b}: {h} hours apart."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:141
+msgid "Masuk Awas pukul {a} WIB."
+msgstr "Entered Warning at {a} WIB."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:142
+msgid "Masuk Siaga pukul {a} WIB."
+msgstr "Entered Watch at {a} WIB."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:143
+msgid "Tidak ada kenaikan ke Siaga atau Awas dalam {n} jam terakhir."
+msgstr "No rise to Watch or Warning in the last {n} hours."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:144
+msgid "Grafik 72 jam memakai rata-rata per jam."
+msgstr "The 72-hour chart uses hourly averages."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:150
+msgid "{from} – {to} WIB · {n} bacaan"
+msgstr "{from} – {to} WIB · {n} readings"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:150
+#: assets/js/pages/node.js:209
+msgid "Belum ada bacaan"
+msgstr "No readings yet"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:156
+#: assets/js/pages/riwayat.js:13
+msgid "Hujan"
+msgstr "Rain"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:179
+#: assets/js/pages/node.js:253
+#: assets/js/pages/perangkat.js:183
+#: assets/js/pages/riwayat.js:20
+#: assets/js/pages/riwayat.js:20
+msgid "Muka air"
+msgstr "Water level"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:187
+msgid "Rata-rata"
+msgstr "Average"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:187
+#: assets/js/pages/riwayat.js:16
+msgid "Hembusan"
+msgstr "Gust"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:193
+#: assets/js/pages/node.js:240
+#: assets/js/pages/riwayat.js:17
+msgid "Tekanan"
+msgstr "Pressure"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:210
+msgid "Diukur {when} WIB · diterima {recv}"
+msgstr "Measured {when} WIB · received {recv}"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:217
+msgid "Mendekat"
+msgstr "Approaching"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:217
+msgid "Menjauh"
+msgstr "Moving away"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:217
+msgid "Tetap"
+msgstr "Steady"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:224
+msgid "Hujan & tanah"
+msgstr "Rain & soil"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:224
+msgid "Indeks longsor"
+msgstr "Landslide index"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:225
+msgid "Hujan 10 menit"
+msgstr "Rain 10 minutes"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:226
+#: assets/js/pages/riwayat.js:13
+msgid "Hujan 1 jam"
+msgstr "Rain 1 hour"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:227
+#: assets/js/pages/riwayat.js:13
+msgid "Hujan 24 jam"
+msgstr "Rain 24 hours"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:228
+#: assets/js/pages/riwayat.js:15
+msgid "Kemiringan"
+msgstr "Tilt"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:229
+msgid "Perubahan dari acuan"
+msgstr "Change from baseline"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:229
+msgid "acuan {v}°"
+msgstr "baseline {v}°"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:230
+#: assets/js/pages/riwayat.js:14
+msgid "Tanah 20 cm"
+msgstr "Soil 20 cm"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:231
+#: assets/js/pages/riwayat.js:14
+msgid "Tanah 50 cm"
+msgstr "Soil 50 cm"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:232
+#: assets/js/pages/riwayat.js:14
+msgid "Tanah 100 cm"
+msgstr "Soil 100 cm"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:234
+msgid "Angin & udara"
+msgstr "Wind & air"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:234
+#: assets/js/pages/node.js:243
+msgid "Indeks cuaca ekstrem"
+msgstr "Extreme weather index"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:235
+#: assets/js/pages/riwayat.js:16
+msgid "Angin rata-rata"
+msgstr "Average wind"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:236
+msgid "Hembusan terkuat"
+msgstr "Strongest gust"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:237
+msgid "Arah angin"
+msgstr "Wind direction"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:238
+#: assets/js/pages/riwayat.js:17
+msgid "Suhu"
+msgstr "Temperature"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:239
+msgid "Kelembapan udara"
+msgstr "Air humidity"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:241
+msgid "Tren tekanan 3 jam"
+msgstr "3-hour pressure trend"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:243
+#: assets/js/pages/riwayat.js:18
+msgid "Petir"
+msgstr "Lightning"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:244
+msgid "Sambaran 10 menit"
+msgstr "Strikes 10 minutes"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:245
+msgid "Sambaran 1 jam"
+msgstr "Strikes 1 hour"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:246
+#: assets/js/pages/riwayat.js:18
+msgid "Jarak badai"
+msgstr "Storm distance"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:247
+msgid "Tren jarak"
+msgstr "Distance trend"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:249
+msgid "Asap & api"
+msgstr "Smoke & fire"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:249
+msgid "Indeks kebakaran hutan"
+msgstr "Forest fire index"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:250
+msgid "Kadar asap MQ-2 (relatif)"
+msgstr "MQ-2 smoke level (relative)"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:251
+msgid "Api terdeteksi"
+msgstr "Fire detected"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:251
+#: assets/js/pages/riwayat.js:19
+msgid "Ya"
+msgstr "Yes"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:251
+#: assets/js/pages/riwayat.js:19
+#: assets/js/pages/riwayat.js:22
+msgid "Tidak"
+msgstr "No"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:253
+msgid "Indeks banjir bandang"
+msgstr "Flash flood index"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:254
+#: node.html:81
+#: tentang.html:81
+msgid "Tinggi muka air"
+msgstr "Water level height"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:255
+msgid "Laju kenaikan"
+msgstr "Rise rate"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:255
+msgid "cm/10 menit"
+msgstr "cm/10 min"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:256
+msgid "Titik nol sensor"
+msgstr "Sensor zero point"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:257
+msgid "Tidak dipasang di node ini. Indeks banjir dihitung dari curah hujan saja."
+msgstr "Not installed on this node. The flood index is computed from rainfall only."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:258
+msgid "Kesehatan node"
+msgstr "Node health"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:259
+#: assets/js/pages/ringkasan.js:155
+#: assets/js/pages/riwayat.js:22
+#: perangkat.html:38
+msgid "Baterai"
+msgstr "Battery"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:260
+msgid "Pengisian surya"
+msgstr "Solar charging"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:260
+#: assets/js/pages/riwayat.js:22
+msgid "Mengisi"
+msgstr "Charging"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:260
+msgid "Tidak mengisi"
+msgstr "Not charging"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:263
+msgid "Paket diterima 24 jam"
+msgstr "Packets received 24 hours"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:264
+#: assets/js/pages/pengaturan.js:15
+#: assets/js/pages/pengaturan.js:16
+#: assets/js/pages/perangkat.js:46
+#: assets/js/pages/perangkat.js:46
+#: assets/js/utils.js:101
+msgid "{n} menit"
+msgstr "{n} minutes"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/node.js:264
+#: assets/js/pages/perangkat.js:46
+msgid "Siklus kirim"
+msgstr "Send cycle"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/panduan.js:12
+msgid "Status belum tersedia."
+msgstr "Status not available yet."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/panduan.js:13
+msgid "Wilayah {village} · diperbarui {when} WIB"
+msgstr "{village} area · updated {when} WIB"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/panduan.js:14
+#: assets/js/pages/ringkasan.js:96
+msgid "SIRENE MENYALA"
+msgstr "SIREN ON"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/panduan.js:19
+msgid "status belum tersedia"
+msgstr "status not available yet"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/pengaturan.js:13
+msgid "Ambang sirene (indeks)"
+msgstr "Siren threshold (index)"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/pengaturan.js:14
+msgid "Pemicu tambahan"
+msgstr "Additional trigger"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/pengaturan.js:14
+msgid "Api terdeteksi (sensor IR)"
+msgstr "Fire detected (IR sensor)"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/pengaturan.js:15
+msgid "Node dianggap terlambat setelah"
+msgstr "Node considered late after"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/pengaturan.js:15
+msgid "(2 siklus)"
+msgstr "(2 cycles)"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/pengaturan.js:16
+msgid "Gateway dianggap offline setelah"
+msgstr "Gateway considered offline after"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/pengaturan.js:17
+msgid "Diubah pada"
+msgstr "Changed on"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/pengaturan.js:17
+msgid "Oleh"
+msgstr "By"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:20
+msgid "Offline · belum ada data"
+msgstr "Offline · no data yet"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:21
+msgid "Offline · {d}"
+msgstr "Offline · {d}"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:37
+msgid "Koneksi"
+msgstr "Connection"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:38
+msgid "Terakhir terlihat"
+msgstr "Last seen"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:39
+msgid "Unggah terakhir"
+msgstr "Last upload"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:40
+msgid "Menyala sejak {time}"
+msgstr "On since {time}"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:41
+msgid "Node terhubung"
+msgstr "Connected nodes"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:43
+msgid "Tautan LoRa"
+msgstr "LoRa link"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:43
+msgid "Parameter jaringan"
+msgstr "Network parameters"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:45
+msgid "Frekuensi"
+msgstr "Frequency"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:45
+msgid "Ukuran paket"
+msgstr "Packet size"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:45
+msgid "{n} byte"
+msgstr "{n} bytes"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:46
+msgid "Node dianggap terlambat"
+msgstr "Node considered late after"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:51
+msgid "{n} node · {k} online"
+msgstr "{n} nodes · {k} online"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:63
+msgid "Kelola"
+msgstr "Manage"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:63
+msgid "Detail"
+msgstr "Details"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:73
+msgid "ID node"
+msgstr "Node ID"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:73
+msgid "mis. N13"
+msgstr "e.g. N13"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:74
+msgid "Nama"
+msgstr "Name"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:74
+msgid "mis. Lereng utara"
+msgstr "e.g. North slope"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:75
+#: perangkat.html:38
+msgid "Jenis"
+msgstr "Type"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:78
+msgid "Lintang"
+msgstr "Latitude"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:79
+msgid "Bujur"
+msgstr "Longitude"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:80
+msgid "Elevasi (m dpl)"
+msgstr "Elevation (m a.s.l.)"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:82
+msgid "Klik peta untuk mengisi koordinat"
+msgstr "Click the map to fill in the coordinates"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:89
+msgid "ID node 2–12 karakter (huruf, angka, - atau _)."
+msgstr "Node ID must be 2–12 characters (letters, numbers, - or _)."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:90
+msgid "Nama wajib diisi."
+msgstr "Name is required."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:91
+msgid "Koordinat tidak valid."
+msgstr "Invalid coordinates."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:92
+msgid "Elevasi harus angka."
+msgstr "Elevation must be a number."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:111
+msgid "Node baru tampil setelah mengirim paket pertama lewat gateway."
+msgstr "A new node appears after it sends its first packet through the gateway."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:121
+msgid "ID {id} sudah dipakai."
+msgstr "ID {id} is already in use."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:126
+msgid "Node {id} ditambahkan."
+msgstr "Node {id} added."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:135
+msgid "{id} · Perangkat · MISTRAIL"
+msgstr "{id} · Devices · MISTRAIL"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:137
+msgid "Dipasang {date}"
+msgstr "Installed {date}"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:143
+msgid "Simpan data node"
+msgstr "Save node data"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:153
+msgid "Data node disimpan."
+msgstr "Node data saved."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:165
+#: node.html:71
+msgid "Kelembapan tanah"
+msgstr "Soil moisture"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:166
+msgid "Nilai mentah ADC saat tanah <b>kering</b> dan <b>basah</b> untuk tiap kedalaman."
+msgstr "Raw ADC values when the soil is <b>dry</b> and <b>wet</b> for each depth."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:168
+msgid "Kedalaman"
+msgstr "Depth"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:168
+msgid "Kering (mentah)"
+msgstr "Dry (raw)"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:168
+msgid "Basah (mentah)"
+msgstr "Wet (raw)"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:170
+msgid "Kering {n} cm"
+msgstr "Dry {n} cm"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:171
+msgid "Basah {n} cm"
+msgstr "Wet {n} cm"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:173
+msgid "Ambil nilai sekarang"
+msgstr "Take current values"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:174
+msgid "Node ini belum mengirim nilai mentah sensor tanah, jadi nilai harus diisi manual."
+msgstr "This node does not send raw soil sensor values yet, so values must be entered manually."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:176
+msgid "Kemiringan (IMU)"
+msgstr "Tilt (IMU)"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:178
+msgid "Acuan tersimpan"
+msgstr "Saved baseline"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:179
+msgid "Posisi saat ini"
+msgstr "Current position"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:181
+msgid "Jadikan posisi saat ini sebagai acuan"
+msgstr "Set the current position as the baseline"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:184
+msgid "Jarak sensor ke dasar / titik nol (cm)"
+msgstr "Sensor distance to riverbed / zero point (cm)"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:185
+msgid "Simpan kalibrasi"
+msgstr "Save calibration"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:191
+msgid "Acuan kemiringan diperbarui."
+msgstr "Tilt baseline updated."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:197
+msgid "Nilai mentah terbaru diisikan ke kolom kering. Sesuaikan bila perlu."
+msgstr "The latest raw values were filled into the dry column. Adjust if needed."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:208
+msgid "Nilai {n} cm harus angka."
+msgstr "The {n} cm value must be a number."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:209
+msgid "Nilai kering dan basah {n} cm tidak boleh sama."
+msgstr "Dry and wet values for {n} cm must not be equal."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:213
+msgid "Titik nol muka air harus angka."
+msgstr "The water-level zero point must be a number."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:216
+msgid "Kalibrasi disimpan."
+msgstr "Calibration saved."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/perangkat.js:236
+msgid "Node dicatu USB 5 V — data baterai belum tersedia."
+msgstr "Node is powered by 5 V USB — battery data not available yet."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/peringatan.js:17
+msgid "sekarang"
+msgstr "now"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/peringatan.js:49
+msgid "{n} peringatan sesuai filter · terbaru di atas"
+msgstr "{n} alerts match the filter · newest first"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/peringatan.js:58
+msgid "naik"
+msgstr "rose"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/peringatan.js:58
+msgid "turun"
+msgstr "fell"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/peringatan.js:62
+msgid "menjadi"
+msgstr "becomes"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/peringatan.js:66
+msgid "Tidak ada peringatan"
+msgstr "No alerts"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/peringatan.js:66
+msgid "Coba longgarkan filter."
+msgstr "Try loosening the filter."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/peringatan.js:68
+msgid "Menampilkan {a} dari {b}"
+msgstr "Showing {a} of {b}"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/peringatan.js:76
+msgid "Titik = waktu perubahan level"
+msgstr "Dot = time of level change"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/peringatan.js:92
+msgid "{hazard} · {from} – {to} WIB · baris diurutkan menurut perubahan pertama"
+msgstr "{hazard} · {from} – {to} WIB · rows ordered by first change"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/peringatan.js:95
+msgid "Tidak ada perubahan level"
+msgstr "No level changes"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/peringatan.js:95
+msgid "Tidak ada peringatan {hazard} dalam rentang ini."
+msgstr "No {hazard} alerts in this range."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/peringatan.js:122
+msgid "Masih menyala"
+msgstr "Still on"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/peringatan.js:129
+msgid "Tidak ada aktivitas sirene"
+msgstr "No siren activity"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:30
+msgid "Belum ada data node."
+msgstr "No node data yet."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:34
+msgid "semua node Normal"
+msgstr "all nodes Normal"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:42
+msgid "Indeks {hazard} {v} dari 100, {level}"
+msgstr "{hazard} index {v} of 100, {level}"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:43
+msgid "Tertinggi di"
+msgstr "Highest at"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:63
+msgid "Gradasi lapisan IDW"
+msgstr "IDW layer gradient"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:63
+msgid "Gradasi"
+msgstr "Gradient"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:64
+msgid "Sungai"
+msgstr "River"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:65
+msgid "Node virtual"
+msgstr "Virtual node"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:75
+msgid "Peta interpolasi membutuhkan minimal 3 node aktif. Saat ini {n} node mengirim data — hanya titik node yang ditampilkan."
+msgstr "The interpolation map needs at least 3 active nodes. Currently {n} nodes are sending data — only node points are shown."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:78
+msgid "Interpolasi IDW dari {n} node · {hazard}"
+msgstr "IDW interpolation from {n} nodes · {hazard}"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:79
+msgid "{hazard} · titik node"
+msgstr "{hazard} · node points"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:88
+msgid "Gateway belum terdaftar"
+msgstr "No gateway registered yet"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:98
+msgid "Sejak"
+msgstr "Since"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:99
+msgid "Dipicu"
+msgstr "Triggered by"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:100
+#: index.html:28
+#: index.html:44
+#: peringatan.html:37
+#: peringatan.html:72
+msgid "Bahaya"
+msgstr "Hazard"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:100
+msgid "indeks {v}"
+msgstr "index {v}"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:102
+#: assets/js/pages/ringkasan.js:104
+msgid "Menyala otomatis tanpa internet saat indeks ≥ {n} atau api terdeteksi."
+msgstr "Switches on automatically without internet when an index ≥ {n} or a fire is detected."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:107
+msgid "Status gateway"
+msgstr "Gateway status"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:108
+msgid "Koneksi internet"
+msgstr "Internet connection"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:109
+msgid "Node aktif"
+msgstr "Active nodes"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:109
+msgid "{a} dari {b}"
+msgstr "{a} of {b}"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:110
+msgid "Unggah Firestore terakhir"
+msgstr "Last Firestore upload"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:139
+msgid "Belum ada hasil analisis."
+msgstr "No analysis results yet."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:140
+msgid "Sumber: {src}"
+msgstr "Source: {src}"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:142
+#: index.html:232
+msgid "jam"
+msgstr "hours"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:142
+msgid "Selisih Siaga → Awas pada node longsor"
+msgstr "Watch → Warning gap at landslide nodes"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:143
+#: assets/js/pages/ringkasan.js:144
+#: assets/js/pages/ringkasan.js:145
+#: index.html:68
+#: index.html:233
+#: index.html:234
+#: index.html:235
+msgid "menit"
+msgstr "minutes"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:143
+msgid "Lead time banjir, gauge hulu → desa"
+msgstr "Flood lead time, upstream gauge → village"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:144
+msgid "Perambatan squall line melintasi jaringan"
+msgstr "Squall line propagation across the network"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:145
+msgid "Asap terdeteksi setelah api menyala"
+msgstr "Smoke detected after the fire started"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:153
+msgid "Lokasi"
+msgstr "Location"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:156
+msgid "Sinyal"
+msgstr "Signal"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:157
+#: perangkat.html:38
+msgid "Data terakhir"
+msgstr "Last data"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:180
+msgid "{n} node · klik judul kolom untuk mengurutkan"
+msgstr "{n} nodes · click a column header to sort"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/ringkasan.js:191
+msgid "Tidak ada node"
+msgstr "No nodes"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:13
+msgid "Hujan 10 mnt"
+msgstr "Rain 10 min"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:14
+msgid "Tanah"
+msgstr "Soil"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:15
+msgid "Pitch"
+msgstr "Pitch"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:15
+msgid "Roll"
+msgstr "Roll"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:15
+msgid "Δ kemiringan"
+msgstr "Δ tilt"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:16
+#: node.html:86
+msgid "Angin"
+msgstr "Wind"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:16
+msgid "Arah"
+msgstr "Direction"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:16
+msgid "Arah (label)"
+msgstr "Direction (label)"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:17
+msgid "Udara"
+msgstr "Air"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:17
+msgid "Kelembapan"
+msgstr "Humidity"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:17
+msgid "Tren tekanan 3 j"
+msgstr "Pressure trend 3 h"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:18
+msgid "Sambaran 10 mnt"
+msgstr "Strikes 10 min"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:19
+msgid "Asap/api"
+msgstr "Smoke/fire"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:19
+msgid "Asap MQ-2"
+msgstr "MQ-2 smoke"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:19
+msgid "Api"
+msgstr "Fire"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:20
+msgid "Kenaikan 10 mnt"
+msgstr "Rise 10 min"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:21
+msgid "Level {hazard}"
+msgstr "{hazard} level"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:22
+msgid "Surya"
+msgstr "Solar"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:22
+msgid "Seq"
+msgstr "Seq"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:40
+msgid "fisik"
+msgstr "physical"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:58
+msgid "Tidak ada kolom angka"
+msgstr "No numeric columns"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:84
+msgid "Waktu \"Dari\" harus sebelum \"Sampai\"."
+msgstr "\"From\" time must be before \"To\" time."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:89
+msgid "Waktu (WIB)"
+msgstr "Time (WIB)"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:112
+msgid "{n} node · {from} – {to} WIB"
+msgstr "{n} nodes · {from} – {to} WIB"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:114
+msgid "Jumlah bacaan"
+msgstr "Number of readings"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:115
+msgid "Paket hilang"
+msgstr "Lost packets"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:115
+msgid "dari loncatan seq"
+msgstr "from seq gaps"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:116
+msgid "Minimum {col}"
+msgstr "Minimum {col}"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:117
+msgid "Maksimum {col}"
+msgstr "Maximum {col}"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:118
+msgid "Rata-rata {col}"
+msgstr "Average {col}"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:135
+msgid "Bacaan ({n})"
+msgstr "Readings ({n})"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:136
+msgid "Satu baris per bacaan 10 menit · {n} kolom data"
+msgstr "One row per 10-minute reading · {n} data columns"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:140
+msgid "Tidak ada data"
+msgstr "No data"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:140
+msgid "Ubah node atau rentang waktu pada filter."
+msgstr "Change the nodes or time range in the filter."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:142
+msgid "Menampilkan <b>{a}–{b}</b> dari {n}"
+msgstr "Showing <b>{a}–{b}</b> of {n}"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:144
+msgid "Halaman sebelumnya"
+msgstr "Previous page"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:146
+msgid "Halaman berikutnya"
+msgstr "Next page"
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:173
+#: assets/js/pages/riwayat.js:181
+msgid "Tidak ada data untuk diunduh."
+msgstr "No data to download."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:178
+msgid "CSV berisi {n} baris diunduh."
+msgstr "CSV with {n} rows downloaded."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:198
+msgid "Excel berisi {n} baris diunduh."
+msgstr "Excel file with {n} rows downloaded."
+
+#. js-lingui-explicit-id
+#: assets/js/pages/riwayat.js:199
+msgid "Gagal membuat Excel: {msg}"
+msgstr "Failed to create Excel file: {msg}"
+
+#. js-lingui-explicit-id
+#: assets/js/simulator.js:266
+msgid "Kondisi kembali normal"
+msgstr "Conditions back to normal"
+
+#. js-lingui-explicit-id
+#: assets/js/simulator.js:266
+msgid "Kondisi mereda"
+msgstr "Conditions easing"
+
+#. js-lingui-explicit-id
+#: assets/js/simulator.js:332
+msgid "simulasi 72 jam, 12 node, lereng 4 × 4 km"
+msgstr "72-hour simulation, 12 nodes, 4 × 4 km slope"
+
+#. js-lingui-explicit-id
+#: assets/js/simulator.js:340
+msgid "Tanah 50 cm {soil}% · kemiringan berubah {tilt}°"
+msgstr "Soil 50 cm {soil}% · tilt changed {tilt}°"
+
+#. js-lingui-explicit-id
+#: assets/js/simulator.js:342
+msgid "Muka air {level} cm, naik {rise} cm/10 menit"
+msgstr "Water level {level} cm, rising {rise} cm/10 min"
+
+#. js-lingui-explicit-id
+#: assets/js/simulator.js:343
+msgid "Hujan 1 jam {mm} mm"
+msgstr "Rain 1 hour {mm} mm"
+
+#. js-lingui-explicit-id
+#: assets/js/simulator.js:345
+msgid "Petir terdeteksi {km} km · hembusan {gust} m/s"
+msgstr "Lightning detected {km} km · gust {gust} m/s"
+
+#. js-lingui-explicit-id
+#: assets/js/simulator.js:346
+msgid "Hembusan {gust} m/s"
+msgstr "Gust {gust} m/s"
+
+#. js-lingui-explicit-id
+#: assets/js/simulator.js:347
+msgid "Api terdeteksi sensor IR"
+msgstr "Fire detected by IR sensor"
+
+#. js-lingui-explicit-id
+#: assets/js/simulator.js:347
+msgid "Asap MQ-2 naik ke {v}"
+msgstr "MQ-2 smoke rose to {v}"
+
+#. js-lingui-explicit-id
+#: assets/js/store.js:208
+msgid "Gagal memuat: {msg}"
+msgstr "Failed to load: {msg}"
+
+#. js-lingui-explicit-id
+#: assets/js/store.js:251
+msgid "Hanya admin yang dapat mengubah data node."
+msgstr "Only admins can change node data."
+
+#. js-lingui-explicit-id
+#: assets/js/store.js:255
+msgid "Hanya admin yang dapat mengubah ambang."
+msgstr "Only admins can change thresholds."
+
+#. js-lingui-explicit-id
+#: assets/js/store.js:285
+msgid "Login Google membutuhkan konfigurasi Firebase."
+msgstr "Google sign-in requires Firebase configuration."
+
+#. js-lingui-explicit-id
+#: assets/js/store.js:300
+msgid "Admin Demo"
+msgstr "Admin Demo"
+
+#. js-lingui-explicit-id
+#: assets/js/store.js:300
+msgid "Operator Demo"
+msgstr "Operator Demo"
+
+#. js-lingui-explicit-id
+#: assets/js/store.js:300
+msgid "Pemantau Demo"
+msgstr "Viewer Demo"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:12
+#: assets/js/utils.js:12
+#: index.html:79
+#: index.html:105
+#: index.html:193
+#: tentang.html:48
+#: tentang.html:75
+#: tentang.html:76
+msgid "Longsor"
+msgstr "Landslide"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:13
+#: index.html:80
+#: index.html:194
+#: tentang.html:81
+msgid "Banjir"
+msgstr "Flood"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:13
+#: index.html:108
+#: tentang.html:49
+msgid "Banjir bandang"
+msgstr "Flash flood"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:14
+#: index.html:81
+#: index.html:195
+#: tentang.html:77
+#: tentang.html:78
+#: tentang.html:79
+msgid "Cuaca"
+msgstr "Weather"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:14
+#: index.html:111
+#: tentang.html:50
+msgid "Cuaca ekstrem"
+msgstr "Extreme weather"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:15
+#: index.html:82
+#: index.html:196
+#: tentang.html:80
+msgid "Kebakaran"
+msgstr "Fire"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:15
+#: index.html:114
+#: tentang.html:51
+msgid "Kebakaran hutan"
+msgstr "Forest fire"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:20
+#: index.html:155
+#: index.html:165
+msgid "Normal"
+msgstr "Normal"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:21
+#: index.html:155
+#: index.html:165
+msgid "Waspada"
+msgstr "Advisory"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:22
+#: index.html:155
+#: index.html:166
+msgid "Siaga"
+msgstr "Watch"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:23
+#: index.html:155
+#: index.html:166
+msgid "Awas"
+msgstr "Warning"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:30
+msgid "Lereng"
+msgstr "Slope"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:30
+msgid "Pos duga sungai"
+msgstr "River gauge"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:103
+msgid "{h} j {m} m"
+msgstr "{h} h {m} m"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:103
+msgid "{h} jam"
+msgstr "{h} hours"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:105
+msgid "{d} hari {h} j"
+msgstr "{d} days {h} h"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:110
+msgid "baru saja"
+msgstr "just now"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:111
+msgid "{n} menit lalu"
+msgstr "{n} minutes ago"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:112
+msgid "{n} jam lalu"
+msgstr "{n} hours ago"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:113
+msgid "{n} hari lalu"
+msgstr "{n} days ago"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:119
+msgid "Belum ada data"
+msgstr "No data yet"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:121
+msgid "Terlambat {d}"
+msgstr "Late {d}"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:122
+msgid "Tepat waktu"
+msgstr "On time"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:128
+msgid "WiFi"
+msgstr "WiFi"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:129
+msgid "Gateway online · {net}"
+msgstr "Gateway online · {net}"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:144
+msgid "Node data sintetis"
+msgstr "Synthetic data node"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:144
+msgid "virtual"
+msgstr "virtual"
+
+#. js-lingui-explicit-id
+#: assets/js/utils.js:172
+msgid "Gagal memuat {src}"
+msgstr "Failed to load {src}"
+
+#. js-lingui-explicit-id
+#: dashboard.html:7
+msgid "MISTRAIL — dashboard peringatan dini longsor, banjir bandang, cuaca ekstrem dan kebakaran hutan."
+msgstr "MISTRAIL — early warning dashboard for landslides, flash floods, extreme weather and forest fires."
+
+#. js-lingui-explicit-id
+#: dashboard.html:8
+msgid "Ringkasan · MISTRAIL"
+msgstr "Overview · MISTRAIL"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: dashboard.html:26
+msgid "<span class=\"dot dot-green\"></span> Pemantauan langsung"
+msgstr "<span class=\"dot dot-green\"></span> Live monitoring"
+
+#. js-lingui-explicit-id
+#: dashboard.html:27
+msgid "Ringkasan jaringan"
+msgstr "Network overview"
+
+#. js-lingui-explicit-id
+#: dashboard.html:28
+msgid "Kondisi empat bahaya di seluruh node dalam satu layar. Data diperbarui otomatis setiap siklus 10 menit."
+msgstr "The state of all four hazards across every node on one screen. Data refreshes automatically every 10-minute cycle."
+
+#. js-lingui-explicit-id
+#: dashboard.html:34
+msgid "Tampilkan node virtual"
+msgstr "Show virtual nodes"
+
+#. js-lingui-explicit-id
+#: dashboard.html:39
+msgid "Indeks bahaya tertinggi"
+msgstr "Highest hazard indices"
+
+#. js-lingui-explicit-id
+#: dashboard.html:50
+msgid "Peta bahaya"
+msgstr "Hazard map"
+
+#. js-lingui-explicit-id
+#: dashboard.html:51
+msgid "Interpolasi IDW"
+msgstr "IDW interpolation"
+
+#. js-lingui-explicit-id
+#: dashboard.html:53
+msgid "Pilih jenis bahaya"
+msgstr "Choose hazard type"
+
+#. js-lingui-explicit-id
+#: dashboard.html:57
+msgid "Peta bahaya interpolasi IDW"
+msgstr "IDW interpolated hazard map"
+
+#. js-lingui-explicit-id
+#: dashboard.html:68
+msgid "Gateway & sirene"
+msgstr "Gateway & siren"
+
+#. js-lingui-explicit-id
+#: dashboard.html:76
+msgid "Analisis kejadian"
+msgstr "Event analysis"
+
+#. js-lingui-explicit-id
+#: dashboard.html:85
+msgid "Peringatan terbaru"
+msgstr "Latest alerts"
+
+#. js-lingui-explicit-id
+#: dashboard.html:85
+msgid "6 perubahan level terakhir"
+msgstr "Last 6 level changes"
+
+#. js-lingui-explicit-id
+#: dashboard.html:86
+msgid "Lihat semua"
+msgstr "View all"
+
+#. js-lingui-explicit-id
+#: dashboard.html:93
+msgid "Status node"
+msgstr "Node status"
+
+#. js-lingui-explicit-id
+#: dashboard.html:93
+msgid "Klik judul kolom untuk mengurutkan"
+msgstr "Click a column header to sort"
+
+#. js-lingui-explicit-id
+#: dashboard.html:97
+msgid "Status semua node"
+msgstr "Status of all nodes"
+
+#. js-lingui-explicit-id
+#: index.html:7
+msgid "MISTRAIL — Peringatan Dini Bencana Desa Pegunungan"
+msgstr "MISTRAIL — Disaster Early Warning for Mountain Villages"
+
+#. js-lingui-explicit-id
+#: index.html:8
+msgid "MISTRAIL: stasiun cuaca IoT berbiaya rendah untuk peringatan dini longsor, banjir bandang, cuaca ekstrem, dan kebakaran hutan di desa pegunungan Indonesia."
+msgstr "MISTRAIL: a low-cost IoT weather station for early warning of landslides, flash floods, extreme weather and forest fires in Indonesian mountain villages."
+
+#. js-lingui-explicit-id
+#: index.html:9
+msgid "MISTRAIL — Peringatan dini, sebelum bencana tiba"
+msgstr "MISTRAIL — Early warning, before disaster strikes"
+
+#. js-lingui-explicit-id
+#: index.html:10
+msgid "Stasiun cuaca IoT + LoRa + sirene desa yang tetap bekerja tanpa internet."
+msgstr "IoT weather station + LoRa + village siren that keeps working without internet."
+
+#. js-lingui-explicit-id
+#: index.html:21
+msgid "Lewati ke konten"
+msgstr "Skip to content"
+
+#. js-lingui-explicit-id
+#: index.html:26
+#: login.html:20
+msgid "MISTRAIL — beranda"
+msgstr "MISTRAIL — home"
+
+#. js-lingui-explicit-id
+#: index.html:26
+#: index.html:282
+msgid "MISTRAIL"
+msgstr "MISTRAIL"
+
+#. js-lingui-explicit-id
+#: index.html:27
+msgid "Navigasi halaman"
+msgstr "Page navigation"
+
+#. js-lingui-explicit-id
+#: index.html:29
+#: index.html:45
+msgid "Stasiun"
+msgstr "Station"
+
+#. js-lingui-explicit-id
+#: index.html:30
+#: index.html:46
+msgid "Simulasi 3D"
+msgstr "3D simulation"
+
+#. js-lingui-explicit-id
+#: index.html:37
+msgid "Mulai"
+msgstr "Get started"
+
+#. js-lingui-explicit-id
+#: index.html:38
+msgid "Buka menu"
+msgstr "Open menu"
+
+#. js-lingui-explicit-id
+#: index.html:43
+msgid "Tutup menu"
+msgstr "Close menu"
+
+#. js-lingui-explicit-id
+#: index.html:48
+msgid "Hasil"
+msgstr "Results"
+
+#. js-lingui-explicit-id
+#: index.html:51
+#: index.html:271
+msgid "Masuk ke dashboard"
+msgstr "Go to dashboard"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:59
+msgid "<b>IoT · LoRa</b>Stasiun cuaca otomatis untuk desa pegunungan"
+msgstr "<b>IoT · LoRa</b>Automatic weather station for mountain villages"
+
+#. HTML: pertahankan tag apa adanya
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:60
+#: login.html:26
+msgid "Membaca tanda alam, <em>sebelum bencana tiba.</em>"
+msgstr "Reading nature's signs, <em>before disaster strikes.</em>"
+
+#. js-lingui-explicit-id
+#: index.html:61
+msgid "MISTRAIL memantau lereng, sungai, udara, dan hutan setiap 10 menit — lalu membunyikan sirene desa secara otomatis, bahkan saat internet terputus."
+msgstr "MISTRAIL monitors slopes, rivers, air and forests every 10 minutes — then sounds the village siren automatically, even when the internet is down."
+
+#. js-lingui-explicit-id
+#: index.html:63
+msgid "Buka dashboard"
+msgstr "Open dashboard"
+
+#. js-lingui-explicit-id
+#: index.html:67
+msgid "bahaya dipantau dari satu stasiun"
+msgstr "hazards monitored from one station"
+
+#. js-lingui-explicit-id
+#: index.html:68
+msgid "siklus baca & kirim data"
+msgstr "read & send cycle"
+
+#. js-lingui-explicit-id
+#: index.html:69
+msgid "MHz"
+msgstr "MHz"
+
+#. js-lingui-explicit-id
+#: index.html:69
+msgid "jaringan LoRa tanpa sinyal seluler"
+msgstr "LoRa network with no cellular signal"
+
+#. js-lingui-explicit-id
+#: index.html:70
+msgid "internet"
+msgstr "internet"
+
+#. js-lingui-explicit-id
+#: index.html:70
+msgid "yang dibutuhkan sirene desa"
+msgstr "needed by the village siren"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:75
+msgid "<b>N01 · Lereng atas barat <span class=\"lv\">AWAS</span></b><span>Indeks longsor 78 · sirene desa menyala</span>"
+msgstr "<b>N01 · Upper west slope <span class=\"lv\">WARNING</span></b><span>Landslide index 78 · village siren on</span>"
+
+#. js-lingui-explicit-id
+#: index.html:77
+msgid "Contoh tampilan indeks"
+msgstr "Sample index display"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:78
+msgid "<span>Indeks bahaya · ilustrasi</span><span class=\"hud-live\"><i></i>LIVE</span>"
+msgstr "<span>Hazard index · illustration</span><span class=\"hud-live\"><i></i>LIVE</span>"
+
+#. js-lingui-explicit-id
+#: index.html:83
+msgid "Nilai 0–100 dihitung langsung di node sensor."
+msgstr "Values 0–100 are computed directly on the sensor node."
+
+#. js-lingui-explicit-id
+#: index.html:85
+msgid "Gulir ke bawah"
+msgstr "Scroll down"
+
+#. js-lingui-explicit-id
+#: index.html:88
+msgid "Teknologi yang digunakan"
+msgstr "Technologies used"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:89
+msgid "<span>ESP32</span><span>LoRa 923,2 MHz</span><span>BME280</span><span>AS3935 Lightning</span><span>MPU6050</span><span>Sensor tanah kapasitif</span><span>MQ-2</span><span>Sensor api IR</span><span>Ultrasonik muka air</span><span>Cloud Firestore</span><span>Interpolasi IDW</span> <span aria-hidden=\"true\">ESP32</span><span aria-hidden=\"true\">LoRa 923,2 MHz</span><span aria-hidden=\"true\">BME280</span><span aria-hidden=\"true\">AS3935 Lightning</span><span aria-hidden=\"true\">MPU6050</span><span aria-hidden=\"true\">Sensor tanah kapasitif</span><span aria-hidden=\"true\">MQ-2</span><span aria-hidden=\"true\">Sensor api IR</span><span aria-hidden=\"true\">Ultrasonik muka air</span><span aria-hidden=\"true\">Cloud Firestore</span><span aria-hidden=\"true\">Interpolasi IDW</span>"
+msgstr "<span>ESP32</span><span>LoRa 923.2 MHz</span><span>BME280</span><span>AS3935 Lightning</span><span>MPU6050</span><span>Capacitive soil sensor</span><span>MQ-2</span><span>IR flame sensor</span><span>Ultrasonic water level</span><span>Cloud Firestore</span><span>IDW interpolation</span> <span aria-hidden=\"true\">ESP32</span><span aria-hidden=\"true\">LoRa 923.2 MHz</span><span aria-hidden=\"true\">BME280</span><span aria-hidden=\"true\">AS3935 Lightning</span><span aria-hidden=\"true\">MPU6050</span><span aria-hidden=\"true\">Capacitive soil sensor</span><span aria-hidden=\"true\">MQ-2</span><span aria-hidden=\"true\">IR flame sensor</span><span aria-hidden=\"true\">Ultrasonic water level</span><span aria-hidden=\"true\">Cloud Firestore</span><span aria-hidden=\"true\">IDW interpolation</span>"
+
+#. js-lingui-explicit-id
+#: index.html:99
+msgid "Empat bahaya, satu stasiun"
+msgstr "Four hazards, one station"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:100
+msgid "Satu perangkat untuk ancaman yang <span class=\"dim\">datang bersamaan.</span>"
+msgstr "One device for threats that <span class=\"dim\">arrive together.</span>"
+
+#. js-lingui-explicit-id
+#: index.html:101
+msgid "Di pegunungan, hujan deras memicu longsor dan banjir bandang sekaligus. MISTRAIL membaca semuanya dari satu node dan memberi setiap bahaya indeks 0–100 yang mudah dipahami."
+msgstr "In the mountains, heavy rain triggers landslides and flash floods at the same time. MISTRAIL reads them all from a single node and gives each hazard an easy-to-understand 0–100 index."
+
+#. js-lingui-explicit-id
+#: index.html:105
+msgid "Kejenuhan tanah di tiga kedalaman, curah hujan, dan pergeseran lereng sekecil apa pun."
+msgstr "Soil saturation at three depths, rainfall, and even the slightest slope movement."
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:106
+msgid "<span>Hujan</span><span>Tanah 20/50/100 cm</span><span>IMU kemiringan</span>"
+msgstr "<span>Rain</span><span>Soil 20/50/100 cm</span><span>Tilt IMU</span>"
+
+#. js-lingui-explicit-id
+#: index.html:108
+msgid "Pos duga sungai di hulu memberi waktu tenggang sebelum air sampai ke desa."
+msgstr "Upstream river gauges buy time before the water reaches the village."
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:109
+msgid "<span>Muka air</span><span>Laju kenaikan</span><span>Hujan</span>"
+msgstr "<span>Water level</span><span>Rise rate</span><span>Rain</span>"
+
+#. js-lingui-explicit-id
+#: index.html:111
+msgid "Hembusan angin, sambaran petir, dan anjloknya tekanan udara sebelum badai."
+msgstr "Wind gusts, lightning strikes and the pressure drop before a storm."
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:112
+msgid "<span>Angin</span><span>Petir</span><span>Tekanan</span>"
+msgstr "<span>Wind</span><span>Lightning</span><span>Pressure</span>"
+
+#. js-lingui-explicit-id
+#: index.html:114
+msgid "Asap terdeteksi lebih awal, api terdeteksi langsung memicu sirene desa."
+msgstr "Smoke is detected early; a detected flame triggers the village siren immediately."
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:115
+msgid "<span>Asap MQ-2</span><span>Api IR</span><span>Suhu</span>"
+msgstr "<span>MQ-2 smoke</span><span>IR flame</span><span>Temperature</span>"
+
+#. js-lingui-explicit-id
+#: index.html:124
+msgid "Model 3D stasiun MISTRAIL"
+msgstr "3D model of the MISTRAIL station"
+
+#. js-lingui-explicit-id
+#: index.html:126
+#: index.html:157
+msgid "Seret untuk memutar"
+msgstr "Drag to rotate"
+
+#. js-lingui-explicit-id
+#: index.html:130
+msgid "Dari lereng ke sirene desa"
+msgstr "From the slope to the village siren"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:131
+msgid "Bekerja mandiri. <span class=\"dim\">Bahkan tanpa internet.</span>"
+msgstr "Works on its own. <span class=\"dim\">Even without internet.</span>"
+
+#. js-lingui-explicit-id
+#: index.html:134
+msgid "Membaca sensor"
+msgstr "Reading sensors"
+
+#. js-lingui-explicit-id
+#: index.html:134
+msgid "Hujan, tanah, kemiringan, angin, udara, petir, asap, api, dan muka air dibaca setiap 10 menit, lalu node kembali tidur hemat daya."
+msgstr "Rain, soil, tilt, wind, air, lightning, smoke, fire and water level are read every 10 minutes, then the node goes back to low-power sleep."
+
+#. js-lingui-explicit-id
+#: index.html:135
+msgid "Menghitung indeks di node"
+msgstr "Computing the index on the node"
+
+#. js-lingui-explicit-id
+#: index.html:135
+msgid "Empat indeks bahaya 0–100 beserta levelnya dihitung langsung di ESP32 — keputusan diambil sedekat mungkin dengan sumber bahaya."
+msgstr "All four 0–100 hazard indices and their levels are computed directly on the ESP32 — decisions are made as close as possible to the source of danger."
+
+#. js-lingui-explicit-id
+#: index.html:136
+msgid "Mengirim lewat LoRa"
+msgstr "Sending over LoRa"
+
+#. js-lingui-explicit-id
+#: index.html:136
+msgid "Paket 42 byte melompat beberapa kilometer di 923,2 MHz menuju gateway desa, tanpa bergantung pada sinyal seluler."
+msgstr "A 42-byte packet hops several kilometres at 923.2 MHz to the village gateway, without relying on cellular signal."
+
+#. js-lingui-explicit-id
+#: index.html:137
+msgid "Sirene & dashboard"
+msgstr "Siren & dashboard"
+
+#. js-lingui-explicit-id
+#: index.html:137
+msgid "Gateway menyalakan sirene saat indeks ≥ 75 atau api terdeteksi, lalu mengunggah data ke cloud untuk petugas."
+msgstr "The gateway turns on the siren when an index ≥ 75 or a fire is detected, then uploads the data to the cloud for staff."
+
+#. js-lingui-explicit-id
+#: index.html:147
+msgid "Simulasi 72 jam"
+msgstr "72-hour simulation"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:148
+msgid "Lihat bahaya tumbuh, <span class=\"dim\">jam demi jam.</span>"
+msgstr "Watch the hazard grow, <span class=\"dim\">hour by hour.</span>"
+
+#. js-lingui-explicit-id
+#: index.html:149
+msgid "Setiap kolom adalah titik di lereng 4 × 4 km. Tingginya adalah indeks longsor hasil interpolasi IDW dari 12 node. Putar modelnya, atau geser waktu untuk melihat kapan Siaga berubah menjadi Awas."
+msgstr "Each column is a point on a 4 × 4 km slope. Its height is the landslide index interpolated by IDW from 12 nodes. Rotate the model, or move the time slider to see when Watch turns into Warning."
+
+#. js-lingui-explicit-id
+#: index.html:153
+msgid "Peta bahaya longsor 3D hasil interpolasi"
+msgstr "Interpolated 3D landslide hazard map"
+
+#. js-lingui-explicit-id
+#: index.html:160
+msgid "Waktu skenario"
+msgstr "Scenario time"
+
+#. js-lingui-explicit-id
+#: index.html:160
+msgid "/ 72 jam"
+msgstr "/ 72 hours"
+
+#. js-lingui-explicit-id
+#: index.html:161
+msgid "Indeks tertinggi"
+msgstr "Highest index"
+
+#. js-lingui-explicit-id
+#: index.html:162
+#: index.html:195
+#: index.html:196
+msgid "NORMAL"
+msgstr "NORMAL"
+
+#. js-lingui-explicit-id
+#: index.html:163
+msgid "Jumlah node per level"
+msgstr "Nodes per level"
+
+#. js-lingui-explicit-id
+#: index.html:170
+msgid "Jam skenario"
+msgstr "Scenario hour"
+
+#. js-lingui-explicit-id
+#: index.html:172
+msgid "Data dari simulator MISTRAIL (bukan pengukuran lapangan)."
+msgstr "Data from the MISTRAIL simulator (not field measurements)."
+
+#. js-lingui-explicit-id
+#: index.html:182
+msgid "Dashboard petugas"
+msgstr "Staff dashboard"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:183
+msgid "Seluruh lereng, <span class=\"dim\">dalam satu layar.</span>"
+msgstr "The whole slope, <span class=\"dim\">on one screen.</span>"
+
+#. js-lingui-explicit-id
+#: index.html:184
+msgid "Peta bahaya hasil interpolasi, riwayat data, peringatan real-time, dan kesehatan perangkat — nyaman di desktop maupun ponsel."
+msgstr "Interpolated hazard map, data history, real-time alerts and device health — comfortable on desktop and phone."
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:188
+msgid "<i></i><i></i><i></i><span class=\"url\">mistrail-id.web.app/dashboard</span>"
+msgstr "<i></i><i></i><i></i><span class=\"url\">mistrail-id.web.app/dashboard</span>"
+
+#. js-lingui-explicit-id
+#: index.html:193
+msgid "AWAS"
+msgstr "WARNING"
+
+#. js-lingui-explicit-id
+#: index.html:194
+msgid "WASPADA"
+msgstr "ADVISORY"
+
+#. js-lingui-explicit-id
+#: index.html:205
+msgid "N01 · Longsor"
+msgstr "N01 · Landslide"
+
+#. js-lingui-explicit-id
+#: index.html:205
+msgid "75 Awas"
+msgstr "75 Warning"
+
+#. js-lingui-explicit-id
+#: index.html:206
+msgid "N09 · Longsor"
+msgstr "N09 · Landslide"
+
+#. js-lingui-explicit-id
+#: index.html:206
+msgid "50 Siaga"
+msgstr "50 Watch"
+
+#. js-lingui-explicit-id
+#: index.html:207
+msgid "N12 · Banjir"
+msgstr "N12 · Flood"
+
+#. js-lingui-explicit-id
+#: index.html:207
+msgid "81 Awas"
+msgstr "81 Warning"
+
+#. js-lingui-explicit-id
+#: index.html:208
+msgid "N04 · Banjir"
+msgstr "N04 · Flood"
+
+#. js-lingui-explicit-id
+#: index.html:208
+msgid "62 Siaga"
+msgstr "62 Watch"
+
+#. js-lingui-explicit-id
+#: index.html:209
+msgid "N11 · Kebakaran"
+msgstr "N11 · Fire"
+
+#. js-lingui-explicit-id
+#: index.html:209
+msgid "31 Waspada"
+msgstr "31 Advisory"
+
+#. js-lingui-explicit-id
+#: index.html:217
+msgid "Peta bahaya IDW"
+msgstr "IDW hazard map"
+
+#. js-lingui-explicit-id
+#: index.html:217
+msgid "Nilai di antara node diperkirakan dengan Inverse Distance Weighting, sehingga sebaran bahaya terlihat utuh."
+msgstr "Values between nodes are estimated with Inverse Distance Weighting, so the spread of the hazard is shown in full."
+
+#. js-lingui-explicit-id
+#: index.html:218
+msgid "Peringatan real-time"
+msgstr "Real-time alerts"
+
+#. js-lingui-explicit-id
+#: index.html:218
+msgid "Setiap perubahan level langsung muncul, lengkap dengan garis waktu perambatan antar-node dan log sirene."
+msgstr "Every level change appears immediately, with a timeline of propagation between nodes and a siren log."
+
+#. js-lingui-explicit-id
+#: index.html:219
+msgid "Data siap dianalisis"
+msgstr "Analysis-ready data"
+
+#. js-lingui-explicit-id
+#: index.html:219
+msgid "Riwayat bacaan tiap 10 menit dapat difilter dan diunduh sebagai CSV atau Excel untuk laporan."
+msgstr "Reading history every 10 minutes can be filtered and downloaded as CSV or Excel for reports."
+
+#. js-lingui-explicit-id
+#: index.html:228
+msgid "Waktu adalah nyawa"
+msgstr "Time is life"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:229
+msgid "Setiap menit tambahan <span class=\"dim\">untuk mengungsi.</span>"
+msgstr "Every extra minute <span class=\"dim\">to evacuate.</span>"
+
+#. js-lingui-explicit-id
+#: index.html:232
+msgid "antara Siaga dan Awas pada node longsor"
+msgstr "between Watch and Warning at a landslide node"
+
+#. js-lingui-explicit-id
+#: index.html:233
+msgid "lead time banjir dari pos hulu ke desa"
+msgstr "flood lead time from the upstream gauge to the village"
+
+#. js-lingui-explicit-id
+#: index.html:234
+msgid "squall line terlacak melintasi jaringan node"
+msgstr "squall line tracked across the node network"
+
+#. js-lingui-explicit-id
+#: index.html:235
+msgid "asap terdeteksi setelah api mulai menyala"
+msgstr "smoke detected after the fire started"
+
+#. js-lingui-explicit-id
+#: index.html:237
+msgid "Sumber: simulasi 72 jam, 12 node, lereng 4 × 4 km."
+msgstr "Source: 72-hour simulation, 12 nodes, 4 × 4 km slope."
+
+#. js-lingui-explicit-id
+#: index.html:241
+msgid "Bahasa yang sama untuk semua"
+msgstr "A common language for everyone"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:242
+msgid "Empat level. <span class=\"dim\">Satu tindakan jelas.</span>"
+msgstr "Four levels. <span class=\"dim\">One clear action.</span>"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:246
+msgid "Normal<small>0–24</small>"
+msgstr "Normal<small>0–24</small>"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:247
+msgid "Waspada<small>25–49</small>"
+msgstr "Advisory<small>25–49</small>"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:248
+msgid "Siaga<small>50–74</small>"
+msgstr "Watch<small>50–74</small>"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:249
+msgid "Awas<small>75–100</small>"
+msgstr "Warning<small>75–100</small>"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:254
+msgid "<b>Normal</b>Beraktivitas seperti biasa, kenali jalur evakuasi."
+msgstr "<b>Normal</b>Carry on as usual, know your evacuation routes."
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:255
+msgid "<b>Waspada</b>Perhatikan retakan, rembesan, dan kenaikan air."
+msgstr "<b>Advisory</b>Watch for cracks, seepage and rising water."
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:256
+msgid "<b>Siaga</b>Siapkan tas siaga dan bantu kelompok rentan."
+msgstr "<b>Watch</b>Prepare your go-bag and help vulnerable groups."
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:257
+msgid "<b>Awas</b>Sirene menyala — segera menuju titik kumpul."
+msgstr "<b>Warning</b>Siren on — go to the assembly point now."
+
+#. js-lingui-explicit-id
+#: index.html:267
+msgid "Siap memantau"
+msgstr "Ready to monitor"
+
+#. js-lingui-explicit-id
+#: index.html:268
+msgid "Lindungi desa Anda dengan data, bukan dugaan."
+msgstr "Protect your village with data, not guesswork."
+
+#. js-lingui-explicit-id
+#: index.html:269
+msgid "Petugas masuk ke dashboard dengan akun Google. Warga dapat membuka panduan dan status bahaya kapan saja, tanpa login."
+msgstr "Staff sign in to the dashboard with a Google account. Residents can open the guide and hazard status at any time, without signing in."
+
+#. js-lingui-explicit-id
+#: index.html:272
+msgid "Buka Panduan warga"
+msgstr "Open the community guide"
+
+#. js-lingui-explicit-id
+#: index.html:283
+msgid "Stasiun cuaca otomatis berbasis IoT berbiaya rendah untuk peringatan dini longsor, banjir bandang, cuaca ekstrem, dan kebakaran hutan."
+msgstr "A low-cost IoT-based automatic weather station for early warning of landslides, flash floods, extreme weather and forest fires."
+
+#. js-lingui-explicit-id
+#: index.html:285
+msgid "Tautan kaki"
+msgstr "Footer links"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:286
+msgid "<b>Produk</b><a href=\"login.html\">Dashboard</a><a href=\"panduan.html\">Panduan warga</a><a href=\"tentang.html\">Tentang sistem</a>"
+msgstr "<b>Product</b><a href=\"login.html\">Dashboard</a><a href=\"panduan.html\">Community guide</a><a href=\"tentang.html\">About the system</a>"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: index.html:287
+msgid "<b>Halaman</b><a href=\"#bahaya\">Bahaya</a><a href=\"#stasiun\">Stasiun</a><a href=\"#simulasi\">Simulasi 3D</a><a href=\"#hasil\">Hasil</a>"
+msgstr "<b>Page</b><a href=\"#bahaya\">Hazards</a><a href=\"#stasiun\">Station</a><a href=\"#simulasi\">3D simulation</a><a href=\"#hasil\">Results</a>"
+
+#. js-lingui-explicit-id
+#: index.html:290
+#: panduan.html:68
+msgid "MISTRAIL ·"
+msgstr "MISTRAIL ·"
+
+#. js-lingui-explicit-id
+#: index.html:290
+msgid "Dibuat untuk desa pegunungan Indonesia"
+msgstr "Built for Indonesia's mountain villages"
+
+#. js-lingui-explicit-id
+#: login.html:7
+msgid "Masuk · MISTRAIL"
+msgstr "Sign in · MISTRAIL"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: login.html:22
+msgid "<b>MISTRAIL</b><small>Early Warning System</small>"
+msgstr "<b>MISTRAIL</b><small>Early Warning System</small>"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: login.html:25
+msgid "<b>IoT · LoRa</b>Dashboard petugas"
+msgstr "<b>IoT · LoRa</b>Staff dashboard"
+
+#. js-lingui-explicit-id
+#: login.html:27
+msgid "Stasiun cuaca IoT berbiaya rendah yang memantau lereng, sungai, udara, dan hutan setiap 10 menit — dan membunyikan sirene desa tanpa perlu internet."
+msgstr "A low-cost IoT weather station that monitors slopes, rivers, air and forests every 10 minutes — and sounds the village siren without needing the internet."
+
+#. js-lingui-explicit-id
+#: login.html:30
+msgid "© MISTRAIL ·"
+msgstr "© MISTRAIL ·"
+
+#. js-lingui-explicit-id
+#: login.html:35
+msgid "Kembali ke beranda"
+msgstr "Back to home"
+
+#. js-lingui-explicit-id
+#: login.html:38
+msgid "Gunakan akun yang diberikan pengelola sistem."
+msgstr "Use the account provided by the system administrator."
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: login.html:42
+msgid "<b>Mode demo.</b> Firebase belum dikonfigurasi. Pilih peran di bawah atau masuk dengan email apa pun (mengandung \"admin\" → peran admin)."
+msgstr "<b>Demo mode.</b> Firebase is not configured. Pick a role below or sign in with any email (containing \"admin\" → admin role)."
+
+#. js-lingui-explicit-id
+#: login.html:47
+msgid "Masuk dengan Google"
+msgstr "Sign in with Google"
+
+#. js-lingui-explicit-id
+#: login.html:49
+msgid "atau dengan email"
+msgstr "or with email"
+
+#. js-lingui-explicit-id
+#: login.html:52
+msgid "Email"
+msgstr "Email"
+
+#. js-lingui-explicit-id
+#: login.html:53
+msgid "nama@instansi.go.id"
+msgstr "name@agency.go.id"
+
+#. js-lingui-explicit-id
+#: login.html:56
+msgid "Kata sandi"
+msgstr "Password"
+
+#. js-lingui-explicit-id
+#: login.html:62
+msgid "atau coba sebagai"
+msgstr "or try as"
+
+#. js-lingui-explicit-id
+#: login.html:69
+msgid "Buka Panduan warga (tanpa login)"
+msgstr "Open the community guide (no sign-in)"
+
+#. js-lingui-explicit-id
+#: login.html:70
+msgid "Login aman dengan Firebase Authentication"
+msgstr "Secure sign-in with Firebase Authentication"
+
+#. js-lingui-explicit-id
+#: node.html:7
+msgid "Detail node · MISTRAIL"
+msgstr "Node details · MISTRAIL"
+
+#. js-lingui-explicit-id
+#: node.html:21
+msgid "Kembali ke ringkasan"
+msgstr "Back to overview"
+
+#. js-lingui-explicit-id
+#: node.html:26
+#: perangkat.html:73
+msgid "Node tidak ditemukan"
+msgstr "Node not found"
+
+#. js-lingui-explicit-id
+#: node.html:27
+msgid "Periksa kembali ID node pada alamat halaman."
+msgstr "Please check the node ID in the page address."
+
+#. js-lingui-explicit-id
+#: node.html:28
+msgid "Ke ringkasan"
+msgstr "Go to overview"
+
+#. js-lingui-explicit-id
+#: node.html:44
+msgid "Indeks bahaya node"
+msgstr "Node hazard indices"
+
+#. js-lingui-explicit-id
+#: node.html:48
+msgid "Tren"
+msgstr "Trends"
+
+#. js-lingui-explicit-id
+#: node.html:49
+msgid "Rentang waktu"
+msgstr "Time range"
+
+#. js-lingui-explicit-id
+#: node.html:50
+msgid "24 jam"
+msgstr "24 hours"
+
+#. js-lingui-explicit-id
+#: node.html:51
+msgid "72 jam"
+msgstr "72 hours"
+
+#. js-lingui-explicit-id
+#: node.html:56
+msgid "Indeks bahaya"
+msgstr "Hazard index"
+
+#. js-lingui-explicit-id
+#: node.html:57
+msgid "Pilih indeks"
+msgstr "Choose index"
+
+#. js-lingui-explicit-id
+#: node.html:59
+msgid "Grafik tren indeks"
+msgstr "Index trend chart"
+
+#. js-lingui-explicit-id
+#: node.html:66
+msgid "Curah hujan per jam"
+msgstr "Hourly rainfall"
+
+#. js-lingui-explicit-id
+#: node.html:66
+msgid "mm per jam"
+msgstr "mm per hour"
+
+#. js-lingui-explicit-id
+#: node.html:67
+msgid "Grafik curah hujan per jam"
+msgstr "Hourly rainfall chart"
+
+#. js-lingui-explicit-id
+#: node.html:71
+msgid "% pada tiga kedalaman"
+msgstr "% at three depths"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: node.html:72
+msgid "<span style=\"color:#0F766E\"><i></i>20 cm</span> <span style=\"color:#C2410C\"><i class=\"dashed\"></i>50 cm</span> <span style=\"color:#1D4ED8\"><i class=\"dotted\"></i>100 cm</span>"
+msgstr "<span style=\"color:#0F766E\"><i></i>20 cm</span> <span style=\"color:#C2410C\"><i class=\"dashed\"></i>50 cm</span> <span style=\"color:#1D4ED8\"><i class=\"dotted\"></i>100 cm</span>"
+
+#. js-lingui-explicit-id
+#: node.html:78
+msgid "Grafik kelembapan tanah"
+msgstr "Soil moisture chart"
+
+#. js-lingui-explicit-id
+#: node.html:81
+msgid "cm dari titik nol"
+msgstr "cm from the zero point"
+
+#. js-lingui-explicit-id
+#: node.html:82
+msgid "Grafik tinggi muka air"
+msgstr "Water level chart"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: node.html:87
+msgid "<span style=\"color:#0F766E\"><i></i>Rata-rata</span><span style=\"color:#7C3AED\"><i class=\"dashed\"></i>Hembusan</span>"
+msgstr "<span style=\"color:#0F766E\"><i></i>Average</span><span style=\"color:#7C3AED\"><i class=\"dashed\"></i>Gust</span>"
+
+#. js-lingui-explicit-id
+#: node.html:89
+msgid "Grafik kecepatan angin"
+msgstr "Wind speed chart"
+
+#. js-lingui-explicit-id
+#: node.html:92
+msgid "Tekanan udara"
+msgstr "Air pressure"
+
+#. js-lingui-explicit-id
+#: node.html:92
+msgid "hPa"
+msgstr "hPa"
+
+#. js-lingui-explicit-id
+#: node.html:93
+msgid "Grafik tekanan udara"
+msgstr "Air pressure chart"
+
+#. js-lingui-explicit-id
+#: node.html:97
+#: node.html:98
+msgid "Bacaan sensor terbaru"
+msgstr "Latest sensor readings"
+
+#. js-lingui-explicit-id
+#: panduan.html:7
+msgid "Panduan warga MISTRAIL: status bahaya saat ini, arti tiap level, arti sirene, jalur evakuasi, dan nomor darurat."
+msgstr "MISTRAIL community guide: current hazard status, the meaning of each level, siren signals, evacuation routes and emergency numbers."
+
+#. js-lingui-explicit-id
+#: panduan.html:8
+msgid "Panduan warga · MISTRAIL"
+msgstr "Community guide · MISTRAIL"
+
+#. js-lingui-explicit-id
+#: panduan.html:24
+msgid "Status bahaya saat ini"
+msgstr "Current hazard status"
+
+#. js-lingui-explicit-id
+#: panduan.html:34
+msgid "Arti tiap level & apa yang harus dilakukan"
+msgstr "What each level means & what to do"
+
+#. js-lingui-explicit-id
+#: panduan.html:35
+msgid "Pilih jenis bahaya."
+msgstr "Choose a hazard type."
+
+#. js-lingui-explicit-id
+#: panduan.html:37
+msgid "Jenis bahaya"
+msgstr "Hazard type"
+
+#. js-lingui-explicit-id
+#: panduan.html:42
+msgid "Arti bunyi sirene"
+msgstr "What the siren means"
+
+#. js-lingui-explicit-id
+#: panduan.html:50
+msgid "Jalur evakuasi & titik kumpul"
+msgstr "Evacuation routes & assembly points"
+
+#. js-lingui-explicit-id
+#: panduan.html:50
+msgid "Ikuti garis hijau putus-putus menuju titik kumpul terdekat"
+msgstr "Follow the dashed green line to the nearest assembly point"
+
+#. js-lingui-explicit-id
+#: panduan.html:52
+msgid "Peta jalur evakuasi dan titik kumpul"
+msgstr "Map of evacuation routes and assembly points"
+
+#. js-lingui-explicit-id
+#: panduan.html:54
+msgid "Titik kumpul"
+msgstr "Assembly point"
+
+#. js-lingui-explicit-id
+#: panduan.html:55
+msgid "Jalur evakuasi"
+msgstr "Evacuation route"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: panduan.html:56
+msgid "<i></i>Sungai"
+msgstr "<i></i>River"
+
+#. js-lingui-explicit-id
+#: panduan.html:57
+msgid "Lereng rawan longsor"
+msgstr "Landslide-prone slope"
+
+#. js-lingui-explicit-id
+#: panduan.html:64
+msgid "Nomor darurat"
+msgstr "Emergency numbers"
+
+#. js-lingui-explicit-id
+#: panduan.html:68
+msgid "· Isi panduan dikelola perangkat desa."
+msgstr "· Guide content is managed by village officials."
+
+#. js-lingui-explicit-id
+#: pengaturan.html:7
+msgid "Pengaturan ambang · MISTRAIL"
+msgstr "Threshold settings · MISTRAIL"
+
+#. js-lingui-explicit-id
+#: pengaturan.html:23
+msgid "Konfigurasi"
+msgstr "Configuration"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: pengaturan.html:25
+msgid "Batas level bahaya dan ambang sirene yang dipakai sistem, dibaca dari dokumen <code>settings/thresholds</code>."
+msgstr "Hazard level limits and the siren threshold used by the system, read from the <code>settings/thresholds</code> document."
+
+#. js-lingui-explicit-id
+#: pengaturan.html:27
+msgid "Baca saja · fase 1"
+msgstr "Read only · phase 1"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: pengaturan.html:32
+msgid "<b>Perhatian:</b> indeks dan ambang sirene dihitung di node dan gateway. Mengubah ambang di web <b>tidak otomatis</b> mengubah perilaku node atau sirene, kecuali ada mekanisme pengiriman pengaturan ke gateway/node."
+msgstr "<b>Note:</b> indices and the siren threshold are computed on the nodes and gateway. Changing thresholds on the web <b>does not automatically</b> change node or siren behaviour, unless there is a mechanism to push settings to the gateway/nodes."
+
+#. js-lingui-explicit-id
+#: pengaturan.html:37
+msgid "Batas level indeks"
+msgstr "Index level limits"
+
+#. js-lingui-explicit-id
+#: pengaturan.html:37
+msgid "Rentang 0–100 untuk keempat bahaya"
+msgstr "0–100 range for all four hazards"
+
+#. js-lingui-explicit-id
+#: pengaturan.html:41
+msgid "Level"
+msgstr "Level"
+
+#. js-lingui-explicit-id
+#: pengaturan.html:41
+msgid "Rentang indeks"
+msgstr "Index range"
+
+#. js-lingui-explicit-id
+#: pengaturan.html:41
+msgid "Contoh"
+msgstr "Example"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: pengaturan.html:43
+msgid "Batas 25 dan 50 masih <b>asumsi awal</b>; batas Awas 75 sesuai deskripsi proyek."
+msgstr "The 25 and 50 limits are still <b>initial assumptions</b>; the Warning limit of 75 follows the project description."
+
+#. js-lingui-explicit-id
+#: pengaturan.html:48
+msgid "Sirene & status data"
+msgstr "Siren & data status"
+
+#. js-lingui-explicit-id
+#: pengaturan.html:52
+msgid "Terakhir diubah"
+msgstr "Last changed"
+
+#. js-lingui-explicit-id
+#: perangkat.html:7
+msgid "Perangkat · MISTRAIL"
+msgstr "Devices · MISTRAIL"
+
+#. js-lingui-explicit-id
+#: perangkat.html:27
+msgid "Jaringan"
+msgstr "Network"
+
+#. js-lingui-explicit-id
+#: perangkat.html:29
+msgid "Node sensor dan gateway desa: status koneksi, daya, kualitas sinyal LoRa, dan kalibrasi sensor."
+msgstr "Sensor nodes and the village gateway: connection status, power, LoRa signal quality and sensor calibration."
+
+#. js-lingui-explicit-id
+#: perangkat.html:31
+#: perangkat.html:80
+msgid "Tambah node"
+msgstr "Add node"
+
+#. js-lingui-explicit-id
+#: perangkat.html:33
+msgid "Anda masuk sebagai"
+msgstr "You are signed in as"
+
+#. js-lingui-explicit-id
+#: perangkat.html:33
+msgid ". Data perangkat hanya bisa dilihat; perubahan data node dan kalibrasi khusus admin."
+msgstr ". Device data is view-only; changes to node data and calibration are for admins only."
+
+#. js-lingui-explicit-id
+#: perangkat.html:36
+#: tentang.html:33
+msgid "Node sensor"
+msgstr "Sensor nodes"
+
+#. js-lingui-explicit-id
+#: perangkat.html:37
+msgid "Daftar node"
+msgstr "Node list"
+
+#. js-lingui-explicit-id
+#: perangkat.html:38
+msgid "Status"
+msgstr "Status"
+
+#. js-lingui-explicit-id
+#: perangkat.html:38
+msgid "RSSI"
+msgstr "RSSI"
+
+#. js-lingui-explicit-id
+#: perangkat.html:38
+msgid "SNR"
+msgstr "SNR"
+
+#. js-lingui-explicit-id
+#: perangkat.html:38
+msgid "Paket 24 jam"
+msgstr "Packets 24 h"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: perangkat.html:38
+msgid "<span class=\"sr-only\">Aksi</span>"
+msgstr "<span class=\"sr-only\">Actions</span>"
+
+#. js-lingui-explicit-id
+#: perangkat.html:45
+msgid "Kembali ke perangkat"
+msgstr "Back to devices"
+
+#. js-lingui-explicit-id
+#: perangkat.html:48
+msgid "Lihat data sensor"
+msgstr "View sensor data"
+
+#. js-lingui-explicit-id
+#: perangkat.html:50
+msgid "Mode baca saja — hanya admin yang dapat mengubah data node dan kalibrasi."
+msgstr "Read-only mode — only admins can change node data and calibration."
+
+#. js-lingui-explicit-id
+#: perangkat.html:53
+msgid "Data node"
+msgstr "Node data"
+
+#. js-lingui-explicit-id
+#: perangkat.html:53
+msgid "Disimpan di nodes/{nodeId}"
+msgstr "Stored in nodes/{nodeId}"
+
+#. js-lingui-explicit-id
+#: perangkat.html:57
+msgid "Kalibrasi sensor"
+msgstr "Sensor calibration"
+
+#. js-lingui-explicit-id
+#: perangkat.html:57
+msgid "Disimpan di Firestore; pengiriman ke node ditentukan terpisah"
+msgstr "Stored in Firestore; delivery to the node is handled separately"
+
+#. js-lingui-explicit-id
+#: perangkat.html:62
+msgid "Riwayat kesehatan perangkat"
+msgstr "Device health history"
+
+#. js-lingui-explicit-id
+#: perangkat.html:62
+msgid "7 hari terakhir · rata-rata per jam"
+msgstr "Last 7 days · hourly average"
+
+#. js-lingui-explicit-id
+#: perangkat.html:65
+msgid "RSSI (dBm)"
+msgstr "RSSI (dBm)"
+
+#. js-lingui-explicit-id
+#: perangkat.html:65
+msgid "Grafik RSSI 7 hari"
+msgstr "7-day RSSI chart"
+
+#. js-lingui-explicit-id
+#: perangkat.html:66
+msgid "SNR (dB)"
+msgstr "SNR (dB)"
+
+#. js-lingui-explicit-id
+#: perangkat.html:66
+msgid "Grafik SNR 7 hari"
+msgstr "7-day SNR chart"
+
+#. js-lingui-explicit-id
+#: perangkat.html:67
+msgid "Baterai (V)"
+msgstr "Battery (V)"
+
+#. js-lingui-explicit-id
+#: perangkat.html:67
+msgid "Grafik baterai 7 hari"
+msgstr "7-day battery chart"
+
+#. js-lingui-explicit-id
+#: perangkat.html:73
+msgid "Ke daftar perangkat"
+msgstr "To the device list"
+
+#. js-lingui-explicit-id
+#: perangkat.html:82
+msgid "Batal"
+msgstr "Cancel"
+
+#. js-lingui-explicit-id
+#: perangkat.html:82
+msgid "Simpan node"
+msgstr "Save node"
+
+#. js-lingui-explicit-id
+#: peringatan.html:7
+msgid "Peringatan · MISTRAIL"
+msgstr "Alerts · MISTRAIL"
+
+#. js-lingui-explicit-id
+#: peringatan.html:23
+msgid "Kejadian"
+msgstr "Events"
+
+#. js-lingui-explicit-id
+#: peringatan.html:25
+msgid "Semua perubahan level bahaya di tiap node dan aktivitas sirene gateway. Peringatan baru muncul otomatis di atas daftar."
+msgstr "Every hazard level change at each node and gateway siren activity. New alerts appear automatically at the top of the list."
+
+#. js-lingui-explicit-id
+#: peringatan.html:29
+msgid "Jenis log"
+msgstr "Log type"
+
+#. js-lingui-explicit-id
+#: peringatan.html:30
+msgid "Perubahan level"
+msgstr "Level changes"
+
+#. js-lingui-explicit-id
+#: peringatan.html:31
+#: peringatan.html:70
+#: peringatan.html:71
+msgid "Log sirene"
+msgstr "Siren log"
+
+#. js-lingui-explicit-id
+#: peringatan.html:34
+#: riwayat.html:35
+msgid "Filter"
+msgstr "Filter"
+
+#. js-lingui-explicit-id
+#: peringatan.html:37
+msgid "Semua bahaya"
+msgstr "All hazards"
+
+#. js-lingui-explicit-id
+#: peringatan.html:38
+msgid "Semua node"
+msgstr "All nodes"
+
+#. js-lingui-explicit-id
+#: peringatan.html:39
+msgid "Level tujuan"
+msgstr "Target level"
+
+#. js-lingui-explicit-id
+#: peringatan.html:39
+msgid "Semua level"
+msgstr "All levels"
+
+#. js-lingui-explicit-id
+#: peringatan.html:40
+#: riwayat.html:47
+msgid "Dari"
+msgstr "From"
+
+#. js-lingui-explicit-id
+#: peringatan.html:41
+#: riwayat.html:48
+msgid "Sampai"
+msgstr "To"
+
+#. js-lingui-explicit-id
+#: peringatan.html:42
+msgid "Hanya yang memicu sirene"
+msgstr "Only those that triggered the siren"
+
+#. js-lingui-explicit-id
+#: peringatan.html:50
+msgid "Garis waktu"
+msgstr "Timeline"
+
+#. js-lingui-explicit-id
+#: peringatan.html:50
+msgid "Urutan level per node dalam rentang terpilih"
+msgstr "Level sequence per node in the selected range"
+
+#. js-lingui-explicit-id
+#: peringatan.html:51
+msgid "Bahaya untuk garis waktu"
+msgstr "Hazard for the timeline"
+
+#. js-lingui-explicit-id
+#: peringatan.html:61
+msgid "Daftar peringatan"
+msgstr "Alert list"
+
+#. js-lingui-explicit-id
+#: peringatan.html:64
+msgid "Muat lebih banyak"
+msgstr "Load more"
+
+#. js-lingui-explicit-id
+#: peringatan.html:70
+msgid "Dari sirenEvents gateway · sirene menyala tanpa internet saat indeks ≥ ambang atau api terdeteksi"
+msgstr "From gateway sirenEvents · the siren turns on without internet when an index ≥ threshold or a fire is detected"
+
+#. js-lingui-explicit-id
+#: peringatan.html:72
+msgid "Nyala"
+msgstr "On"
+
+#. js-lingui-explicit-id
+#: peringatan.html:72
+msgid "Durasi"
+msgstr "Duration"
+
+#. js-lingui-explicit-id
+#: peringatan.html:72
+msgid "Pemicu"
+msgstr "Trigger"
+
+#. js-lingui-explicit-id
+#: peringatan.html:72
+msgid "Nilai"
+msgstr "Value"
+
+#. js-lingui-explicit-id
+#: riwayat.html:7
+msgid "Riwayat data · MISTRAIL"
+msgstr "Data history · MISTRAIL"
+
+#. js-lingui-explicit-id
+#: riwayat.html:23
+msgid "Data mentah"
+msgstr "Raw data"
+
+#. js-lingui-explicit-id
+#: riwayat.html:25
+msgid "Telusuri bacaan tiap 10 menit, lalu unduh sesuai filter untuk analisis dan laporan. Semua waktu dalam WIB."
+msgstr "Browse readings every 10 minutes, then download them by filter for analysis and reports. All times in WIB."
+
+#. js-lingui-explicit-id
+#: riwayat.html:28
+msgid "Unduh CSV"
+msgstr "Download CSV"
+
+#. js-lingui-explicit-id
+#: riwayat.html:29
+msgid "Unduh Excel (.xlsx)"
+msgstr "Download Excel (.xlsx)"
+
+#. js-lingui-explicit-id
+#: riwayat.html:36
+msgid "Atur ulang"
+msgstr "Reset"
+
+#. js-lingui-explicit-id
+#: riwayat.html:41
+msgid "Pilih semua"
+msgstr "Select all"
+
+#. js-lingui-explicit-id
+#: riwayat.html:42
+msgid "Kosongkan"
+msgstr "Clear"
+
+#. js-lingui-explicit-id
+#: riwayat.html:50
+#: riwayat.html:51
+msgid "Rentang cepat"
+msgstr "Quick range"
+
+#. js-lingui-explicit-id
+#: riwayat.html:55
+msgid "7 hari"
+msgstr "7 days"
+
+#. js-lingui-explicit-id
+#: riwayat.html:60
+msgid "Kelompok data"
+msgstr "Data groups"
+
+#. js-lingui-explicit-id
+#: riwayat.html:68
+msgid "Ringkasan cepat"
+msgstr "Quick summary"
+
+#. js-lingui-explicit-id
+#: riwayat.html:70
+msgid "Kolom statistik"
+msgstr "Statistics column"
+
+#. js-lingui-explicit-id
+#: riwayat.html:79
+msgid "Bacaan"
+msgstr "Readings"
+
+#. js-lingui-explicit-id
+#: riwayat.html:82
+msgid "Bacaan sensor sesuai filter"
+msgstr "Sensor readings matching the filter"
+
+#. js-lingui-explicit-id
+#: tentang.html:7
+msgid "Tentang sistem · MISTRAIL"
+msgstr "About the system · MISTRAIL"
+
+#. js-lingui-explicit-id
+#: tentang.html:23
+msgid "Cara kerja"
+msgstr "How it works"
+
+#. js-lingui-explicit-id
+#: tentang.html:24
+msgid "Tentang MISTRAIL"
+msgstr "About MISTRAIL"
+
+#. js-lingui-explicit-id
+#: tentang.html:25
+msgid "Stasiun cuaca otomatis berbasis IoT berbiaya rendah untuk peringatan dini empat bencana di daerah pegunungan Indonesia."
+msgstr "A low-cost IoT-based automatic weather station for early warning of four disasters in Indonesia's mountain areas."
+
+#. js-lingui-explicit-id
+#: tentang.html:30
+msgid "Alur data"
+msgstr "Data flow"
+
+#. js-lingui-explicit-id
+#: tentang.html:33
+msgid "ESP32 membaca sensor, menghitung empat indeks bahaya (0–100), lalu tidur (deep sleep). Siklus 10 menit."
+msgstr "The ESP32 reads the sensors, computes four hazard indices (0–100), then goes into deep sleep. 10-minute cycle."
+
+#. js-lingui-explicit-id
+#: tentang.html:35
+msgid "LoRa 923,2 MHz"
+msgstr "LoRa 923.2 MHz"
+
+#. js-lingui-explicit-id
+#: tentang.html:35
+msgid "Paket 42 byte dikirim beberapa kilometer tanpa jaringan seluler."
+msgstr "A 42-byte packet is sent several kilometres without a cellular network."
+
+#. js-lingui-explicit-id
+#: tentang.html:37
+msgid "Gateway desa"
+msgstr "Village gateway"
+
+#. js-lingui-explicit-id
+#: tentang.html:37
+msgid "Menyalakan sirene lokal saat indeks ≥ 75 atau api terdeteksi — tanpa internet — lalu mengunggah data."
+msgstr "Turns on the local siren when an index ≥ 75 or a fire is detected — without internet — then uploads the data."
+
+#. js-lingui-explicit-id
+#: tentang.html:39
+msgid "Firestore & web"
+msgstr "Firestore & web"
+
+#. js-lingui-explicit-id
+#: tentang.html:39
+msgid "Dashboard ini membaca data secara real-time dan menampilkannya. Indeks tidak dihitung ulang di web."
+msgstr "This dashboard reads the data in real time and displays it. Indices are not recomputed on the web."
+
+#. js-lingui-explicit-id
+#: tentang.html:46
+msgid "Empat indeks bahaya"
+msgstr "Four hazard indices"
+
+#. js-lingui-explicit-id
+#: tentang.html:48
+msgid "Dari curah hujan, kelembapan tanah di tiga kedalaman (20, 50, 100 cm), dan perubahan kemiringan lereng dari IMU. Tanah yang jenuh sampai lapisan dalam ditambah lereng yang mulai bergeser menaikkan indeks."
+msgstr "From rainfall, soil moisture at three depths (20, 50, 100 cm) and the change in slope tilt from the IMU. Soil saturated down to the deep layers plus a slope that starts to shift raises the index."
+
+#. js-lingui-explicit-id
+#: tentang.html:49
+msgid "Pada pos duga sungai: tinggi dan laju kenaikan muka air (ultrasonik) ditambah hujan. Pada node lereng: dari curah hujan saja. Pos hulu memberi waktu tenggang sebelum air sampai ke desa."
+msgstr "At river gauges: water level height and rise rate (ultrasonic) plus rain. At slope nodes: from rainfall only. Upstream gauges buy time before the water reaches the village."
+
+#. js-lingui-explicit-id
+#: tentang.html:50
+msgid "Dari hembusan angin, petir (jumlah sambaran dan jarak badai), serta penurunan tekanan udara yang biasanya mendahului badai."
+msgstr "From wind gusts, lightning (number of strikes and storm distance) and the drop in air pressure that usually precedes a storm."
+
+#. js-lingui-explicit-id
+#: tentang.html:51
+msgid "Dari kadar asap MQ-2, sensor api inframerah, suhu, dan kekeringan udara. Api yang terdeteksi langsung memicu sirene."
+msgstr "From MQ-2 smoke level, the infrared flame sensor, temperature and air dryness. A detected flame triggers the siren immediately."
+
+#. js-lingui-explicit-id
+#: tentang.html:55
+msgid "Level & sirene"
+msgstr "Levels & siren"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: tentang.html:58
+msgid "<span class=\"badge lv-normal\">Normal 0–24</span>"
+msgstr "<span class=\"badge lv-normal\">Normal 0–24</span>"
+
+#. js-lingui-explicit-id
+#: tentang.html:58
+msgid "Kondisi aman."
+msgstr "Safe conditions."
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: tentang.html:59
+msgid "<span class=\"badge lv-waspada\">Waspada 25–49</span>"
+msgstr "<span class=\"badge lv-waspada\">Advisory 25–49</span>"
+
+#. js-lingui-explicit-id
+#: tentang.html:59
+msgid "Perhatikan perkembangan."
+msgstr "Watch how things develop."
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: tentang.html:60
+msgid "<span class=\"badge lv-siaga\">Siaga 50–74</span>"
+msgstr "<span class=\"badge lv-siaga\">Watch 50–74</span>"
+
+#. js-lingui-explicit-id
+#: tentang.html:60
+msgid "Bersiap mengungsi."
+msgstr "Get ready to evacuate."
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: tentang.html:61
+msgid "<span class=\"badge lv-awas\">Awas 75–100</span>"
+msgstr "<span class=\"badge lv-awas\">Warning 75–100</span>"
+
+#. js-lingui-explicit-id
+#: tentang.html:61
+msgid "Sirene menyala otomatis. Segera evakuasi."
+msgstr "The siren turns on automatically. Evacuate immediately."
+
+#. js-lingui-explicit-id
+#: tentang.html:63
+msgid "Warna selalu disertai teks level agar tetap terbaca oleh penyandang buta warna."
+msgstr "Colours are always paired with the level text so they stay readable for people with colour blindness."
+
+#. js-lingui-explicit-id
+#: tentang.html:70
+msgid "Sensor per node"
+msgstr "Sensors per node"
+
+#. js-lingui-explicit-id
+#: tentang.html:72
+msgid "Sensor"
+msgstr "Sensor"
+
+#. js-lingui-explicit-id
+#: tentang.html:72
+msgid "Data"
+msgstr "Data"
+
+#. js-lingui-explicit-id
+#: tentang.html:74
+msgid "Tipping-bucket"
+msgstr "Tipping bucket"
+
+#. js-lingui-explicit-id
+#: tentang.html:74
+msgid "Curah hujan (mm)"
+msgstr "Rainfall (mm)"
+
+#. js-lingui-explicit-id
+#: tentang.html:74
+msgid "Longsor, banjir"
+msgstr "Landslide, flood"
+
+#. js-lingui-explicit-id
+#: tentang.html:75
+msgid "3× kapasitif"
+msgstr "3× capacitive"
+
+#. js-lingui-explicit-id
+#: tentang.html:75
+msgid "Kelembapan tanah 20/50/100 cm"
+msgstr "Soil moisture 20/50/100 cm"
+
+#. js-lingui-explicit-id
+#: tentang.html:76
+msgid "MPU6050"
+msgstr "MPU6050"
+
+#. js-lingui-explicit-id
+#: tentang.html:76
+msgid "Kemiringan lereng"
+msgstr "Slope tilt"
+
+#. js-lingui-explicit-id
+#: tentang.html:77
+msgid "Anemometer & wind vane"
+msgstr "Anemometer & wind vane"
+
+#. js-lingui-explicit-id
+#: tentang.html:77
+msgid "Kecepatan & arah angin"
+msgstr "Wind speed & direction"
+
+#. js-lingui-explicit-id
+#: tentang.html:78
+msgid "BME280"
+msgstr "BME280"
+
+#. js-lingui-explicit-id
+#: tentang.html:78
+msgid "Suhu, kelembapan, tekanan"
+msgstr "Temperature, humidity, pressure"
+
+#. js-lingui-explicit-id
+#: tentang.html:79
+msgid "AS3935"
+msgstr "AS3935"
+
+#. js-lingui-explicit-id
+#: tentang.html:79
+msgid "Sambaran petir, jarak badai"
+msgstr "Lightning strikes, storm distance"
+
+#. js-lingui-explicit-id
+#: tentang.html:80
+msgid "MQ-2 & sensor api IR"
+msgstr "MQ-2 & IR flame sensor"
+
+#. js-lingui-explicit-id
+#: tentang.html:80
+msgid "Asap, api"
+msgstr "Smoke, fire"
+
+#. js-lingui-explicit-id
+#: tentang.html:81
+msgid "Ultrasonik*"
+msgstr "Ultrasonic*"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: tentang.html:83
+msgid "<span class=\"xs muted\">* Hanya pada node pos duga sungai.</span>"
+msgstr "<span class=\"xs muted\">* Only on river gauge nodes.</span>"
+
+#. js-lingui-explicit-id
+#: tentang.html:86
+msgid "Peta interpolasi IDW"
+msgstr "IDW interpolation map"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: tentang.html:88
+msgid "Peta bahaya mengisi area di antara node dengan metode <b>Inverse Distance Weighting</b> (pangkat p = 2): titik peta mengikuti node terdekat lebih kuat daripada node yang jauh."
+msgstr "The hazard map fills the area between nodes using <b>Inverse Distance Weighting</b> (power p = 2): each map point follows nearby nodes more strongly than distant ones."
+
+#. js-lingui-explicit-id
+#: tentang.html:89
+msgid "nilai = Σ(wᵢ·vᵢ) / Σ(wᵢ), wᵢ = 1 / (dᵢ² + ε)"
+msgstr "value = Σ(wᵢ·vᵢ) / Σ(wᵢ), wᵢ = 1 / (dᵢ² + ε)"
+
+#. js-lingui-explicit-id
+#: tentang.html:90
+msgid "d adalah jarak ke node (km) dan ε = 0,0004 km² mencegah pembagian nol. Peta butuh minimal 3 node aktif. Hasilnya perkiraan, bukan pengukuran — keputusan evakuasi tetap mengacu pada level di tiap node."
+msgstr "d is the distance to a node (km) and ε = 0.0004 km² prevents division by zero. The map needs at least 3 active nodes. The result is an estimate, not a measurement — evacuation decisions still rely on the level at each node."
+
+#. js-lingui-explicit-id
+#: tentang.html:96
+msgid "Status prototipe"
+msgstr "Prototype status"
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: tentang.html:99
+msgid "Saat ini ada <b>1 node fisik</b> dan <b>1 gateway</b> (koneksi WiFi; modul 4G ditunda)."
+msgstr "There is currently <b>1 physical node</b> and <b>1 gateway</b> (WiFi connection; 4G module postponed)."
+
+#. js-lingui-explicit-id
+#: tentang.html:100
+msgid "Node dicatu 5 V lewat USB, sehingga data baterai dan pengisian surya belum ada dan ditampilkan sebagai “—”."
+msgstr "Nodes are powered by 5 V over USB, so battery and solar charging data are not available yet and are shown as “—”."
+
+#. HTML: pertahankan tag apa adanya
+#. js-lingui-explicit-id
+#: tentang.html:101
+msgid "Fitur jaringan (peta IDW, lead time banjir, perambatan badai) didemokan dengan <b>11 node virtual</b> berisi data sintetis, ditandai badge <span class=\"tag tag-virtual\">virtual</span>."
+msgstr "Network features (IDW map, flood lead time, storm propagation) are demonstrated with <b>11 virtual nodes</b> containing synthetic data, marked with a <span class=\"tag tag-virtual\">virtual</span> badge."
