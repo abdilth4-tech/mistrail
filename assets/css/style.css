@@ -726,3 +726,28 @@ dialog.modal::backdrop { background: rgba(11, 18, 32, .5); }
 /* ---------- Hapus perangkat ---------- */
 .danger-card { border-color: #FECACA; }
 .danger-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+
+/* Sensor tanah digital (Basah / Kering) */
+.soil-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-weight:600;font-size:.82rem;line-height:1.5}
+.soil-badge .ico{width:13px;height:13px}
+.soil-basah{background:#DBEAFE;color:#1E40AF}
+.soil-kering{background:#F1F5F9;color:#475569}
+
+/* Kartu angin (Ringkasan) */
+.wind-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wind-stat{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)}
+.wind-stat .k{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted)}
+.wind-stat .k .ico{width:15px;height:15px}
+.wind-stat .v{font-size:1.9rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.wind-stat .v small{font-size:.85rem;font-weight:600;margin-left:4px;color:var(--muted)}
+.wind-stat > small,.wind-dir small{color:var(--muted)}
+.wind-dir{flex-direction:row;align-items:center;gap:14px}
+.wind-dir > div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wind-dir .v{font-size:1.35rem}
+.wind-compass{width:78px;height:78px;flex:none}
+.wind-compass .wc-ring{fill:#fff;stroke:#CBD5E1;stroke-width:1.5}
+.wind-compass .wc-inner{fill:none;stroke:#E2E8F0;stroke-dasharray:2 3}
+.wind-compass text{font-size:10px;font-weight:700;fill:#64748B}
+.wind-compass .wc-needle{fill:#0F766E}
+.wind-compass .wc-dot{fill:#0E1726}
+@media (max-width:720px){.wind-grid{grid-template-columns:1fr}}

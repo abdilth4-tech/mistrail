@@ -22,6 +22,7 @@
       const counts = { awas: 0, siaga: 0, waspada: 0 };
       for (const n of list) {
         const v = n.latest.indices[h.key], lv = n.latest.levels[h.key];
+        if (!lv) continue;   // alat belum mengirim status (mis. longsor tanpa field status)
         if (lv in counts) counts[lv]++;
         const rank = u.levelRank(lv);
         if (!top || rank > top.rank || (rank === top.rank && (v ?? -1) > (top.v ?? -1))) top = { v, lv, n, rank };
@@ -71,6 +72,51 @@
     $('#readySub').innerHTML = t('Pola {n} hari terakhir', { n: top.readiness.days.length }) +
       (list.length > 1 ? ' · ' + t('Tertinggi di') + ` <a href="node.html?id=${encodeURIComponent(top.id)}"><b>${u.esc(top.id)}</b></a>` : '');
     $('#readyBody').innerHTML = u.readyBody(top.readiness);
+  }
+
+  // ---------- Angin: kecepatan & arah (node dengan hembusan terkuat) ----------
+  // Label arah dari alat (singkatan Indonesia / Inggris / nama lengkap) → derajat & nama.
+  const DIRS = [
+    [0, ['U', 'N', 'UTARA', 'NORTH'], () => t('Utara')], [45, ['TL', 'NE', 'TIMUR LAUT', 'NORTHEAST'], () => t('Timur laut')],
+    [90, ['T', 'E', 'TIMUR', 'EAST'], () => t('Timur')], [135, ['TG', 'SE', 'TENGGARA', 'SOUTHEAST'], () => t('Tenggara')],
+    [180, ['S', 'SELATAN', 'SOUTH'], () => t('Selatan')], [225, ['BD', 'SW', 'BARAT DAYA', 'SOUTHWEST'], () => t('Barat daya')],
+    [270, ['B', 'W', 'BARAT', 'WEST'], () => t('Barat')], [315, ['BL', 'NW', 'BARAT LAUT', 'NORTHWEST'], () => t('Barat laut')]
+  ];
+  function windDir(w) {
+    const lbl = w.dirLabel ? w.dirLabel.toUpperCase().replace(/[_-]/g, ' ').trim() : null;
+    let d = lbl ? DIRS.find(x => x[1].includes(lbl)) : null;
+    if (!d && w.dirDeg != null) d = DIRS[Math.round((((w.dirDeg % 360) + 360) % 360) / 45) % 8];
+    if (!d) return w.dirLabel ? { name: w.dirLabel, deg: w.dirDeg } : null;
+    return { name: d[2](), deg: w.dirDeg != null ? w.dirDeg : d[0] };
+  }
+  function compass(deg) {
+    const tick = (a, txt) => { const r = (a - 90) * Math.PI / 180; return `<text x="${50 + 38 * Math.cos(r)}" y="${50 + 38 * Math.sin(r) + 3.5}" text-anchor="middle">${txt}</text>`; };
+    return `<svg class="wind-compass" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" class="wc-ring"/><circle cx="50" cy="50" r="30" class="wc-inner"/>
+        ${tick(0, u.esc(t('U')))}${tick(90, u.esc(t('T')))}${tick(180, u.esc(t('S')))}${tick(270, u.esc(t('B')))}
+        ${deg == null ? '<circle cx="50" cy="50" r="3" class="wc-dot"/>' : `<g transform="rotate(${deg} 50 50)"><path d="M50 20 L57 52 L50 47 L43 52 Z" class="wc-needle"/><circle cx="50" cy="50" r="3" class="wc-dot"/></g>`}
+      </svg>`;
+  }
+  function renderWind() {
+    const el = $('#windCard');
+    const list = nodes().filter(n => n.latest && n.latest.wind);
+    if (!list.length) { el.hidden = true; return; }
+    const g = (n) => { const w = n.latest.wind; return w.gustMs != null ? w.gustMs : w.avgMs != null ? w.avgMs : -1; };
+    const top = list.slice().sort((a, b) => g(b) - g(a))[0];
+    const l = top.latest, w = l.wind, dir = windDir(w);
+    const kmh = (v) => (v == null ? '' : `<small>${u.num(v * 3.6, 0, t('km/jam'))}</small>`);
+    const gust = w.gustMs != null ? w.gustMs : w.avgMs;
+    const cat = gust == null ? u.DASH : gust >= 17 ? t('Sangat kencang (setara puting beliung)') : gust >= 12.5 ? t('Angin kencang (BMKG)') : gust >= 8 ? t('Cukup kencang') : t('Tenang hingga sedang');
+    el.hidden = false;
+    $('#windBadge').innerHTML = u.badge(l.levels && l.levels.weather);
+    $('#windSub').innerHTML = t('Bacaan {time} WIB', { time: u.time(l.ts) }) +
+      (list.length > 1 ? ' · ' + t('Hembusan terkuat di') + ` <a href="node.html?id=${encodeURIComponent(top.id)}"><b>${u.esc(top.id)}</b></a>` : '');
+    $('#windBody').innerHTML = `<div class="wind-grid">
+        <div class="wind-stat"><span class="k">${u.icon('wind')}${t('Kecepatan angin')}</span><span class="v">${u.num(w.avgMs, 1)}<small>m/s</small></span>${kmh(w.avgMs)}</div>
+        <div class="wind-stat"><span class="k">${u.icon('wind')}${t('Hembusan terkuat')}</span><span class="v">${u.num(w.gustMs, 1)}<small>m/s</small></span>${kmh(w.gustMs)}</div>
+        <div class="wind-stat wind-dir">${compass(dir ? dir.deg : null)}<div><span class="k">${t('Arah angin')}</span><span class="v">${dir ? u.esc(dir.name) : u.DASH}</span>${dir && w.dirDeg != null ? `<small>${u.num(w.dirDeg, 0)}°</small>` : ''}</div></div>
+      </div>
+      <p class="xs muted" style="margin:12px 0 0">${u.esc(cat)} · ${t('Batas BMKG angin kencang 12,5 m/s (25 knot).')}</p>`;
   }
 
   // ---------- Peta ----------
@@ -363,7 +409,7 @@
     }).join('') || `<tr><td colspan="${COLS.length}"><div class="empty">${u.icon('radio')}<b>${t('Tidak ada node')}</b></div></td></tr>`;
   }
 
-  function renderAll() { renderOverall(); renderCards(); renderReady(); renderMap(); renderGateway(); renderAlerts(); renderAnalysis(); renderTable(); }
+  function renderAll() { renderOverall(); renderCards(); renderWind(); renderReady(); renderMap(); renderGateway(); renderAlerts(); renderAnalysis(); renderTable(); }
   renderHead();
   renderAll();
   S.subscribe(reason => {

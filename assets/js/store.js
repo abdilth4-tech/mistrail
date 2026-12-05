@@ -266,7 +266,7 @@ window.MT = window.MT || {};
         const cur = p.terkini && (!list.length || p.terkini.ts > list[list.length - 1].ts) ? p.terkini : null;
         if (cur) list.push(cur);
         p.gasBase = X.gasBaseline(list);
-        alerts.push(...X.process(list, { thresholds: th, landslide: cfg.landslide, gasBase: p.gasBase, rain24At: (ts) => rain24At(key, ts) }));
+        alerts.push(...X.process(list, { thresholds: th, gasBase: p.gasBase, rain24At: (ts) => rain24At(key, ts) }));
         const latest = list.length ? list[list.length - 1] : null;
         const m = metas[id] || {};
         const node = Object.assign({
@@ -282,7 +282,7 @@ window.MT = window.MT || {};
         const R = cfg.readiness;
         if (R) {
           const old = (p.samples || []).filter(r => !list.length || r.ts < list[0].ts);
-          node.readiness = X.readiness(old.concat(list), Date.now(), R, cfg.landslide, { daysNoRain: latest && latest.calc ? latest.calc.daysNoRain : null });
+          node.readiness = X.readiness(old.concat(list), Date.now(), R, { daysNoRain: latest && latest.calc ? latest.calc.daysNoRain : null });
         }
       }
       state.nodes = nodes.sort((a, b) => a.id.localeCompare(b.id));
@@ -378,7 +378,7 @@ window.MT = window.MT || {};
         const list = [];
         snap.forEach(c => { const r = X.normalize(idOf(key), c.val()); if (r) list.push(r); });
         list.sort((a, b) => a.ts - b.ts);
-        X.process(list, { thresholds: state.thresholds, landslide: cfg.landslide, gasBase: p.gasBase || X.gasBaseline(list), rain24At: (ts) => rain24At(key, ts) });
+        X.process(list, { thresholds: state.thresholds, gasBase: p.gasBase || X.gasBaseline(list), rain24At: (ts) => rain24At(key, ts) });
         return list.filter(r => r.ts >= from && r.ts <= to);
       },
       async saveNode(node, isNew) {

@@ -211,19 +211,11 @@
 
   function renderCalForm() {
     const n = S.node(id), c = n.calibration || {};
-    const s1 = (c.soil && c.soil.t1) || {};
     const dis = admin ? '' : ' disabled';
     const l = n.latest;
-    const hasRaw = !!(l && l.soil && l.soil.raw != null);
     $('#calForm').innerHTML = `
-      <h3 style="margin-bottom:4px">${t('Kelembapan Tanah')}</h3>
-      <p class="xs muted">${t('Nilai mentah ADC saat tanah <b>kering</b> dan <b>basah</b> (1 sensor).')}</p>
-      <div class="grid g-2" style="gap:12px;margin:8px 0 10px">
-        <div class="field"><label for="fDry">${t('Kering (mentah)')}</label><input class="input" id="fDry" name="t1_dry" inputmode="numeric" value="${s1.dryRaw != null ? s1.dryRaw : ''}"${dis}></div>
-        <div class="field"><label for="fWet">${t('Basah (mentah)')}</label><input class="input" id="fWet" name="t1_wet" inputmode="numeric" value="${s1.wetRaw != null ? s1.wetRaw : ''}"${dis}></div>
-      </div>
-      ${admin ? `<button class="btn btn-sm" type="button" id="btnRaw" ${hasRaw ? '' : 'disabled aria-describedby="rawHint"'}>${u.icon('target')}${t('Ambil nilai sekarang')}</button>
-        ${hasRaw ? '' : `<p class="xs muted" id="rawHint" style="margin-top:6px">${t('Node ini belum mengirim nilai mentah sensor tanah, jadi nilai harus diisi manual.')}</p>`}` : ''}
+      <h3 style="margin-bottom:4px">${t('Sensor tanah')}</h3>
+      <p class="xs muted">${t('Sensor tanah digital (Basah/Kering): tidak perlu kalibrasi nilai mentah. Batas basah diatur di potensiometer modul sensor.')}</p>
 
       <h3 style="margin:20px 0 4px">${t('Kemiringan (IMU)')}</h3>
       <dl class="kv">
@@ -242,11 +234,6 @@
       await S.saveNode({ id, calibration: { tiltBaseline: { pitchDeg: cur.tilt.pitchDeg, rollDeg: cur.tilt.rollDeg } } });
       u.toast(t('Acuan kemiringan diperbarui.')); renderCalForm();
     });
-    const btnRaw = $('#btnRaw');
-    if (btnRaw && hasRaw) btnRaw.addEventListener('click', () => {
-      $('#calForm').querySelector('[name=t1_dry]').value = S.node(id).latest.soil.raw;
-      u.toast(t('Nilai mentah terbaru diisikan ke kolom kering. Sesuaikan bila perlu.'));
-    });
   }
   $('#calForm').addEventListener('submit', async e => {
     e.preventDefault();
@@ -254,15 +241,11 @@
     const f = e.target, box = $('#calErr');
     const val = name => { const el = f.querySelector(`[name=${name}]`); if (!el || el.value.trim() === '') return null; const v = Number(el.value.replace(',', '.')); return isNaN(v) ? NaN : v; };
     const errs = [];
-    const dry = val('t1_dry'), wet = val('t1_wet');
-    if (Number.isNaN(dry) || Number.isNaN(wet)) errs.push(t('Nilai kalibrasi tanah harus angka.'));
-    else if (dry != null && wet != null && dry === wet) errs.push(t('Nilai kering dan basah tidak boleh sama.'));
-    const soil = { t1: { dryRaw: dry, wetRaw: wet } };
     const zero = S.node(id).type === 'river_gauge' ? val('waterZero') : null;
     if (Number.isNaN(zero)) errs.push(t('Titik nol muka air harus angka.'));
     if (errs.length) { box.innerHTML = errs.map(u.esc).join('<br>'); box.hidden = false; return; }
     box.hidden = true;
-    try { await S.saveNode({ id, calibration: { soil, waterZeroCm: zero } }); u.toast(t('Kalibrasi disimpan.')); }
+    try { await S.saveNode({ id, calibration: { waterZeroCm: zero } }); u.toast(t('Kalibrasi disimpan.')); }
     catch (ex) { box.textContent = ex.message; box.hidden = false; }
   });
 

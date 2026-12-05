@@ -11,13 +11,13 @@
   const tm = MT.tm;
   const GROUPS = [
     { key: 'rain', lbl: tm('Hujan'), cols: [['rain10', tm('Hujan 10 mnt'), 'mm', 1, r => r.rain.mm10m], ['rain1h', tm('Hujan 1 jam'), 'mm', 1, r => r.rain.mm1h], ['rain24h', tm('Hujan 24 jam'), 'mm', 1, r => r.rain.mm24h]] },
-    { key: 'soil', lbl: tm('Tanah'), cols: [['soil', tm('Kelembapan Tanah'), '%', 1, r => r.soil.pct], ['soilRate', tm('Laju kelembapan 30 mnt'), '%', 1, r => r.soilRate]] },
-    { key: 'tilt', lbl: tm('Kemiringan'), cols: [['pitch', tm('Pitch'), '°', 2, r => r.tilt.pitchDeg], ['roll', tm('Roll'), '°', 2, r => r.tilt.rollDeg], ['dtilt', tm('Δ kemiringan'), '°', 2, r => r.tilt.deltaDeg]] },
+    { key: 'soil', lbl: tm('Tanah'), cols: [['soil', tm('Kondisi tanah'), '', null, r => u.soilState(r)], ['lsst', tm('Status longsor (alat)'), '', null, r => (r.landslide && r.landslide.status ? t(r.landslide.status) : null)], ['lsr', tm('Alasan (alat)'), '', null, r => (r.deviceReason ? t(r.deviceReason) : null)]] },
+    { key: 'tilt', lbl: tm('Kemiringan'), cols: [['dtilt', tm('Geser'), '°', 2, r => r.tilt.deltaDeg], ['trate', tm('Laju miring'), tm('°/jam'), 2, r => r.tilt.rateDegH]] },
     { key: 'wind', lbl: tm('Angin'), cols: [['wavg', tm('Angin rata-rata'), 'm/s', 1, r => r.wind.avgMs], ['wgust', tm('Hembusan'), 'm/s', 1, r => r.wind.gustMs], ['wdir', tm('Arah'), '°', 0, r => r.wind.dirDeg], ['wlbl', tm('Arah (label)'), '', null, r => r.wind.dirLabel]] },
     { key: 'air', lbl: tm('Udara'), cols: [['temp', tm('Suhu'), '°C', 1, r => r.air.tempC], ['rh', tm('Kelembapan'), '%', 0, r => r.air.rhPct], ['press', tm('Tekanan'), 'hPa', 1, r => r.air.pressureHpa], ['ptr', tm('Tren tekanan 3 j'), 'hPa', 1, r => r.air.pressureTrend3h]] },
     { key: 'light', lbl: tm('Petir'), cols: [['strk', tm('Sambaran 10 mnt'), '', 0, r => r.lightning.strikes10m], ['ldist', tm('Jarak badai'), 'km', 0, r => r.lightning.distanceKm]] },
-    { key: 'fire', lbl: tm('Asap/api'), cols: [['mq2', tm('Asap MQ-2'), 'rel', 1, r => r.smoke.mq2Rel], ['flame', tm('Api'), '', null, r => (r.flame.detected ? t('Ya') : t('Tidak'))]] },
-    { key: 'water', lbl: tm('Muka air'), cols: [['wl', tm('Muka air'), 'cm', 0, r => (r.water ? r.water.levelCm : null)], ['wr', tm('Kenaikan 10 mnt'), 'cm', 0, r => (r.water ? r.water.rise10mCm : null)]] },
+    { key: 'fire', lbl: tm('Asap/api'), cols: [['mq2', tm('Asap MQ-2'), 'rel', 1, r => r.smoke.mq2Rel], ['flame', tm('Kebakaran terkonfirmasi'), '', null, r => (r.flame.detected ? t('Ya') : t('Tidak'))], ['flamep', tm('Api terdeteksi (menunggu)'), '', null, r => (r.flame.pending ? t('Ya') : t('Tidak'))]] },
+    { key: 'water', lbl: tm('Banjir'), cols: [['fst', tm('Status banjir (alat)'), '', null, r => (r.flood && r.flood.status ? t(r.flood.status) : null)], ['wl', tm('Tinggi air'), 'cm', 0, r => (r.water ? r.water.levelCm : null)]] },
     { key: 'idx', lbl: tm('Indeks'), cols: [].concat(...u.HAZARDS.map(h => [[`i_${h.key}`, () => t('Indeks {hazard}', { hazard: h.short.toLowerCase() }), '', 0, r => r.indices[h.key]], [`l_${h.key}`, () => t('Level {hazard}', { hazard: h.short.toLowerCase() }), '', null, r => LV(r.levels[h.key])]])) },
     { key: 'dev', lbl: tm('Perangkat'), cols: [['bat', tm('Baterai'), 'V', 2, r => r.device.batteryV], ['solar', tm('Surya'), '', null, r => (r.device.solarCharging == null ? null : r.device.solarCharging ? t('Mengisi') : t('Tidak'))], ['rssi', 'RSSI', 'dBm', 0, r => r.device.rssiDbm], ['snr', 'SNR', 'dB', 1, r => r.device.snrDb], ['seq', tm('Seq'), '', 0, r => r.seq]] }
   ].map(g => ({

@@ -57,26 +57,14 @@ MT.config = {
   //                 "alat mungkin berubah posisi" (jatuh/tertabrak/dipindah). Gerakan lereng normal hanya beberapa derajat.
   placement: { maxAccuracyM: 30, moveDeg: 10 },
 
-  // Deteksi longsor 1 sensor kelembapan tanah (tanah.t1). SEMUA ambang longsor ada di sini.
-  //  t = tanah.t1.persen · h1 = hujan.mm_1jam · h24 = hujan.mm_24jam · g = geser_deg
-  //  laju = kenaikan t1 (poin %) dalam riseWindowMin menit terakhir dari /riwayat
-  //  AWAS    : g ≥ shiftAwas  || (t ≥ soilSaturated && hujanAwas)
-  //  SIAGA   : g ≥ shiftSiaga || (t ≥ soilSaturated && hujanWaspada) || (t ≥ soilWet && naikCepat && hujanWaspada)
-  //  WASPADA : t ≥ soilWet || hujanWaspada || naikCepat
-  //  Kategori tanah: < soilDry Kering · < soilWet Lembap · < soilSaturated Basah · ≥ soilSaturated Jenuh
-  landslide: {
-    soilDry: 30, soilWet: 60, soilSaturated: 85,
-    rain1hWaspada: 10, rain24hWaspada: 50,     // hujanWaspada = h1 ≥ 10 || h24 ≥ 50
-    rain1hAwas: 20, rain24hAwas: 100,          // hujanAwas    = h1 ≥ 20 || h24 ≥ 100
-    riseFast: 15,                              // naikCepat    = laju ≥ 15 poin %
-    riseWindowMin: 30, riseToleranceMin: 5,    // laju dihitung dari bacaan ±5 mnt di sekitar 30 mnt lalu
-    shiftSiaga: 2, shiftAwas: 5,               // geser_deg (°)
-    holdMin: 10                                // status baru boleh turun setelah kondisinya hilang 10 menit
-  },
+  // Longsor: status (AMAN/WASPADA/SIAGA/AWAS) dan alasan diambil langsung dari alat — web app tidak menghitung ulang.
+  // Sensor tanah digital: tanah.t1.kondisi = "Basah" / "Kering".
 
   // Kesiapsiagaan harian: pola beberapa hari terakhir (bukan ramalan). Status terpisah dari status real-time.
   //  Hujan anteseden (API) = Σ k^i · hujan hari ke-i (i = 0 hari ini … days−1), k = decay (hujan lama makin kecil bobotnya).
-  //  Tanah tak kering = jumlah hari berturut-turut (dari hari ini mundur) dengan kelembapan TERENDAH hari itu ≥ landslide.soilWet.
+  //  Tanah basah    = hari berturut-turut (dari hari ini mundur) yang ≥ wetDayFraction bacaan tanah-nya "Basah".
+  //                   Hari dengan cakupan data < minDayCoverage (alat mati / tanpa WiFi) dilewati: tidak dihitung
+  //                   basah maupun kering dan tidak memutus hitungan. Cakupan = slot sampleEveryH jam yang berisi bacaan.
   //  Geser merayap  = geser_deg sekarang − geser_deg terendah dalam `days` hari (masih di bawah ambang SIAGA real-time).
   //  Kering beruntun = hari tanpa hujan berturut-turut (risiko kebakaran).
   //  Level: TINGGI bila ada faktor tinggi atau ≥ 2 faktor sedang; SEDANG bila ada faktor sedang; RENDAH selainnya.
@@ -84,12 +72,13 @@ MT.config = {
   readiness: {
     days: 7, decay: 0.85,
     apiSedang: 50, apiTinggi: 100,             // mm (API 7 hari)
-    wetDaysSedang: 2, wetDaysTinggi: 4,        // hari tanah tidak sempat kering
+    wetDaysSedang: 2, wetDaysTinggi: 4,        // hari tanah basah berturut-turut
+    wetDayFraction: 0.8,                       // ≥ 80% bacaan tanah hari itu "Basah" → hari basah
+    minDayCoverage: 0.5,                       // < 50% slot jam berisi data → hari dilewati
     creepSedang: 0.5, creepTinggi: 1,          // ° pertambahan geser dalam `days` hari
     dryDaysSedang: 7, dryDaysTinggi: 14,       // hari tanpa hujan
     minDays: 3,                                // hari berdata minimal sebelum level ditampilkan
-    minSamplesPerDay: 3,                       // bacaan minimal agar kelembapan terendah satu hari dianggap sah
-    sampleEveryH: 3                            // jarak sampel riwayat lama yang diunduh (jam)
+    sampleEveryH: 1                            // jarak sampel riwayat lama yang diunduh & ukuran slot cakupan (jam)
   },
 
   // Admin bawaan: SHA-256 dari email (huruf kecil) akun yang otomatis menjadi admin saat login

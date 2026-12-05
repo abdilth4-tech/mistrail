@@ -132,14 +132,18 @@ window.MT = window.MT || {};
     const lim = (MT.config.placement && MT.config.placement.moveDeg) || 10;
     return { known: true, moved: l.tilt.moved === true || dev >= lim, devDeg: dev };
   }
-  // ---------- Longsor 1 sensor ----------
-  /** Kategori tanah (Kering/Lembap/Basah/Jenuh) dari bacaan, diterjemahkan; null bila tak ada data. */
-  function soilCategory(r) {
-    if (!r || !r.soil) return null;
-    const c = r.soil.category || (MT.idx && r.soil.pct != null ? MT.idx.soilCategory(r.soil.pct, MT.config.landslide) : null);
-    return c ? t(c) : null;
+  // ---------- Longsor (status dari alat) ----------
+  /** Kondisi tanah digital: teks "Basah"/"Kering" diterjemahkan; null bila tak ada data. */
+  function soilState(r) {
+    const s = r && r.soil ? r.soil.state : null;
+    return s === 'basah' ? t('Basah') : s === 'kering' ? t('Kering') : null;
   }
-  /** Alasan status longsor dalam bahasa aktif. */
+  /** Indikator tanah (badge) Basah = biru, Kering = abu; "--" bila tak ada. */
+  function soilBadge(r) {
+    const s = r && r.soil ? r.soil.state : null;
+    return s ? `<span class="soil-badge soil-${s}">${icon('droplet')}${esc(soilState(r))}</span>` : DASH;
+  }
+  /** Alasan status longsor (dari alat) dalam bahasa aktif. */
   function lsReasons(r) { return r && r.landslide ? r.landslide.reasons.map(x => t(x.id, x.values)).join(' · ') : ''; }
   // ---------- Indeks gabungan (semua bahaya) ----------
   /**
@@ -205,33 +209,32 @@ window.MT = window.MT || {};
   /** Isi kartu kesiapsiagaan (alasan, angka ringkas, strip per hari). Dipakai Ringkasan & Detail node. */
   function readyBody(rd) {
     if (!rd) return '';
-    const LS = MT.config.landslide, R = MT.config.readiness, N = rd.days.length;
+    const R = MT.config.readiness, N = rd.days.length;
     const why = readyReasons(rd).map(x => `<li>${esc(x)}</li>`).join('');
     const stat = (v, unit, k) => `<div class="stat"><span class="v">${v}${unit ? `<small>${unit}</small>` : ''}</span><span class="k">${k}</span></div>`;
     const maxRain = Math.max(R.apiSedang, ...rd.days.map(d => d.rain || 0));
     const days = rd.days.slice().reverse().map(d => {
-      const wet = d.soilN >= R.minSamplesPerDay && d.soilMin >= LS.soilWet;
+      const wet = d.wet === true;
+      const soil = d.wet === null ? (d.soilN ? t('data kurang') : DASH) : d.wet ? t('Basah {p}%', { p: Math.round(d.wetFrac * 100) }) : t('Kering');
       const h = d.rain == null ? 0 : Math.max(4, Math.round(d.rain / maxRain * 100));
-      return `<div class="ready-day${wet ? ' wet' : ''}${d.n ? '' : ' empty'}" title="${esc(t('24 jam s.d. {time}', { time: dateShort(d.end) + ' ' + time(d.end) }))}">
+      return `<div class="ready-day${wet ? ' wet' : ''}${d.n ? '' : ' empty'}" title="${esc(t('24 jam s.d. {time} · data {c}% · Basah {p}%', { time: dateShort(d.end) + ' ' + time(d.end), c: Math.round(d.cover * 100), p: d.wetFrac == null ? DASH : Math.round(d.wetFrac * 100) }))}">
           <span class="faint">${d.k === 0 ? t('24 jam terakhir') : esc(dateShort(d.end - 12 * 3600000))}</span>
           <span class="rb" aria-hidden="true">${d.rain == null ? '' : `<i style="height:${h}%"></i>`}</span>
           <b>${d.rain == null ? DASH : num(d.rain, 0, 'mm')}</b>
-          <span>${t('tanah min {v}', { v: d.soilN ? num(d.soilMin, 0, '%') : DASH })}</span>
+          <span>${soil}</span>
         </div>`;
     }).join('');
     return `<ul class="ready-reasons">${why}</ul>
       <div class="stat-row">
         ${stat(num(rd.api, 0), 'mm', t('Hujan anteseden {n} hari (bobot hujan lama makin kecil)', { n: N }))}
         ${stat(num(rd.sum, 0), 'mm', t('Total hujan {n} hari', { n: N }))}
-        ${stat(rd.wetDays, t('hari'), t('Tanah tidak sempat kering'))}
+        ${stat(rd.wetDays, t('hari'), t('Tanah basah berturut-turut'))}
         ${stat(rd.dryDays == null ? DASH : rd.dryDays, t('hari'), t('Hari tanpa hujan'))}
         ${rd.creep != null ? stat(num(rd.creep, 1), '°', t('Geser bertambah dalam {n} hari', { n: N })) : ''}
       </div>
-      <div class="ready-days" style="grid-template-columns:repeat(${N},minmax(0,1fr))" role="img" aria-label="${esc(t('Hujan dan kelembapan tanah terendah per 24 jam, {n} hari terakhir', { n: N }))}">${days}</div>
-      <p class="xs muted ready-note">${t('Bukan ramalan. Status ini membaca pola {n} hari terakhir dan terpisah dari status real-time. Riwayat lebih dari 3 hari dibaca dari sampel tiap {h} jam. Data tersedia {d} dari {n} hari.', { n: N, h: R.sampleEveryH, d: rd.dataDays })}</p>`;
+      <div class="ready-days" style="grid-template-columns:repeat(${N},minmax(0,1fr))" role="img" aria-label="${esc(t('Hujan dan kondisi tanah per 24 jam, {n} hari terakhir', { n: N }))}">${days}</div>
+      <p class="xs muted ready-note">${t('Bukan ramalan. Status ini membaca pola {n} hari terakhir dan terpisah dari status real-time. Riwayat lebih dari 3 hari dibaca dari sampel tiap {h} jam. Hari dihitung basah bila ≥ {w}% bacaan tanahnya Basah; hari dengan data kurang dari {c}% dilewati. Data tersedia {d} dari {n} hari.', { n: N, h: R.sampleEveryH, d: rd.dataDays, w: Math.round(R.wetDayFraction * 100), c: Math.round(R.minDayCoverage * 100) })}</p>`;
   }
-  /** Laju kenaikan kelembapan 30 mnt, bertanda (+/−). */
-  function soilRate(r) { return r && r.soilRate != null ? signed(r.soilRate, 1, t('%/30 mnt')) : DASH; }
   function gatewayStatus(gw, now = Date.now()) {
     if (!gw || gw.lastSeenAt == null) return { online: false, label: t('Gateway offline') };
     const m = minutesAgo(gw.lastSeenAt, now);
@@ -305,6 +308,6 @@ window.MT = window.MT || {};
     HAZARDS, HAZARD, LEVELS, LEVEL_ORDER, IDW_STEPS, NODE_TYPE, DASH,
     levelOf, levelRank, idwColor, levelRanges, thresholds,
     num, signed, isNil, time, date, dateShort, dateTime, dayTime, iso, toInput, fromInput, minutesAgo, ago, duration, wib,
-    nodeStatus, gatewayStatus, placementCheck, soilCategory, lsReasons, soilRate, overall, overallCard, readyLevel, readyBadge, readyReasons, readyBody, esc, badge, virtualTag, alertNote, icon, $, $$, param, ls, toast, loadScript, hourly
+    nodeStatus, gatewayStatus, placementCheck, soilState, soilBadge, lsReasons, overall, overallCard, readyLevel, readyBadge, readyReasons, readyBody, esc, badge, virtualTag, alertNote, icon, $, $$, param, ls, toast, loadScript, hourly
   };
 })(window.MT);

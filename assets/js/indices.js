@@ -1,15 +1,14 @@
 /*
  * MISTRAIL — Pengolahan data alat (Realtime Database) menjadi indeks bahaya 0–100.
  *
- * Alat mengirim data mentah (1 sensor kelembapan tanah, hujan, angin, gas MQ-2, api, getaran) tanpa indeks,
- * jadi status dihitung di sini.
- *  - Longsor : aturan 1 sensor (tanah.t1) — lihat MT.config.landslide. Menghasilkan LEVEL + alasan, bukan angka.
- *              tanah.t2 & tanah.t3 ada di data tetapi sensornya tidak terpasang (nilai acak): TIDAK dibaca.
- *  - Banjir  : kategori hujan harian BMKG (20/50/100/150 mm) + intensitas 1 jam, diperbesar bila tanah jenuh
- *              (limpasan naik). Ambang 1 jam adalah ESTIMASI awal dan perlu dikalibrasi untuk DAS setempat.
+ * Alat mengirim data sensor (tanah digital Basah/Kering, hujan, angin, gas MQ-2, api, banjir, barometer, geser).
+ *  - Longsor : TIDAK dihitung di sini. Level + alasan diambil dari field `status` & `alasan` alat.
+ *              tanah.t2 & tanah.t3 tidak dibaca.
+ *  - Banjir  : level dari `banjir.status` alat bila ada; indeks 0–100 dari curah hujan tetap dihitung sebagai
+ *              pembanding (kategori hujan harian BMKG 20/50/100/150 mm + intensitas 1 jam; tanah Basah memperbesar).
  *  - Cuaca   : angin kencang BMKG ≥ 25 knot (≈ 12,5 m/s), puting beliung ≈ 60 km/jam (≈ 17 m/s), dan hujan lebat.
- *  - Kebakaran: sensor api (langsung Awas), kenaikan gas MQ-2 terhadap garis dasar, dan kekeringan
- *              (hari tanpa hujan, gagasan dasar Keetch-Byram: bahaya naik tiap hari tanpa hujan).
+ *  - Kebakaran: `api` (terkonfirmasi) → Awas; `api_terdeteksi` (menunggu konfirmasi 30 dtk) → minimal Waspada;
+ *              selain itu kenaikan gas MQ-2 terhadap garis dasar dan kekeringan (hari tanpa hujan).
  *
  * Skala level memakai ambang aplikasi (bawaan Waspada 25 · Siaga 50 · Awas 75).
  * Bisa dipakai di browser (window.MT.idx) maupun Node.js (require) untuk pengujian.
@@ -44,85 +43,56 @@
   // Rasio gas MQ-2 terhadap garis dasar → skor
   const GAS = [[1.2, 0], [1.5, 25], [2, 50], [3, 75], [4, 100]];
 
-  /** Ubah satu catatan RTDB (terkini/riwayat) ke bentuk bacaan aplikasi. */
+  /** Status teks alat (AMAN/NORMAL/WASPADA/SIAGA/AWAS/BAHAYA, huruf bebas) → kunci level; null bila tidak dikenal. */
+  const STATUS = { aman: 'normal', normal: 'normal', waspada: 'waspada', siaga: 'siaga', awas: 'awas', bahaya: 'awas' };
+  function statusLevel(s) { return typeof s === 'string' ? STATUS[s.trim().toLowerCase()] || null : null; }
+  /** tanah.t1.kondisi → 'basah' | 'kering' | null. */
+  function soilState(k) { const v = typeof k === 'string' ? k.trim().toLowerCase() : ''; return v === 'basah' || v === 'kering' ? v : null; }
+  const numOr = (v) => (isNum(v) ? v : null);
+  const strOr = (v) => (typeof v === 'string' && v.trim() && !/^-+$/.test(v.trim()) ? v.trim() : null);   // "---" = kosong
+
+  /**
+   * Ubah satu catatan RTDB (terkini/riwayat) ke bentuk bacaan aplikasi.
+   * Field yang tidak dikirim alat (mis. laju_miring_deg_jam, angin.arah_deg) menjadi null — tidak pernah 0.
+   */
   function normalize(nodeId, d) {
     if (!d || d.waktu == null) return null;
-    // Hanya tanah.t1 — t2/t3 sengaja tidak disentuh (sensornya tidak terpasang, nilainya acak).
+    // Hanya tanah.t1 — t2/t3 sengaja tidak disentuh.
     const t1 = d.tanah && d.tanah.t1 ? d.tanah.t1 : null;
-    const hj = d.hujan || {}, ag = d.angin || {}, gs = d.gas || {};
+    const hj = d.hujan || {}, ag = d.angin || {}, gs = d.gas || {}, bj = d.banjir || null, bm = d.barometer || {};
+    const lsLevel = statusLevel(d.status);
     return {
       nodeId, ts: d.waktu, receivedAt: d.waktu,
-      rain: { mm10m: hj.mm_10mnt ?? null, mm1h: hj.mm_1jam ?? null, mm24h: hj.mm_24jam ?? null, category: hj.kategori || null },
-      soil: { pct: t1 && isNum(t1.persen) ? t1.persen : null, raw: t1 && isNum(t1.raw) ? t1.raw : null, category: null },
-      soilRate: null,                     // laju kenaikan 30 mnt, diisi process()
-      landslide: null,                    // { level, reasons, held }, diisi process()
-      wind: { avgMs: ag.ms ?? null, gustMs: ag.maks_ms ?? null, dirDeg: ag.arah_deg ?? null, dirLabel: ag.arah || null },
-      gas: { raw: gs.raw ?? null, status: gs.status || null },
+      rain: { mm10m: numOr(hj.mm_10mnt), mm1h: numOr(hj.mm_1jam), mm24h: numOr(hj.mm_24jam), category: strOr(hj.kategori) },
+      soil: { state: t1 ? soilState(t1.kondisi) : null, label: t1 ? strOr(t1.kondisi) : null, mode: t1 ? strOr(t1.mode) : null },
+      // Longsor: dari alat (status + alasan), tidak dihitung ulang.
+      landslide: { level: lsLevel, reasons: strOr(d.alasan) ? [{ id: strOr(d.alasan), values: {} }] : [], status: strOr(d.status) },
+      flood: bj ? { status: strOr(bj.status), level: statusLevel(bj.status), waterCm: numOr(bj.tinggi_air_cm) } : null,
+      wind: { avgMs: numOr(ag.ms), gustMs: numOr(ag.maks_ms), dirDeg: numOr(ag.arah_deg), dirLabel: strOr(ag.arah) },
+      gas: { raw: numOr(gs.raw), status: strOr(gs.status) },
       smoke: { mq2Rel: null },            // diisi saat garis dasar gas diketahui
-      flame: { detected: !!d.api },
+      flame: { detected: d.api === true, pending: d.api_terdeteksi === true },
       vibration: !!d.getaran, obstacle: !!d.halangan, emergency: !!d.darurat,
-      // Sensor yang tidak dipasang di alat ini (dibiarkan kosong agar halaman tetap aman)
-      tilt: { pitchDeg: null, rollDeg: null, deltaDeg: isNum(d.geser_deg) ? d.geser_deg : null },   // g = geser_deg
-      air: { tempC: null, rhPct: null, pressureHpa: null, pressureTrend3h: null },
+      tilt: { pitchDeg: null, rollDeg: null, deltaDeg: numOr(d.geser_deg), rateDegH: numOr(d.laju_miring_deg_jam), slopeDeg: numOr(d.kemiringan_deg) },
+      air: { tempC: numOr(bm.suhu_c), rhPct: numOr(bm.kelembapan_pct), pressureHpa: numOr(bm.tekanan_hpa), pressureTrend3h: null },
       lightning: { strikes10m: null, distanceKm: null },
-      water: null,
-      device: { rssiDbm: d.rssi ?? null, snrDb: null, batteryV: null, solarCharging: null, uptimeS: d.uptime_s ?? null },
-      deviceStatus: d.status || null, deviceReason: d.alasan || null
+      water: bj && isNum(bj.tinggi_air_cm) ? { levelCm: bj.tinggi_air_cm, rise10mCm: null } : null,
+      device: { rssiDbm: numOr(d.rssi), snrDb: null, batteryV: null, solarCharging: null, uptimeS: numOr(d.uptime_s) },
+      deviceStatus: strOr(d.status), deviceReason: strOr(d.alasan)
     };
   }
 
-  /** Kategori tanah dari t1 (%): Kering | Lembap | Basah | Jenuh; null bila tidak ada data. */
-  function soilCategory(t, C) {
-    if (!isNum(t)) return null;
-    return t >= C.soilSaturated ? tm('Jenuh') : t >= C.soilWet ? tm('Basah') : t >= C.soilDry ? tm('Lembap') : tm('Kering');
-  }
-
   /**
-   * Status longsor 1 sensor (aturan di MT.config.landslide). Tanpa histeresis — lihat process() untuk masa tahan.
-   * @param {{t:number|null,h1:number|null,h24:number|null,g:number|null,laju:number|null}} x
-   * @returns {{ level:'normal'|'waspada'|'siaga'|'awas', reasons:{id:string,values:object}[] }}
-   */
-  function landslideStatus(x, C) {
-    const { t, h1, h24, g, laju } = x;
-    const hujanWaspada = ge(h1, C.rain1hWaspada) || ge(h24, C.rain24hWaspada);
-    const hujanAwas = ge(h1, C.rain1hAwas) || ge(h24, C.rain24hAwas);
-    const naikCepat = ge(laju, C.riseFast);
-    const jenuh = ge(t, C.soilSaturated), basah = ge(t, C.soilWet);
-    const R = (id, values = {}) => ({ id, values });
-    const out = (level, reasons) => ({ level, reasons });
-
-    let reasons = [];
-    if (ge(g, C.shiftAwas)) reasons.push(R(tm('Pergeseran {g}° (≥ {lim}°)'), { g: r1(g), lim: C.shiftAwas }));
-    if (jenuh && hujanAwas) reasons.push(R(tm('Tanah jenuh {t}% + hujan sangat lebat'), { t: r1(t) }));
-    if (reasons.length) return out('awas', reasons);
-
-    if (ge(g, C.shiftSiaga)) reasons.push(R(tm('Pergeseran {g}° (≥ {lim}°)'), { g: r1(g), lim: C.shiftSiaga }));
-    if (jenuh && hujanWaspada) reasons.push(R(tm('Tanah jenuh {t}% + hujan lebat'), { t: r1(t) }));
-    if (basah && naikCepat && hujanWaspada) reasons.push(R(tm('Tanah basah, kelembapan naik cepat +{d}%/30 mnt + hujan lebat'), { d: r1(laju) }));
-    if (reasons.length) return out('siaga', reasons);
-
-    if (basah) reasons.push(jenuh ? R(tm('Tanah jenuh {t}%'), { t: r1(t) }) : R(tm('Tanah basah {t}%'), { t: r1(t) }));
-    if (hujanWaspada) reasons.push(ge(h1, C.rain1hWaspada) ? R(tm('Hujan lebat {v} mm/jam'), { v: r1(h1) }) : R(tm('Hujan lebat {v} mm/24 jam'), { v: r1(h24) }));
-    if (naikCepat) reasons.push(R(tm('Kelembapan naik cepat +{d}%/30 mnt'), { d: r1(laju) }));
-    if (reasons.length) return out('waspada', reasons);
-
-    if (!isNum(t)) reasons.push(R(tm('Data sensor tanah tidak tersedia')));
-    else reasons.push(R(tm('Tidak ada pemicu longsor')));
-    return out('normal', reasons);
-  }
-
-  /**
-   * Hitung indeks bahaya non-longsor satu bacaan (longsor memakai landslideStatus()).
+   * Hitung indeks bahaya non-longsor satu bacaan (longsor diambil dari status alat).
    * @param {object} r     bacaan hasil normalize()
    * @param {object} ctx   { daysNoRain, gasBase }
    */
   function compute(r, ctx = {}) {
-    const t = r.soil.pct;
     const mm24 = r.rain.mm24h || 0, mm1 = r.rain.mm1h || 0;
 
-    // ---- Banjir bandang ---- (tanah tak terbaca → anggap jenuh: lebih aman untuk peringatan)
+    // ---- Banjir bandang (pembanding status alat) ---- tanah Kering mengurangi limpasan; Basah / tak terbaca = penuh.
     const rainScore = Math.max(curve(RAIN24, mm24), curve(RAIN1H, mm1));
-    const flood = rainScore * (0.7 + 0.3 * (isNum(t) ? clamp(t, 0, 100) / 100 : 1));
+    const flood = rainScore * (r.soil.state === 'kering' ? 0.8 : 1);
 
     // ---- Cuaca ekstrem ----
     const gust = r.wind.gustMs != null ? r.wind.gustMs : r.wind.avgMs;
@@ -141,21 +111,6 @@
     };
   }
 
-  /** Laju kenaikan t1 (poin %) dalam jendela laju: bacaan terdekat ke (ts − jendela) dalam toleransi; null bila tak ada. */
-  function soilRateAt(list, i, C) {
-    const r = list[i];
-    if (!isNum(r.soil.pct)) return null;
-    const target = r.ts - C.riseWindowMin * 60000, tol = C.riseToleranceMin * 60000;
-    let best = null, bd = Infinity;
-    for (let k = i - 1; k >= 0; k--) {
-      const q = list[k];
-      if (q.ts < target - tol) break;
-      const d = Math.abs(q.ts - target);
-      if (d <= tol && d < bd && isNum(q.soil.pct)) { bd = d; best = q; }
-    }
-    return best ? r1(r.soil.pct - best.soil.pct) : null;
-  }
-
   function levelIdx(v, L) { return v >= L.awas ? 3 : v >= L.siaga ? 2 : v >= L.waspada ? 1 : 0; }
   /** Level dengan histeresis 3 poin agar tidak berkedip di sekitar batas (sama seperti di node). */
   function levelHyst(v, prev, L) {
@@ -165,15 +120,13 @@
   }
 
   /**
-   * Proses deret bacaan terurut waktu: status longsor (1 sensor + masa tahan), indeks bahaya lain (histeresis),
+   * Proses deret bacaan terurut waktu: level longsor & banjir dari alat, indeks bahaya lain (histeresis),
    * dan peringatan perubahan level.
    * @param {object[]} list     bacaan normalize() terurut naik
-   * @param {object}   o        { thresholds, landslide: MT.config.landslide, rain24At(ts)→mm|null, gasBase }
+   * @param {object}   o        { thresholds, rain24At(ts)→mm|null, gasBase }
    */
   function process(list, o) {
-    const L = o.thresholds.levels, C = o.landslide, prev = {}, alerts = [];
-    if (!C) throw new Error('konfigurasi landslide wajib diisi');
-    let lsShown = null, lsReasons = null, lsDownSince = null;
+    const L = o.thresholds.levels, prev = {}, alerts = [];
     const push = (r, hz, from, to, value, siren) => alerts.push({
       id: r.nodeId + '-' + hz + '-' + r.ts, ts: r.ts, nodeId: r.nodeId, hazard: hz,
       fromLevel: LEVEL_ORDER[from], toLevel: LEVEL_ORDER[to], value, sirenTriggered: siren
@@ -182,21 +135,11 @@
       const r = list[i];
       r.levels = {};
 
-      // ---- Longsor ----
-      r.soil.category = soilCategory(r.soil.pct, C);
-      r.soilRate = soilRateAt(list, i, C);
-      const st = landslideStatus({ t: r.soil.pct, h1: r.rain.mm1h, h24: r.rain.mm24h, g: r.tilt.deltaDeg, laju: r.soilRate }, C);
-      const raw = LEVEL_ORDER.indexOf(st.level);
-      let held = false;
-      if (lsShown == null || raw >= lsShown) { lsDownSince = null; lsReasons = st.reasons; if (lsShown != null && raw !== lsShown) push(r, 'landslide', lsShown, raw, null, raw === 3); lsShown = raw; }
-      else {
-        // Kondisi melemah: status baru turun setelah bertahan lemah selama holdMin menit.
-        if (lsDownSince == null) lsDownSince = r.ts;
-        if (r.ts - lsDownSince >= C.holdMin * 60000) { push(r, 'landslide', lsShown, raw, null, false); lsShown = raw; lsReasons = st.reasons; lsDownSince = null; }
-        else held = true;
-      }
-      r.levels.landslide = LEVEL_ORDER[lsShown];
-      r.landslide = { level: LEVEL_ORDER[lsShown], reasons: held ? lsReasons : st.reasons, held, current: st.level, heldUntil: held ? lsDownSince + C.holdMin * 60000 : null };
+      // ---- Longsor: status alat apa adanya ----
+      const ls = r.landslide && r.landslide.level ? LEVEL_ORDER.indexOf(r.landslide.level) : null;
+      if (ls != null && prev.landslide != null && ls !== prev.landslide) push(r, 'landslide', prev.landslide, ls, null, ls === 3);
+      if (ls != null) prev.landslide = ls;
+      r.levels.landslide = ls != null ? LEVEL_ORDER[ls] : null;
 
       // ---- Banjir, cuaca, kebakaran ----
       const at = (k) => o.rain24At(r.ts - k * DAY);
@@ -212,8 +155,11 @@
       r.calc = c.parts;
       r.smoke.mq2Rel = c.parts.gasRatio;
       for (const hz of Object.keys(c.indices)) {
-        const lv = levelHyst(c.indices[hz], prev[hz], L);
-        if (prev[hz] != null && lv !== prev[hz]) push(r, hz, prev[hz], lv, c.indices[hz], c.indices[hz] >= o.thresholds.sirenIndex || (hz === 'fire' && r.flame.detected));
+        let lv = levelHyst(c.indices[hz], prev[hz], L);
+        if (hz === 'flood' && r.flood && r.flood.level) lv = LEVEL_ORDER.indexOf(r.flood.level);   // status alat = acuan utama
+        if (hz === 'fire') lv = r.flame.detected ? 3 : r.flame.pending ? Math.max(lv, 1) : lv;
+        const siren = hz === 'fire' ? r.flame.detected : hz === 'flood' && r.flood && r.flood.level ? lv === 3 : c.indices[hz] >= o.thresholds.sirenIndex;
+        if (prev[hz] != null && lv !== prev[hz]) push(r, hz, prev[hz], lv, c.indices[hz], siren);
         prev[hz] = lv;
         r.levels[hz] = LEVEL_ORDER[lv];
       }
@@ -223,26 +169,34 @@
 
   const READY_ORDER = ['rendah', 'sedang', 'tinggi'];   // eslint-disable-line mistrail/no-untranslated -- kunci level internal, bukan teks tampilan
   /**
-   * Kesiapsiagaan harian: pola beberapa hari terakhir (hujan anteseden, tanah tidak sempat kering, geser merayap,
+   * Kesiapsiagaan harian: pola beberapa hari terakhir (hujan anteseden, tanah basah berhari-hari, geser merayap,
    * kering beruntun). Bukan ramalan — status terpisah dari status real-time. Aturan & ambang: MT.config.readiness.
    * Hari ke-k = jendela 24 jam (now − (k+1)·24 j, now − k·24 j]; k = 0 adalah 24 jam terakhir.
+   * Hari basah: cakupan data ≥ minDayCoverage (slot sampleEveryH jam yang berisi bacaan tanah) DAN
+   * ≥ wetDayFraction bacaan tanah hari itu "Basah". Hari dengan data terlalu sedikit (wet = null) dilewati:
+   * tidak dihitung basah maupun kering dan tidak memutus hitungan berturut-turut.
    * @param {object[]} list  bacaan normalize() beberapa hari (boleh jarang/berlubang, urutan bebas)
    * @param {number}   now   waktu acuan (ms)
    * @param {object}   R     MT.config.readiness
-   * @param {object}   LS    MT.config.landslide (soilWet)
    * @param {object}   [o]   { daysNoRain }
    */
-  function readiness(list, now, R, LS, o = {}) {
-    const N = R.days;
-    const days = Array.from({ length: N }, (_, k) => ({ k, end: now - k * DAY, rain: null, soilMin: null, soilN: 0, n: 0 }));
+  function readiness(list, now, R, o = {}) {
+    const N = R.days, SLOT = R.sampleEveryH * H, SLOTS = Math.round(DAY / SLOT);
+    const days = Array.from({ length: N }, (_, k) => ({ k, end: now - k * DAY, rain: null, n: 0, soilN: 0, wetN: 0, wetFrac: null, cover: 0, wet: null, _s: new Set() }));
     let gNow = null, gNowTs = -Infinity, gMin = null, gFirstTs = Infinity;
     for (const r of list) {
+      if (!r) continue;
       const k = Math.floor((now - r.ts) / DAY);
-      if (r.ts > now || k >= N) continue;
+      if (r.ts > now || k >= N || k < 0) continue;
       const d = days[k];
       d.n++;
-      if (isNum(r.soil.pct)) { d.soilN++; d.soilMin = d.soilMin == null ? r.soil.pct : Math.min(d.soilMin, r.soil.pct); }
-      const g = r.tilt.deltaDeg;
+      const st = r.soil && r.soil.state;
+      if (st) {
+        d.soilN++;
+        if (st === 'basah') d.wetN++;
+        d._s.add(Math.min(SLOTS - 1, Math.floor((d.end - r.ts) / SLOT)));
+      }
+      const g = r.tilt && r.tilt.deltaDeg;
       if (isNum(g)) {
         if (r.ts > gNowTs) { gNowTs = r.ts; gNow = g; }
         if (gMin == null || g < gMin) gMin = g;
@@ -254,14 +208,19 @@
         if (isNum(r.rain.mm24h) && dist <= 3 * H && (dd._d == null || dist < dd._d)) { dd._d = dist; dd.rain = r.rain.mm24h; }
       }
     }
-    days.forEach(d => { delete d._d; });
+    for (const d of days) {
+      d.cover = Math.round(d._s.size / SLOTS * 100) / 100;
+      d.wetFrac = d.soilN ? Math.round(d.wetN / d.soilN * 100) / 100 : null;
+      d.wet = d.cover >= R.minDayCoverage ? d.wetFrac >= R.wetDayFraction : null;
+      delete d._s; delete d._d;
+    }
 
     const dataDays = days.filter(d => d.n > 0).length;
     const rainDays = days.filter(d => d.rain != null);
     const api = rainDays.length ? r1(rainDays.reduce((s, d) => s + Math.pow(R.decay, d.k) * d.rain, 0)) : null;
     const sum = rainDays.length ? r1(rainDays.reduce((s, d) => s + d.rain, 0)) : null;
     let wetDays = 0;
-    for (const d of days) { if (d.soilN >= R.minSamplesPerDay && d.soilMin >= LS.soilWet) wetDays++; else break; }
+    for (const d of days) { if (d.wet === null) continue; if (d.wet) wetDays++; else break; }
     // Geser merayap = geser terbaru − geser terendah; hanya bila data geser mencakup ≥ 1 hari.
     const creep = gNow != null && gNowTs - gFirstTs >= DAY ? r1(Math.max(0, gNow - gMin)) : null;
     const dryDays = isNum(o.daysNoRain) ? o.daysNoRain : null;
@@ -272,7 +231,7 @@
       factors.push({ hazard, level: ge(v, tinggi) ? 'tinggi' : 'sedang', id, values });   // eslint-disable-line mistrail/no-untranslated -- kunci level internal, bukan teks tampilan
     };
     F('landslide', api, R.apiSedang, R.apiTinggi, tm('Hujan beberapa hari terakhir: indeks anteseden {api} mm (total {sum} mm dalam {n} hari)'), { api, sum, n: N });
-    F('landslide', wetDays, R.wetDaysSedang, R.wetDaysTinggi, tm('Tanah tidak sempat kering {n} hari berturut-turut'), { n: wetDays });
+    F('landslide', wetDays, R.wetDaysSedang, R.wetDaysTinggi, tm('Tanah basah {n} hari berturut-turut'), { n: wetDays });
     F('landslide', creep, R.creepSedang, R.creepTinggi, tm('Geser bertambah pelan {d}° dalam {n} hari'), { d: creep, n: N });
     F('fire', dryDays, R.dryDaysSedang, R.dryDaysTinggi, tm('{n} hari tanpa hujan'), { n: dryDays });
 
@@ -302,5 +261,5 @@
   }
   function pushKeyTime(key) { let ms = 0; for (let i = 0; i < 8; i++) ms = ms * 64 + PUSH.indexOf(key.charAt(i)); return ms; }
 
-  return { normalize, compute, process, landslideStatus, soilCategory, soilRateAt, gasBaseline, readiness, READY_ORDER, pushKeyAt, pushKeyTime };
+  return { normalize, compute, process, statusLevel, soilState, gasBaseline, readiness, READY_ORDER, pushKeyAt, pushKeyTime };
 });

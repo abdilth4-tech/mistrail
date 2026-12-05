@@ -52,16 +52,15 @@
       if (!l) return `<article class="card hz-card"><div class="hz-top"><div class="hz-name"><span class="ico-box">${u.icon(h.icon)}</span>${h.label}</div>${u.badge(null)}</div><div class="hz-val"><span class="big">${u.DASH}</span></div><div class="hz-foot">${t('Belum ada data.')}</div></article>`;
       const v = l.indices[h.key], lv = l.levels[h.key], L = u.LEVELS[lv];
       if (v == null) {
-        // Longsor 1 sensor: level + alasan (tanpa angka 0–100)
-        const ls = l.landslide || {};
+        // Longsor: level + alasan langsung dari alat (tanpa angka 0–100)
+        const style = L ? `--hz:${L.strong};--hz-bg:${L.bg};--hz-fg:${L.fg}` : '';
         return `
-        <article class="card hz-card" style="--hz:${L.strong};--hz-bg:${L.bg};--hz-fg:${L.fg}">
+        <article class="card hz-card" style="${style}">
           <div class="hz-top"><div class="hz-name"><span class="ico-box">${u.icon(h.icon)}</span>${h.label}</div>${u.badge(lv)}</div>
-          <div class="hz-val"><span class="big hz-level">${L.label}</span></div>
-          <div class="hz-reason">${u.esc(u.lsReasons(l))}</div>
-          <div class="hz-foot">${t('Tanah {v}', { v: u.num(l.soil.pct, 0, '%') })}${u.soilCategory(l) ? ' · ' + u.esc(u.soilCategory(l)) : ''} · ${t('laju {v}', { v: u.soilRate(l) })}
-            ${ls.held ? `<br><span class="faint">${t('Ditahan sampai {time} WIB bila kondisi tetap melemah', { time: u.time(ls.heldUntil) })}</span>` : ''}
-            ${l.deviceStatus ? `<br><span class="faint">${t('Status dari alat: {s}', { s: u.esc(t(l.deviceStatus)) })}</span>` : ''}</div>
+          <div class="hz-val"><span class="big hz-level">${L ? L.label : u.DASH}</span></div>
+          <div class="hz-reason">${u.esc(u.lsReasons(l) || (L ? '' : t('Alat belum mengirim status')))}</div>
+          <div class="hz-foot">${t('Tanah {v}', { v: u.soilState(l) || u.DASH })} · ${t('geser {v}', { v: u.num(l.tilt.deltaDeg, 2, '°') })} · ${t('laju miring {v}', { v: u.signed(l.tilt.rateDegH, 2, t('°/jam')) })}
+            <br><span class="faint">${t('Status & alasan dari alat')}</span></div>
         </article>`;
       }
       const past = findAt(l.ts - 8 * H);
@@ -70,7 +69,12 @@
         const d = Math.round(v - past.indices[h.key]);
         delta = d > 0 ? t('Naik <b>{d}</b> poin dalam 8 jam terakhir', { d }) : d < 0 ? t('Turun <b>{d}</b> poin dalam 8 jam terakhir', { d: -d }) : t('Stabil dalam 8 jam terakhir');
       }
-      if (h.key === 'flood' && n.type === 'slope') delta += '<br><span class="faint">' + t('Dari curah hujan saja, tanpa sensor muka air') + '</span>';
+      if (h.key === 'flood') {
+        delta += l.flood && l.flood.status
+          ? '<br><span class="faint">' + t('Level dari status alat: {s} · tinggi air {cm}. Angka = indeks curah hujan (pembanding).', { s: u.esc(t(l.flood.status)), cm: u.num(l.flood.waterCm, 0, 'cm') }) + '</span>'
+          : '<br><span class="faint">' + t('Dari curah hujan saja, tanpa sensor muka air') + '</span>';
+      }
+      if (h.key === 'fire' && (l.flame.detected || l.flame.pending)) delta = `<b>${l.flame.detected ? t('Kebakaran terkonfirmasi sensor api') : t('Api terdeteksi, menunggu konfirmasi 30 detik')}</b><br>` + delta;
       return `
         <article class="card hz-card" style="--hz:${L.strong};--hz-bg:${L.bg};--hz-fg:${L.fg}">
           <div class="hz-top"><div class="hz-name"><span class="ico-box">${u.icon(h.icon)}</span>${h.label}</div>${u.badge(lv)}</div>
@@ -126,7 +130,7 @@
     const list = rangeData();
     const h = u.HAZARD[idxHazard];
     const byLevel = list.length && list[list.length - 1].indices[idxHazard] == null;   // longsor 1 sensor
-    const s = series(list, r => (byLevel ? r.soil.pct : r.indices[idxHazard]));
+    const s = series(list, r => (byLevel ? (r.levels[idxHazard] ? u.levelRank(r.levels[idxHazard]) : null) : r.indices[idxHazard]));
     // Kenaikan level (dari field levels yang dikirim node)
     let siaga = null, awas = null;
     for (let i = 1; i < list.length; i++) {
@@ -143,17 +147,15 @@
     if (awas) items.push({ index: idxOf(awas), label: u.LEVELS.awas.label + ' ' + u.time(awas), color: u.LEVELS.awas.strong });
 
     if (byLevel) {
-      const LC = MT.config.landslide, flat = (v) => s.values.map(() => v);
+      // Longsor: status alat per bacaan (0 Normal … 3 Awas), garis bertangga
+      const lvName = (v) => { const k = u.LEVEL_ORDER[Math.round(v)]; return k ? u.LEVELS[k].label : u.DASH; };
       C.draw('chIdx', {
         type: 'line',
-        data: {
-          labels: s.labels, datasets: [
-            { label: t('Kelembapan Tanah'), data: s.values, borderColor: '#0E1726', borderWidth: 2.2, spanGaps: true },
-            { label: t('Basah ({v}%)', { v: LC.soilWet }), data: flat(LC.soilWet), borderColor: u.LEVELS.waspada.strong, borderDash: [6, 4], borderWidth: 1.2, pointRadius: 0 },
-            { label: t('Jenuh ({v}%)', { v: LC.soilSaturated }), data: flat(LC.soilSaturated), borderColor: u.LEVELS.awas.strong, borderDash: [6, 4], borderWidth: 1.2, pointRadius: 0 }
-          ]
+        data: { labels: s.labels, datasets: [{ label: t('Status longsor dari alat'), data: s.values, borderColor: '#0E1726', borderWidth: 2.2, spanGaps: true, stepped: true }] },
+        options: {
+          scales: { x: C.axisX(range === 24 ? 8 : 9), y: C.axisY('', { min: 0, max: 3, ticks: { stepSize: 1, callback: lvName } }) },
+          plugins: { markers: { items }, tooltip: { callbacks: { label: c => ` ${lvName(c.parsed.y)}` } } }
         },
-        options: { scales: { x: C.axisX(range === 24 ? 8 : 9), y: C.axisY('%', { min: 0, max: 100, ticks: { stepSize: 25 } }) }, plugins: { markers: { items }, tooltip: C.tooltipUnit('%') } },
         plugins: [C.markers]
       });
     } else C.draw('chIdx', {
@@ -187,27 +189,22 @@
       options: { scales: { x: C.axisX(8), y: C.axisY('mm', { beginAtZero: true }) }, plugins: { tooltip: C.tooltipUnit('mm') } }
     });
 
-    const sp = series(list, r => r.soil.pct), sr = series(list, r => r.soilRate);
+    // Tanah digital: 100 = Basah, 0 = Kering (72 jam: % bacaan Basah per jam)
+    const sp = series(list, r => (r.soil.state ? (r.soil.state === 'basah' ? 100 : 0) : null));
+    const soilLbl = (v) => (v == null ? u.DASH : v >= 100 ? t('Basah') : v <= 0 ? t('Kering') : t('Basah {p}%', { p: Math.round(v) }));
     C.draw('chSoil', {
       type: 'line',
-      data: {
-        labels: sp.labels, datasets: [
-          { label: t('Kelembapan Tanah'), data: sp.values, borderColor: '#0F766E', yAxisID: 'y' },
-          { label: t('Laju 30 mnt'), data: sr.values, borderColor: '#C2410C', borderDash: [7, 4], borderWidth: 1.6, yAxisID: 'y1' }
-        ]
-      },
+      data: { labels: sp.labels, datasets: [{ label: t('Kondisi tanah'), data: sp.values, borderColor: '#0F766E', backgroundColor: 'rgba(15,118,110,.12)', fill: true, stepped: range === 24, spanGaps: false }] },
       options: {
-        scales: {
-          x: C.axisX(8), y: C.axisY('%', { min: 0, max: 100 }),
-          y1: Object.assign(C.axisY(t('%/30 mnt')), { position: 'right', grid: { drawOnChartArea: false } })
-        },
-        plugins: { tooltip: C.tooltipUnit('%') }
+        scales: { x: C.axisX(8), y: C.axisY('', { min: 0, max: 100, ticks: { stepSize: 100, callback: soilLbl } }) },
+        plugins: { tooltip: { callbacks: { label: c => ` ${soilLbl(c.parsed.y)}` } } }
       }
     });
 
     const n = node();
-    $('#cardWater').hidden = n.type !== 'river_gauge';
-    if (n.type === 'river_gauge') {
+    const hasWater = n.type === 'river_gauge' || list.some(r => r.water);
+    $('#cardWater').hidden = !hasWater;
+    if (hasWater) {
       const w = series(list, r => r.water ? r.water.levelCm : null);
       C.draw('chWater', {
         type: 'line',
@@ -233,7 +230,7 @@
   // Teks yang dikirim alat (RTDB) — ditandai agar terjemahannya ikut diekstrak; ditampilkan lewat t(nilai).
   MT.tm('Kering'); MT.tm('Lembap'); MT.tm('Basah'); MT.tm('Tidak hujan'); MT.tm('Hujan ringan'); MT.tm('Hujan sedang');
   MT.tm('Hujan lebat'); MT.tm('Hujan sangat lebat'); MT.tm('AMAN'); MT.tm('PEMANASAN'); MT.tm('WASPADA'); MT.tm('SIAGA');
-  MT.tm('AWAS'); MT.tm('BAHAYA'); MT.tm('Tanah basah');
+  MT.tm('AWAS'); MT.tm('BAHAYA'); MT.tm('Tanah basah'); MT.tm('Normal'); MT.tm('Kondisi normal');
 
   // ---------- Bacaan sensor ----------
   function sumLast(n, pick) {
@@ -261,7 +258,6 @@
     const cal = n.calibration && n.calibration.tiltBaseline;
     const has = (v) => v != null;
     const perDay = Math.round(1440 / (n.sendIntervalMin || 10));
-    const cat = u.soilCategory(l);
     const yes = (v) => v ? `<span class="badge lv-awas">${t('Ya')}</span>` : t('Tidak');
     const c = l.calc;
 
@@ -276,16 +272,15 @@
         ...(has(l.tilt.pitchDeg) ? [
           [t('Kemiringan'), `${u.num(l.tilt.pitchDeg, 1)}° <small>/ roll ${u.num(l.tilt.rollDeg, 1)}°</small>`],
           [t('Perubahan dari acuan'), `${u.num(l.tilt.deltaDeg, 2)}°${cal ? ` <small>${t('acuan {v}°', { v: u.num(cal.pitchDeg, 1) })}</small>` : ''}`]] : []),
-        [t('Kelembapan Tanah'), `${u.num(l.soil.pct, 1, '%')}${cat ? ` <small>${u.esc(cat)}</small>` : ''}`],
-        [t('Laju kenaikan (30 mnt)'), `<b>${u.soilRate(l)}</b>`]
+        [t('Kondisi tanah'), u.soilBadge(l) + (l.soil.mode ? ` <small>${u.esc(t(l.soil.mode))}</small>` : '')]
       ])),
       card('wind', t('Angin & udara'), t('Indeks cuaca ekstrem'), kv([
         [t('Angin rata-rata'), u.num(l.wind.avgMs, 1, 'm/s')],
         [t('Hembusan terkuat'), u.num(l.wind.gustMs, 1, 'm/s')],
-        [t('Arah angin'), `${DIR[l.wind.dirLabel] || u.esc(l.wind.dirLabel || u.DASH)} <small>${u.num(l.wind.dirDeg)}°</small>`],
-        ...(has(l.air.tempC) || has(l.air.pressureHpa) ? [
+        [t('Arah angin'), `${DIR[l.wind.dirLabel] || u.esc(l.wind.dirLabel || u.DASH)}${has(l.wind.dirDeg) ? ` <small>${u.num(l.wind.dirDeg)}°</small>` : ''}`],
+        ...(has(l.air.tempC) || has(l.air.pressureHpa) || has(l.air.rhPct) ? [
           [t('Suhu'), u.num(l.air.tempC, 1, '°C')],
-          [t('Kelembapan udara'), u.num(l.air.rhPct, 0, '%')],
+          [t('Kelembapan udara'), u.num(l.air.rhPct, 1, '%')],
           [t('Tekanan'), u.num(l.air.pressureHpa, 1, 'hPa')],
           [t('Tren tekanan 3 jam'), u.signed(l.air.pressureTrend3h, 1, 'hPa')]] : [])
       ])),
@@ -299,26 +294,26 @@
         ...(l.gas ? [[t('Gas MQ-2 (mentah)'), `${u.num(l.gas.raw)}${l.gas.status ? ` <small>${u.esc(t(l.gas.status))}</small>` : ''}`],
           [t('Rasio terhadap udara bersih'), l.smoke.mq2Rel != null ? u.num(l.smoke.mq2Rel, 2) + '×' : u.DASH]]
           : [[t('Kadar asap MQ-2 (relatif)'), u.num(l.smoke.mq2Rel, 1)]]),
-        [t('Api terdeteksi'), yes(l.flame.detected)]
+        [t('Kebakaran terkonfirmasi'), yes(l.flame.detected)],
+        [t('Api terdeteksi (menunggu konfirmasi 30 detik)'), l.flame.pending ? `<span class="badge lv-waspada">${t('Ya')}</span>` : t('Tidak')]
       ])),
       l.deviceStatus != null ? card('alert', t('Status alat'), t('Sensor tambahan di alat'), kv([
         [t('Getaran tanah'), yes(l.vibration)],
         [t('Halangan terdeteksi'), yes(l.obstacle)],
         [t('Tombol darurat'), l.emergency ? `<span class="badge lv-awas">${t('Ditekan')}</span>` : t('Tidak')]
       ])) : '',
-      l.landslide ? card('gauge', t('Perhitungan status longsor'), t('Masukan aturan untuk bacaan ini'), kv([
-        [t('Kelembapan Tanah'), u.num(l.soil.pct, 1, '%')],
-        [t('Laju kenaikan (30 mnt)'), u.soilRate(l)],
-        [t('Hujan 1 jam / 24 jam'), `${u.num(l.rain.mm1h, 1)} / ${u.num(l.rain.mm24h, 1, 'mm')}`],
-        [t('Geser'), u.num(l.tilt.deltaDeg, 1, '°')],
-        [t('Kondisi saat ini'), u.LEVELS[l.landslide.current] ? u.LEVELS[l.landslide.current].label : u.DASH],
-        [t('Status dari alat (logika lama)'), l.deviceStatus ? u.esc(t(l.deviceStatus)) : u.DASH],
+      l.landslide ? card('gauge', t('Status longsor'), t('Dikirim alat'), kv([
+        [t('Status'), l.landslide.level ? u.badge(l.landslide.level) : u.esc(l.landslide.status ? t(l.landslide.status) : u.DASH)],
+        [t('Alasan'), u.esc(u.lsReasons(l) || u.DASH)],
+        [t('Geser'), u.num(l.tilt.deltaDeg, 2, '°')],
+        [t('Laju miring'), u.signed(l.tilt.rateDegH, 2, t('°/jam'))],
         ...(c && c.daysNoRain != null ? [[t('Hari tanpa hujan'), t('≥ {n} hari', { n: c.daysNoRain })]] : [])
       ])) : '',
-      card('waves', t('Muka air'), t('Indeks banjir bandang'), l.water ? kv([
-        [t('Tinggi muka air'), u.num(l.water.levelCm, 0, 'cm')],
-        [t('Laju kenaikan'), u.signed(l.water.rise10mCm, 0, t('cm/10 menit'))],
-        [t('Titik nol sensor'), u.num(n.calibration && n.calibration.waterZeroCm, 0, 'cm')]
+      card('waves', t('Banjir & muka air'), t('Indeks banjir bandang'), l.flood || l.water ? kv([
+        ...(l.flood ? [[t('Status banjir dari alat'), l.flood.level ? u.badge(l.flood.level) : u.esc(l.flood.status ? t(l.flood.status) : u.DASH)]] : []),
+        [t('Tinggi air'), u.num(l.flood ? l.flood.waterCm : l.water.levelCm, 0, 'cm')],
+        ...(l.water && has(l.water.rise10mCm) ? [[t('Laju kenaikan'), u.signed(l.water.rise10mCm, 0, t('cm/10 menit'))]] : []),
+        ...(n.type === 'river_gauge' ? [[t('Titik nol sensor'), u.num(n.calibration && n.calibration.waterZeroCm, 0, 'cm')]] : [])
       ]) : `<div class="notice notice-muted">${u.icon('info')}<span>${t('Tidak dipasang di node ini. Indeks banjir dihitung dari curah hujan saja.')}</span></div>`),
       card('cpu', t('Perangkat'), t('Kesehatan node'), kv([
         [t('Baterai'), u.num(l.device.batteryV, 2, 'V')],
