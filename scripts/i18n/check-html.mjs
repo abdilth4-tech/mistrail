@@ -8,7 +8,9 @@ import fs from 'node:fs';
 import { parseHtml, findUntranslated } from './html.mjs';
 
 let total = 0;
-for (const f of fs.readdirSync('.').filter(f => f.endsWith('.html')).sort()) {
+// Halaman yang sengaja hanya berbahasa Indonesia (tidak diterjemahkan), tetapi tetap ikut dipublikasikan.
+const SKIP = new Set(['wiring_mistrail.html']);   // lembar wiring alat untuk teknisi
+for (const f of fs.readdirSync('.').filter(f => f.endsWith('.html') && !SKIP.has(f)).sort()) {
   const src = fs.readFileSync(f, 'utf8');
   const problems = findUntranslated(parseHtml(src));
   for (const m of src.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="importmap")[^>]*>([\s\S]*?)<\/script>/g))

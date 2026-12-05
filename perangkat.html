@@ -47,6 +47,7 @@
             <div><h1 id="pdTitle">—</h1><div class="meta-row" id="pdMeta"></div></div>
             <div class="page-actions"><a class="btn btn-sm" id="pdNodeLink" href="#"><svg class="ico"><use href="#i-activity"/></svg><span data-i18n>Lihat data sensor</span></a></div>
           </div>
+          <section class="card" id="placeCard" style="margin-bottom:20px" aria-labelledby="placeTitle"></section>
           <div class="notice notice-muted" id="roNote2" hidden style="margin-bottom:20px"><svg class="ico"><use href="#i-lock"/></svg><span data-i18n>Mode baca saja — hanya admin yang dapat mengubah data node dan kalibrasi.</span></div>
           <div class="grid g-2">
             <section class="card" aria-labelledby="infoTitle">
@@ -70,6 +71,16 @@
           </section>
         </div>
 
+        <div id="delWrap" hidden>
+          <section class="card danger-card" style="margin-top:20px" aria-labelledby="delTitle">
+            <div class="card-head"><div><h2 data-i18n id="delTitle">Hapus perangkat</h2><div data-i18n class="sub">Khusus admin</div></div></div>
+            <div class="card-body danger-row">
+              <p data-i18n class="small" style="margin:0;flex:1">Perangkat dihapus dari daftar dan tidak lagi terlihat oleh semua pengguna. Data sensor di Realtime Database tidak ikut terhapus; bila alat masih mengirim data, alat akan muncul lagi di "Alat terdeteksi" dan bisa ditambahkan ulang.</p>
+              <button class="btn btn-danger" type="button" id="btnDel"><svg class="ico"><use href="#i-x"/></svg><span data-i18n>Hapus perangkat</span></button>
+            </div>
+          </section>
+        </div>
+
         <div id="nfView" hidden><div class="card"><div class="empty" style="padding:64px 20px"><svg class="ico"><use href="#i-alert"/></svg><b data-i18n>Node tidak ditemukan</b><a data-i18n class="btn btn-primary" href="perangkat.html">Ke daftar perangkat</a></div></div></div>
       </main>
     </div>
@@ -83,6 +94,14 @@
     </form>
   </dialog>
 
+  <dialog class="modal" id="delDlg" aria-labelledby="delDlgTitle">
+    <form method="dialog" id="delForm" novalidate>
+      <div class="modal-head"><h2 data-i18n id="delDlgTitle">Hapus perangkat?</h2><button data-i18n-attr="aria-label" class="icon-btn" type="button" data-close aria-label="Tutup"><svg class="ico"><use href="#i-x"/></svg></button></div>
+      <div class="modal-body" id="delBody"></div>
+      <div class="modal-foot"><button data-i18n class="btn" type="button" data-close>Batal</button><button data-i18n class="btn btn-danger" type="submit" id="delOk" disabled>Hapus</button></div>
+    </form>
+  </dialog>
+
   <script src="assets/js/config.js"></script>
   <script src="assets/js/vendor/lingui-core.js"></script>
   <script src="assets/js/i18n-catalogs.js"></script>
@@ -90,6 +109,7 @@
   <script src="assets/js/utils.js"></script>
   <script src="assets/js/simulator.js"></script>
   <script src="assets/js/guide-content.js"></script>
+  <script src="assets/js/indices.js"></script>
   <script src="assets/js/store.js"></script>
   <script src="assets/js/layout.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>

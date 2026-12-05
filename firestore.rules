@@ -8,12 +8,23 @@ service cloud.firestore {
     function isAdmin() { return signedIn() && role() == 'admin'; }
     // Akun khusus gateway: custom claim { gateway: true } yang diset lewat Admin SDK.
     function isGateway() { return signedIn() && request.auth.token.gateway == true; }
+    // Admin bawaan: SHA-256 email terverifikasi (sama dengan adminEmailHashes di assets/js/config.js).
+    // Hanya hash yang disimpan agar alamat email tidak tertulis di repositori.
+    function isBootstrapAdmin() {
+      return signedIn() && request.auth.uid in [
+          'dJyiOq9ea2YEA4YacG2fX0XbAfq2'
+        ]
+        || signedIn() && request.auth.token.email_verified == true
+        && hashing.sha256(request.auth.token.email.lower()).toHexString().lower() in [
+          '165f96d3ebaeafc0db14a920607702be50be23fafd2000618773da07ce912c11'
+        ];
+    }
 
     // Publik: isi Panduan warga dan ringkasan status (tanpa data teknis)
     match /content/{doc} { allow read: if true; allow write: if isAdmin(); }
     match /public/{doc}  { allow read: if true; allow write: if isGateway() || isAdmin(); }
 
-    // Node: dibaca pengguna login; data & kalibrasi hanya admin.
+    // Node: dibaca pengguna login. Menambah alat, lokasi, data & kalibrasi: HANYA admin.
     // Gateway boleh memperbarui field latest/lastSeenAt saja.
     match /nodes/{nodeId} {
       allow read: if signedIn();
@@ -38,8 +49,12 @@ service cloud.firestore {
     match /users/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
       // Pengguna baru boleh membuat dokumennya sendiri hanya dengan peran "viewer".
-      allow create: if isAdmin() || (signedIn() && request.auth.uid == uid && request.resource.data.role == 'viewer');
-      allow update, delete: if isAdmin();
+      allow create: if isAdmin() || (signedIn() && request.auth.uid == uid
+        && (request.resource.data.role == 'viewer' || (request.resource.data.role == 'admin' && isBootstrapAdmin())));
+      // Admin bawaan boleh menaikkan dokumennya sendiri menjadi admin (hanya field role).
+      allow update: if isAdmin() || (signedIn() && request.auth.uid == uid && isBootstrapAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role']) && request.resource.data.role == 'admin');
+      allow delete: if isAdmin();
     }
   }
 }

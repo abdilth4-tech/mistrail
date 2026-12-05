@@ -23,7 +23,8 @@
       for (const n of list) {
         const v = n.latest.indices[h.key], lv = n.latest.levels[h.key];
         if (lv in counts) counts[lv]++;
-        if (!top || v > top.v) top = { v, lv, n };
+        const rank = u.levelRank(lv);
+        if (!top || rank > top.rank || (rank === top.rank && (v ?? -1) > (top.v ?? -1))) top = { v, lv, n, rank };
       }
       if (!top) {
         return `<article class="card hz-card"><div class="hz-top"><div class="hz-name"><span class="ico-box">${u.icon(h.icon)}</span>${h.label}</div>${u.badge(null)}</div>
@@ -38,11 +39,38 @@
             <div class="hz-name"><span class="ico-box">${u.icon(h.icon)}</span>${h.label}</div>
             ${u.badge(top.lv)}
           </div>
-          <div class="hz-val"><span class="big">${Math.round(top.v)}</span><span class="of">/ 100</span></div>
-          <div class="bar" role="img" aria-label="${t('Indeks {hazard} {v} dari 100, {level}', { hazard: h.label, v: Math.round(top.v), level: L.label })}"><span style="width:${Math.max(2, top.v)}%;--c:${L.strong}"></span><i class="bar-ticks"></i></div>
+          ${top.v == null
+            ? `<div class="hz-val"><span class="big hz-level">${L.label}</span></div><div class="hz-reason">${u.esc(u.lsReasons(top.n.latest))}</div>`
+            : `<div class="hz-val"><span class="big">${Math.round(top.v)}</span><span class="of">/ 100</span></div>
+          <div class="bar" role="img" aria-label="${t('Indeks {hazard} {v} dari 100, {level}', { hazard: h.label, v: Math.round(top.v), level: L.label })}"><span style="width:${Math.max(2, top.v)}%;--c:${L.strong}"></span><i class="bar-ticks"></i></div>`}
           <div class="hz-foot">${t('Tertinggi di')} <a href="node.html?id=${encodeURIComponent(top.n.id)}"><b>${u.esc(top.n.id)}</b></a> · ${summary}</div>
         </article>`;
     }).join('');
+  }
+
+  // ---------- Indeks gabungan (bahaya terburuk dari node terburuk) ----------
+  function renderOverall() {
+    let top = null;
+    for (const n of nodes().filter(x => x.latest)) {
+      const o = u.overall(n.latest);
+      if (o && (!top || u.levelRank(o.level) > u.levelRank(top.o.level) || (o.level === top.o.level && o.v > top.o.v))) top = { o, n };
+    }
+    $('#overallCard').innerHTML = u.overallCard(top && top.n.latest,
+      top ? `${t('Tertinggi di')} <a href="node.html?id=${encodeURIComponent(top.n.id)}"><b>${u.esc(top.n.id)}</b></a>` : '');
+  }
+
+  // ---------- Kesiapsiagaan harian (pola beberapa hari terakhir) ----------
+  function renderReady() {
+    const el = $('#readyCard');
+    const rank = (n) => n.readiness && n.readiness.level ? MT.idx.READY_ORDER.indexOf(n.readiness.level) : -1;
+    const list = nodes().filter(n => n.readiness);
+    if (!list.length) { el.hidden = true; return; }
+    const top = list.slice().sort((a, b) => rank(b) - rank(a) || (b.readiness.api || 0) - (a.readiness.api || 0))[0];
+    el.hidden = false;
+    $('#readyBadge').innerHTML = u.readyBadge(top.readiness.level, 'badge-lg');
+    $('#readySub').innerHTML = t('Pola {n} hari terakhir', { n: top.readiness.days.length }) +
+      (list.length > 1 ? ' · ' + t('Tertinggi di') + ` <a href="node.html?id=${encodeURIComponent(top.id)}"><b>${u.esc(top.id)}</b></a>` : '');
+    $('#readyBody').innerHTML = u.readyBody(top.readiness);
   }
 
   // ---------- Peta ----------
@@ -55,7 +83,136 @@
     u.$$('button', seg).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     renderMap();
   });
-  const hmap = MT.map.hazardMap($('#map'), { onNodeClick: id => { location.href = 'node.html?id=' + encodeURIComponent(id); } });
+  let editing = false;
+  const hmap = MT.map.hazardMap($('#map'), {
+    onNodeClick: id => { if (!editing) location.href = 'node.html?id=' + encodeURIComponent(id); },
+    onMove: () => editBar.render()
+  });
+
+  // ---------- Koreksi posisi alat (khusus admin; pemasangan normal lewat GPS di halaman Perangkat): seret titik node di peta lalu simpan ----------
+  const editBar = (function () {
+    const wrap = $('#map').closest('.map-wrap');
+    const bar = document.createElement('div');
+    bar.className = 'map-edit';
+    wrap.appendChild(bar);
+    let saving = false;
+
+    function render() {
+      if (!MT.auth.isAdmin()) { bar.hidden = true; return; }
+      bar.hidden = false;
+      if (!editing) {
+        bar.innerHTML = `<button class="map-btn" type="button" data-act="edit">${u.icon('pin')}<span>${t('Atur posisi alat')}</span></button>`;
+      } else {
+        const n = hmap.pending().size;
+        bar.innerHTML = `<div class="map-edit-panel" role="group" aria-label="${u.esc(t('Atur posisi alat'))}">
+            <span class="map-edit-hint">${n ? t('{n} alat dipindah — simpan untuk menerapkan.', { n }) : t('Seret titik alat ke posisi barunya di peta.')}</span>
+            <button class="btn btn-sm" type="button" data-act="cancel"${saving ? ' disabled' : ''}>${t('Batal')}</button>
+            <button class="btn btn-sm btn-primary" type="button" data-act="save"${!n || saving ? ' disabled' : ''}>${u.icon('check')}${saving ? t('Menyimpan…') : t('Simpan posisi')}</button>
+          </div>`;
+      }
+    }
+    async function save() {
+      const list = Array.from(hmap.pending().entries());
+      if (!list.length) return;
+      saving = true; render();
+      try {
+        for (const [id, p] of list) await S.saveNodeLocation(id, p);
+        hmap.clearPending();
+        editing = false; hmap.setEditing(false);
+        u.toast(t('Posisi {n} alat disimpan.', { n: list.length }));
+      } catch (e) {
+        u.toast(e.message, 'error');
+      } finally { saving = false; render(); renderMap(); }
+    }
+    bar.addEventListener('click', e => {
+      const b = e.target.closest('[data-act]');
+      if (!b) return;
+      if (b.dataset.act === 'edit') { editing = true; hmap.setEditing(true); }
+      else if (b.dataset.act === 'cancel') { editing = false; hmap.setEditing(false); }
+      else if (b.dataset.act === 'save') { save(); return; }
+      render(); renderMap();
+    });
+    // Jangan sampai perubahan posisi hilang tanpa sengaja saat meninggalkan halaman.
+    window.addEventListener('beforeunload', e => { if (editing && hmap.pending().size) { e.preventDefault(); e.returnValue = ''; } });
+    return { render };
+  })();
+  editBar.render();
+
+  // ---------- Lokasi pengguna: peta baru dibuka setelah izin lokasi diberikan ----------
+  const geo = (function () {
+    const wrap = $('#map').closest('.map-wrap');
+    const gate = document.createElement('div');
+    gate.className = 'map-gate';
+    gate.setAttribute('role', 'dialog');
+    gate.setAttribute('aria-modal', 'false');
+    gate.setAttribute('aria-labelledby', 'geoTitle');
+    wrap.appendChild(gate);
+    let state = 'ask';          // ask | waiting | denied | error | unsupported | insecure | ok
+    let watchId = null;
+
+    function render() {
+      if (state === 'ok') { gate.hidden = true; wrap.classList.remove('gated'); return; }
+      gate.hidden = false; wrap.classList.add('gated');
+      const C = {
+        ask: [t('Aktifkan lokasi Anda'), t('Peta bahaya memakai lokasi Anda agar menampilkan wilayah nyata di sekitar Anda beserta posisi Anda terhadap node. Lokasi hanya dipakai di perangkat ini.'), t('Aktifkan lokasi')],
+        waiting: [t('Menunggu izin lokasi…'), t('Pilih "Izinkan" pada jendela permintaan lokasi dari peramban.'), null],
+        denied: [t('Izin lokasi ditolak'), t('Buka pengaturan situs di peramban (ikon gembok di bilah alamat), izinkan akses Lokasi, lalu coba lagi.'), t('Coba lagi')],
+        error: [t('Lokasi tidak dapat ditentukan'), t('Pastikan GPS/layanan lokasi perangkat aktif, lalu coba lagi.'), t('Coba lagi')],
+        unsupported: [t('Peramban tidak mendukung lokasi'), t('Gunakan peramban lain yang mendukung layanan lokasi untuk membuka peta.'), null],
+        insecure: [t('Lokasi membutuhkan koneksi aman'), t('Buka aplikasi melalui https:// (atau localhost) agar peramban dapat meminta izin lokasi.'), null]
+      }[state];
+      gate.innerHTML = `<div class="map-gate-card">
+          <span class="map-gate-ico${state === 'denied' || state === 'error' ? ' warn' : ''}">${u.icon(state === 'denied' || state === 'error' ? 'alert' : 'pin')}</span>
+          <h3 id="geoTitle">${C[0]}</h3>
+          <p>${C[1]}</p>
+          ${C[2] ? `<button class="btn btn-primary" type="button" data-geo>${u.icon('target')}${C[2]}</button>` : state === 'waiting' ? '<span class="map-gate-spin" aria-hidden="true"></span>' : ''}
+        </div>`;
+      const b = gate.querySelector('[data-geo]');
+      if (b) b.addEventListener('click', request);
+    }
+
+    function apply(pos) {
+      const p = { lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy };
+      if (S.setUserLocation(p)) hmap.relocate();   // mode demo: area node dipindah → S memancarkan 'data' → peta digambar ulang
+      hmap.setUser(p);
+      if (state !== 'ok') {
+        state = 'ok'; render();
+        hmap.invalidate();
+        renderMap();
+      }
+    }
+    function fail(err) {
+      if (watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+      state = err && err.code === 1 ? 'denied' : 'error';
+      render();
+    }
+    function request() {
+      state = 'waiting'; render();
+      navigator.geolocation.getCurrentPosition(pos => {
+        apply(pos);
+        if (watchId == null) watchId = navigator.geolocation.watchPosition(apply, e => { if (e.code === 1) fail(e); }, { enableHighAccuracy: true, maximumAge: 30000 });
+      }, fail, { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 });
+    }
+
+    async function start() {
+      if (!('geolocation' in navigator)) { state = 'unsupported'; return render(); }
+      if (!window.isSecureContext) { state = 'insecure'; return render(); }
+      render();
+      // Izin sudah pernah diberikan → langsung ambil lokasi tanpa menunggu klik.
+      try {
+        const st = await navigator.permissions.query({ name: 'geolocation' });
+        if (st.state === 'granted') request();
+        else if (st.state === 'denied') { state = 'denied'; render(); }
+        st.onchange = () => {
+          if (st.state === 'granted' && state !== 'ok') request();
+          if (st.state === 'denied') fail({ code: 1 });
+        };
+      } catch (e) { /* Permissions API tidak tersedia: tunggu klik tombol */ }
+    }
+    return { start, render };
+  })();
+  geo.start();
+
   function drawLegend() {
     const R = u.levelRanges();
     $('#mapLegend').innerHTML =
@@ -70,11 +227,24 @@
     const list = nodes();
     const res = hmap.update(list, hazard);
     const msg = $('#mapMsg');
-    if (res && !res.interpolated) {
+    const noLoc = list.filter(n => !n.location || n.location.lat == null);
+    const admin = MT.auth.isAdmin(), pend = S.unregistered();
+    if (!list.length && !editing) {
+      msg.hidden = false;
+      msg.innerHTML = admin && pend.length
+        ? `<div class="notice notice-info">${u.icon('radio')}<span>${t('{n} alat terdeteksi tetapi belum ditambahkan.', { n: pend.length })} <a href="perangkat.html">${t('Tambahkan di Perangkat')}</a></span></div>`
+        : `<div class="notice notice-info">${u.icon('info')}<span>${t('Belum ada alat yang ditambahkan admin.')}</span></div>`;
+    } else if (noLoc.length && !editing) {
+      msg.hidden = false;
+      msg.innerHTML = admin
+        ? `<div class="notice notice-info">${u.icon('pin')}<span>${t('{ids} belum punya lokasi di peta. Buka <b>Perangkat</b>, pilih alatnya, lalu tekan <b>Pasang di lokasi saya</b> sambil berdiri di samping alat.', { ids: noLoc.map(n => u.esc(n.id)).join(', ') })} <a href="perangkat.html?id=${encodeURIComponent(noLoc[0].id)}">${t('Pasang sekarang')}</a></span></div>`
+        : `<div class="notice notice-info">${u.icon('pin')}<span>${t('Lokasi {ids} belum diatur admin.', { ids: noLoc.map(n => u.esc(n.id)).join(', ') })}</span></div>`;
+    } else if (res && !res.interpolated && !editing) {
       msg.hidden = false;
       msg.innerHTML = `<div class="notice notice-info">${u.icon('info')}<span>${t('Peta interpolasi membutuhkan minimal 3 node aktif. Saat ini {n} node mengirim data — hanya titik node yang ditampilkan.', { n: res.count })}</span></div>`;
     } else msg.hidden = true;
-    $('#mapSub').textContent = res && res.interpolated
+    $('#mapSub').textContent = editing ? t('Mode atur posisi alat · lapisan IDW disembunyikan')
+      : res && res.interpolated
       ? t('Interpolasi IDW dari {n} node · {hazard}', { n: res.count, hazard: u.HAZARD[hazard].label })
       : t('{hazard} · titik node', { hazard: u.HAZARD[hazard].label });
   }
@@ -151,6 +321,7 @@
   const COLS = [
     { key: 'id', get label() { return t('Node'); }, get: n => n.id },
     { key: 'loc', get label() { return t('Lokasi'); }, get: n => n.name },
+    { key: 'overall', get label() { return t('Gabungan'); }, get: n => { const o = n.latest && u.overall(n.latest); return o ? u.levelRank(o.level) * 1000 + o.v : -1; } },
     ...u.HAZARDS.map(h => ({ key: h.key, get label() { return h.short; }, get: n => n.latest ? n.latest.indices[h.key] : -1 })),
     { key: 'bat', get label() { return t('Baterai'); }, get: n => n.latest && n.latest.device.batteryV != null ? n.latest.device.batteryV : -1, r: true },
     { key: 'rssi', get label() { return t('Sinyal'); }, get: n => n.latest ? n.latest.device.rssiDbm : -999, r: true },
@@ -183,6 +354,7 @@
       return `<tr>
         <td class="sticky-col"><a class="node-link" href="node.html?id=${encodeURIComponent(n.id)}">${u.esc(n.id)}</a> ${u.virtualTag(n)}</td>
         <td><span class="nowrap">${u.esc(n.name)}</span><span class="cell-sub">${u.NODE_TYPE[n.type] || n.type}</span></td>
+        <td>${(() => { const o = l && u.overall(l); return o ? u.badge(o.level, o.v) : u.badge(null); })()}</td>
         ${u.HAZARDS.map(h => `<td>${l ? u.badge(l.levels[h.key], l.indices[h.key]) : u.badge(null)}</td>`).join('')}
         <td class="r tnum nowrap">${u.num(l && l.device.batteryV, 2, 'V')}</td>
         <td class="r tnum nowrap">${u.num(l && l.device.rssiDbm, 0, 'dBm')}</td>
@@ -191,12 +363,12 @@
     }).join('') || `<tr><td colspan="${COLS.length}"><div class="empty">${u.icon('radio')}<b>${t('Tidak ada node')}</b></div></td></tr>`;
   }
 
-  function renderAll() { renderCards(); renderMap(); renderGateway(); renderAlerts(); renderAnalysis(); renderTable(); }
+  function renderAll() { renderOverall(); renderCards(); renderReady(); renderMap(); renderGateway(); renderAlerts(); renderAnalysis(); renderTable(); }
   renderHead();
   renderAll();
   S.subscribe(reason => {
     if (reason === 'clock') { renderGateway(); renderTable(); return; }
-    if (reason === 'lang') { drawSeg(); drawLegend(); renderHead(); }
+    if (reason === 'lang') { drawSeg(); drawLegend(); renderHead(); geo.render(); editBar.render(); }
     renderAll();
   });
 })();

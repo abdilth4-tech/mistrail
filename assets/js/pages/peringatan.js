@@ -103,7 +103,7 @@
         <div class="tl-label"><a href="node.html?id=${encodeURIComponent(id)}">${u.esc(id)}</a><small>${n ? u.esc(n.name) : ''}</small></div>
         <div class="tl-track">
           ${segs.map(([a, b, lv]) => `<div class="tl-seg" style="left:${pos(a)};width:calc(${pos(b)} - ${pos(a)});background:${u.LEVELS[lv].strong};opacity:${lv === 'normal' ? .35 : .85}"></div>`).join('')}
-          ${list.map(a => `<span class="tl-mark" style="left:${pos(a.ts)};background:${u.LEVELS[a.toLevel].strong}" title="${u.time(a.ts)} · ${u.LEVELS[a.fromLevel].label} → ${u.LEVELS[a.toLevel].label} (${a.value})"></span>`).join('')}
+          ${list.map(a => `<span class="tl-mark" style="left:${pos(a.ts)};background:${u.LEVELS[a.toLevel].strong}" title="${u.time(a.ts)} · ${u.LEVELS[a.fromLevel].label} → ${u.LEVELS[a.toLevel].label}${a.value != null ? ` (${a.value})` : ''}"></span>`).join('')}
         </div>
       </div>`;
     }).join('');

@@ -17,13 +17,45 @@ window.MT = window.MT || {};
   }
 
   function baseMap(el, opts = {}) {
-    const map = L.map(el, { zoomControl: true, attributionControl: true, scrollWheelZoom: false, tap: true, ...opts });
+    const { satellite, ...lopts } = opts;
+    const map = L.map(el, { zoomControl: true, attributionControl: true, scrollWheelZoom: false, tap: true, ...lopts });
     const c = kmToLatLng(2, 2);
     map.setView([c.lat, c.lng], 14);   // tampilan awal sebelum lapisan ditambahkan
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    const street = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       // eslint-disable-next-line mistrail/no-untranslated -- atribusi lisensi OSM (nama merek)
       maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }).addTo(map);
+    });
+    if (satellite) {
+      // Citra satelit nyata (Esri World Imagery) + label jalan/tempat di atasnya.
+      const imagery = L.layerGroup([
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+          // eslint-disable-next-line mistrail/no-untranslated -- atribusi lisensi citra (nama merek)
+          maxZoom: 18, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics'
+        }),
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18 })
+      ]);
+      let sat = u.ls.get('mt.mapSatellite', true);
+      (sat ? imagery : street).addTo(map);
+      const Toggle = L.Control.extend({
+        options: { position: 'topleft' },
+        onAdd() {
+          const b = L.DomUtil.create('button', 'map-btn');
+          b.type = 'button';
+          const label = () => { b.innerHTML = u.icon('layers') + `<span>${sat ? MT.t('Peta') : MT.t('Satelit')}</span>`; b.setAttribute('aria-label', sat ? MT.t('Tampilkan peta jalan') : MT.t('Tampilkan citra satelit')); };
+          label();
+          L.DomEvent.disableClickPropagation(b);
+          L.DomEvent.on(b, 'click', () => {
+            map.removeLayer(sat ? imagery : street);
+            sat = !sat; u.ls.set('mt.mapSatellite', sat);
+            (sat ? imagery : street).addTo(map);
+            label();
+          });
+          MT.i18n && MT.i18n.onChange(label);
+          return b;
+        }
+      });
+      new Toggle().addTo(map);
+    } else street.addTo(map);
     L.control.scale({ metric: true, imperial: false, position: 'bottomright' }).addTo(map);
     const North = L.Control.extend({
       options: { position: 'topright' },
@@ -42,6 +74,8 @@ window.MT = window.MT || {};
   }
 
   function riverLayer() {
+    // Data asli (RTDB) tanpa isi panduan dari Firestore: jangan gambar sungai contoh yang bukan milik lokasi ini.
+    if (!MT.store.realGeometry()) return L.layerGroup();
     const pts = (MT.store.guide().river || MT.guideDefault.river).map(([x, y]) => { const p = kmToLatLng(x, y); return [p.lat, p.lng]; });
     return L.layerGroup([
       L.polyline(pts, { color: '#FFFFFF', weight: 7, opacity: .8, interactive: false }),
@@ -74,14 +108,60 @@ window.MT = window.MT || {};
   }
 
   /** Peta bahaya untuk Ringkasan. */
-  function hazardMap(el, { onNodeClick }) {
-    if (!hasLeaflet()) { fail(el); return { update() {} }; }
-    const map = baseMap(el);
-    riverLayer().addTo(map);
+  function hazardMap(el, { onNodeClick, onMove }) {
+    if (!hasLeaflet()) { fail(el); return { update() {}, setUser() {}, relocate() {}, invalidate() {}, setEditing() {}, pending: () => new Map(), clearPending() {} }; }
+    const map = baseMap(el, { satellite: true });
+    let river = riverLayer().addTo(map);
     let overlay = null, markers = L.layerGroup().addTo(map), fitted = false;
+    let me = null, meRing = null, meLatLng = null, meAcc = 0;
+    // Mode atur posisi: titik alat bisa diseret; posisi baru ditampung di `moved` sampai disimpan.
+    let editing = false, last = null;
+    const moved = new Map();   // id → {lat, lng}
+
+    // Tombol "Lokasi saya": pusatkan peta ke posisi pengguna.
+    const Locate = L.Control.extend({
+      options: { position: 'topleft' },
+      onAdd() {
+        const b = L.DomUtil.create('button', 'map-btn map-btn-ico');
+        b.type = 'button';
+        b.innerHTML = u.icon('target');
+        const label = () => { b.title = MT.t('Lokasi saya'); b.setAttribute('aria-label', MT.t('Lokasi saya')); };
+        label();
+        MT.i18n && MT.i18n.onChange(label);
+        L.DomEvent.disableClickPropagation(b);
+        L.DomEvent.on(b, 'click', () => { if (meLatLng) map.setView(meLatLng, Math.max(map.getZoom(), 15)); });
+        return b;
+      }
+    });
+    new Locate().addTo(map);
+
+    /** Tampilkan/perbarui titik biru lokasi pengguna beserta lingkar akurasinya. */
+    function setUser(p) {
+      meLatLng = [p.lat, p.lng]; meAcc = Math.round(p.accuracy || 0);
+      if (!me && !fitted) map.setView(meLatLng, 16);   // belum ada alat berkoordinat → pusatkan ke pengguna
+      if (!me) {
+        meRing = L.circle(meLatLng, { radius: p.accuracy || 0, color: '#2563EB', weight: 1, fillColor: '#3B82F6', fillOpacity: .12, interactive: false }).addTo(map);
+        me = L.marker(meLatLng, {
+          icon: L.divIcon({ className: 'me-marker', iconSize: [20, 20], iconAnchor: [10, 10], html: '<span class="me-dot"></span>' }),
+          zIndexOffset: 1000, keyboard: false
+        }).addTo(map).bindTooltip(() => MT.t('Lokasi Anda · akurasi ±{m} m', { m: meAcc }), { direction: 'top', offset: [0, -10] });
+      } else {
+        me.setLatLng(meLatLng);
+        meRing.setLatLng(meLatLng).setRadius(p.accuracy || 0);
+      }
+    }
+    /** Area node berpindah (mode demo): gambar ulang sungai & sesuaikan tampilan pada update berikutnya. */
+    function relocate() {
+      map.removeLayer(river);
+      river = riverLayer().addTo(map);
+      fitted = false;
+    }
 
     function update(nodes, hazard) {
-      const withData = nodes.filter(n => n.latest && n.location);
+      last = { nodes, hazard };
+      // Posisi yang sedang diubah (belum disimpan) dipakai untuk tampilan.
+      nodes = nodes.map(n => moved.has(n.id) ? Object.assign({}, n, { location: Object.assign({}, n.location, moved.get(n.id)) }) : n);
+      const withData = nodes.filter(n => n.latest && n.location && n.latest.indices[hazard] != null);   // longsor 1 sensor: tanpa IDW
       const all = nodes.filter(n => n.location);
       if (overlay) { map.removeLayer(overlay); overlay = null; }
       markers.clearLayers();
@@ -90,11 +170,15 @@ window.MT = window.MT || {};
         const lats = all.map(n => n.location.lat), lngs = all.map(n => n.location.lng);
         const mLat = MARGIN_KM / 110.574, mLng = MARGIN_KM / (111.32 * Math.cos(lats[0] * Math.PI / 180));
         const b = { s: Math.min(...lats) - mLat, n: Math.max(...lats) + mLat, w: Math.min(...lngs) - mLng, e: Math.max(...lngs) + mLng };
-        if (withData.length >= 3) {
+        if (withData.length >= 3 && !editing) {
           const pts = withData.map(n => ({ lat: n.location.lat, lng: n.location.lng, v: n.latest.indices[hazard] }));
           overlay = L.imageOverlay(idwCanvas(pts, b), [[b.s, b.w], [b.n, b.e]], { opacity: 0.62, interactive: false, className: 'idw-layer' }).addTo(map);
         }
-        if (!fitted) { map.fitBounds([[b.s, b.w], [b.n, b.e]], { padding: [10, 10] }); fitted = true; }
+        if (!fitted) {
+          if (all.length === 1) map.setView([all[0].location.lat, all[0].location.lng], 16);
+          else map.fitBounds([[b.s, b.w], [b.n, b.e]], { padding: [10, 10] });
+          fitted = true;
+        }
       }
 
       const now = Date.now();
@@ -102,35 +186,87 @@ window.MT = window.MT || {};
         const lv = n.latest ? n.latest.levels[hazard] : null;
         const v = n.latest ? n.latest.indices[hazard] : null;
         const st = u.nodeStatus(n, now);
+        const pc = u.placementCheck(n);
         const color = lv ? u.LEVELS[lv].strong : '#94A3B8';
         const icon = L.divIcon({
           className: 'node-marker', iconSize: [30, 30], iconAnchor: [15, 15],
-          html: `<div class="node-pin${n.isVirtual ? ' virtual' : ''}${st.key === 'late' ? ' late' : ''}" style="background:${color}">${u.esc(n.id)}</div>`
+          html: `<div class="node-pin${n.isVirtual ? ' virtual' : ''}${st.key === 'late' ? ' late' : ''}${pc.moved ? ' check' : ''}" style="background:${color}">${u.esc(n.id)}</div>`
         });
-        const m = L.marker([n.location.lat, n.location.lng], { icon, keyboard: true, title: `${n.id} ${n.name}`, alt: `${n.id} ${n.name}` });
-        m.bindTooltip(`<b>${u.esc(n.id)} · ${u.esc(n.name)}</b>${n.isVirtual ? ' <span class="tag tag-virtual">virtual</span>' : ''}<br>${u.HAZARD[hazard].label}: ${u.badge(lv, v)}${st.key === 'late' ? `<br><span class="late">${st.label}</span>` : ''}`, { className: 'node-tip', direction: 'top', offset: [0, -14] });
+        if (editing) icon.options.html = icon.options.html.replace('class="node-pin', `class="node-pin draggable${moved.has(n.id) ? ' moved' : ''}`);
+        const m = L.marker([n.location.lat, n.location.lng], { icon, keyboard: true, draggable: editing, autoPan: true, title: `${n.id} ${n.name}`, alt: `${n.id} ${n.name}` });
+        if (editing) {
+          m.on('dragend', () => {
+            const p = m.getLatLng();
+            moved.set(n.id, { lat: +p.lat.toFixed(6), lng: +p.lng.toFixed(6) });
+            m.getElement() && m.getElement().querySelector('.node-pin').classList.add('moved');
+            onMove && onMove(moved.size);
+          });
+          markers.addLayer(m);
+          continue;
+        }
+        m.bindTooltip(`<b>${u.esc(n.id)} · ${u.esc(n.name)}</b>${n.isVirtual ? ' <span class="tag tag-virtual">virtual</span>' : ''}<br>${u.HAZARD[hazard].label}: ${u.badge(lv, v)}${st.key === 'late' ? `<br><span class="late">${st.label}</span>` : ''}${pc.moved ? `<br><span class="late">⚠ ${MT.t('Posisi alat mungkin berubah — perlu dicek')}</span>` : ''}`, { className: 'node-tip', direction: 'top', offset: [0, -14] });
         m.on('click', () => onNodeClick && onNodeClick(n.id));
         m.on('keypress', (e) => { if (e.originalEvent.key === 'Enter') onNodeClick && onNodeClick(n.id); });
         markers.addLayer(m);
       }
       return { interpolated: withData.length >= 3, count: withData.length };
     }
-    return { map, update, invalidate: () => map.invalidateSize() };
+    /** Masuk/keluar mode atur posisi. Keluar tanpa menyimpan membuang perubahan. */
+    function setEditing(on) {
+      editing = !!on;
+      if (!editing) moved.clear();
+      el.closest('.map-wrap') && el.closest('.map-wrap').classList.toggle('editing', editing);
+      if (last) update(last.nodes, last.hazard);
+    }
+    return {
+      map, update, setUser, relocate, setEditing,
+      pending: () => moved, clearPending() { moved.clear(); },
+      invalidate: () => map.invalidateSize()
+    };
   }
 
   /** Peta pemilih koordinat (form node). */
   function pickerMap(el, latlng, onPick) {
     if (!hasLeaflet()) { fail(el); return null; }
     const o = MT.config.origin;
-    const map = baseMap(el);
-    map.setView(latlng ? [latlng.lat, latlng.lng] : [o.lat - 0.018, o.lng + 0.018], 14);
+    const map = baseMap(el, { satellite: true });
+    map.setView(latlng ? [latlng.lat, latlng.lng] : [o.lat - 0.018, o.lng + 0.018], latlng ? 16 : 14);
     riverLayer().addTo(map);
-    let mk = latlng ? L.marker([latlng.lat, latlng.lng]).addTo(map) : null;
-    map.on('click', (e) => {
-      if (mk) mk.setLatLng(e.latlng); else mk = L.marker(e.latlng).addTo(map);
-      onPick({ lat: +e.latlng.lat.toFixed(6), lng: +e.latlng.lng.toFixed(6) });
-    });
+    const pick = (ll) => onPick({ lat: +ll.lat.toFixed(6), lng: +ll.lng.toFixed(6) });
+    const place = (ll) => {
+      if (mk) mk.setLatLng(ll);
+      else { mk = L.marker(ll, { draggable: true, autoPan: true }).addTo(map); mk.on('dragend', () => pick(mk.getLatLng())); }
+    };
+    let mk = null;
+    if (latlng) place([latlng.lat, latlng.lng]);
+    map.on('click', (e) => { place(e.latlng); pick(e.latlng); });
     return map;
+  }
+
+  /**
+   * Pratinjau pemasangan alat: citra satelit, posisi tersimpan (abu-abu) dan posisi GPS baru + lingkar akurasi.
+   * @returns {{ set(p:{lat,lng,accuracy}), destroy() } | null}
+   */
+  function placementMap(el, current) {
+    if (!hasLeaflet()) { fail(el); return null; }
+    const map = baseMap(el, { satellite: true });
+    if (current) {
+      map.setView([current.lat, current.lng], 17);
+      L.circleMarker([current.lat, current.lng], { radius: 7, color: '#fff', weight: 2, fillColor: '#64748B', fillOpacity: 1 })
+        .addTo(map).bindTooltip(() => MT.t('Posisi tersimpan'), { direction: 'top' });
+    }
+    let mk = null, ring = null, first = true;
+    return {
+      set(p) {
+        const ll = [p.lat, p.lng];
+        if (!mk) {
+          ring = L.circle(ll, { radius: p.accuracy || 0, color: '#2563EB', weight: 1, fillColor: '#3B82F6', fillOpacity: .15, interactive: false }).addTo(map);
+          mk = L.marker(ll, { icon: L.divIcon({ className: 'me-marker', iconSize: [20, 20], iconAnchor: [10, 10], html: '<span class="me-dot"></span>' }), keyboard: false }).addTo(map);
+        } else { mk.setLatLng(ll); ring.setLatLng(ll).setRadius(p.accuracy || 0); }
+        if (first) { map.setView(ll, 18); first = false; }
+      },
+      destroy() { map.remove(); }
+    };
   }
 
   /** Peta evakuasi (Panduan warga) — tanpa data teknis. */
@@ -158,5 +294,5 @@ window.MT = window.MT || {};
     return map;
   }
 
-  MT.map = { hazardMap, pickerMap, evacuationMap, hasLeaflet };
+  MT.map = { hazardMap, pickerMap, placementMap, evacuationMap, hasLeaflet };
 })(window.MT);

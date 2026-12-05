@@ -64,5 +64,23 @@
     catch (ex) { showErr(authMessage(ex)); b.disabled = false; }
   });
 
+  const reset = $('#btnReset');
+  if (demo) reset.hidden = true;
+  else reset.addEventListener('click', async () => {
+    err.hidden = true;
+    const email = $('#email').value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) { showErr(() => t('Isi email Anda dulu, lalu tekan lagi.')); $('#email').focus(); return; }
+    reset.disabled = true;
+    try {
+      await MT.auth.resetPassword(email);
+      u.toast(t('Jika email terdaftar, tautan untuk membuat kata sandi telah dikirim ke {email}.', { email }));
+    } catch (ex) {
+      // Jangan bocorkan apakah email terdaftar
+      if (/user-not-found|invalid-email/.test(ex.code || '')) u.toast(t('Jika email terdaftar, tautan untuk membuat kata sandi telah dikirim ke {email}.', { email }));
+      else showErr(authMessage(ex));
+    }
+    reset.disabled = false;
+  });
+
   u.$$('[data-role]').forEach(b => b.addEventListener('click', () => { MT.auth.loginDemo(b.dataset.role); location.replace(next); }));
 })();

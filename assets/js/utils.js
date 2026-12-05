@@ -121,6 +121,117 @@ window.MT = window.MT || {};
     if (m > th.staleAfterMinutes) return { key: 'late', label: t('Terlambat {d}', { d: duration(m) }), late: m };
     return { key: 'ok', label: t('Tepat waktu'), late: 0 };
   }
+  /**
+   * Penjaga posisi dari MPU: bandingkan kemiringan terbaru dengan acuan saat pemasangan.
+   * moved = true bila bergeser ≥ placement.moveDeg, atau firmware/gateway menandai `latest.tilt.moved`.
+   */
+  function placementCheck(node) {
+    const l = node && node.latest, base = node && node.calibration && node.calibration.tiltBaseline;
+    if (!l || !l.tilt || !base || base.pitchDeg == null) return { known: false, moved: false, devDeg: null };
+    const dev = Math.max(Math.abs(l.tilt.pitchDeg - base.pitchDeg), Math.abs(l.tilt.rollDeg - base.rollDeg));
+    const lim = (MT.config.placement && MT.config.placement.moveDeg) || 10;
+    return { known: true, moved: l.tilt.moved === true || dev >= lim, devDeg: dev };
+  }
+  // ---------- Longsor 1 sensor ----------
+  /** Kategori tanah (Kering/Lembap/Basah/Jenuh) dari bacaan, diterjemahkan; null bila tak ada data. */
+  function soilCategory(r) {
+    if (!r || !r.soil) return null;
+    const c = r.soil.category || (MT.idx && r.soil.pct != null ? MT.idx.soilCategory(r.soil.pct, MT.config.landslide) : null);
+    return c ? t(c) : null;
+  }
+  /** Alasan status longsor dalam bahasa aktif. */
+  function lsReasons(r) { return r && r.landslide ? r.landslide.reasons.map(x => t(x.id, x.values)).join(' · ') : ''; }
+  // ---------- Indeks gabungan (semua bahaya) ----------
+  /**
+   * Indeks gabungan satu bacaan = bahaya TERBURUK (bukan rata-rata, agar satu bahaya Awas tidak tertutup bahaya lain).
+   * Skor tiap bahaya = max(indeks, batas bawah pita levelnya); longsor tanpa angka memakai batas bawah pita levelnya
+   * (Normal 0 · Waspada/Siaga/Awas = ambang aplikasi). Level gabungan = level tertinggi.
+   * @returns {{ v:number, level:string, top:string, active:string[], scores:object }|null}
+   */
+  function overall(r) {
+    if (!r || !r.levels) return null;
+    const L = thresholds().levels, floor = { normal: 0, waspada: L.waspada, siaga: L.siaga, awas: L.awas };
+    let best = null;
+    const scores = {}, active = [];
+    for (const h of HAZARDS) {
+      const lv = r.levels[h.key];
+      if (!lv) continue;
+      const idx = r.indices ? r.indices[h.key] : null;
+      const v = Math.max(isNil(idx) ? 0 : idx, floor[lv]);
+      scores[h.key] = { v, lv, numeric: !isNil(idx) };
+      if (levelRank(lv) >= 1) active.push(h.key);
+      if (!best || levelRank(lv) > levelRank(best.level) || (lv === best.level && v > best.v)) best = { v, level: lv, top: h.key };
+    }
+    if (!best) return null;
+    active.sort((a, b) => levelRank(scores[b].lv) - levelRank(scores[a].lv) || scores[b].v - scores[a].v);
+    return { v: Math.round(best.v), level: best.level, top: best.top, active, scores };
+  }
+  /** Kartu indeks gabungan (Ringkasan & Detail node). `where` = HTML tambahan di kaki kartu. */
+  function overallCard(r, where = '') {
+    const o = overall(r);
+    if (!o) return `<article class="card hz-card overall-card"><div class="hz-top"><div class="hz-name"><span class="ico-box">${icon('shield')}</span>${t('Indeks gabungan')}</div>${badge(null)}</div><div class="hz-foot">${t('Belum ada data node.')}</div></article>`;
+    const Lv = LEVELS[o.level];
+    const chips = HAZARDS.filter(h => o.scores[h.key]).map(h => {
+      const s = o.scores[h.key];
+      return `<span class="ov-chip" title="${esc(h.label)}">${icon(h.icon)}<span>${esc(h.short)}</span>${badge(s.lv, s.numeric ? s.v : null)}</span>`;
+    }).join('');
+    const msg = o.active.length > 1
+      ? t('{n} bahaya sekaligus di atas Normal: {list}', { n: o.active.length, list: o.active.map(k => HAZARD[k].short).join(', ') })
+      : o.active.length ? t('Bahaya utama: {h}', { h: HAZARD[o.top].label }) : t('Semua bahaya Normal');
+    return `<article class="card hz-card overall-card" style="--hz:${Lv.strong};--hz-bg:${Lv.bg};--hz-fg:${Lv.fg}">
+        <div class="hz-top"><div class="hz-name"><span class="ico-box">${icon('shield')}</span>${t('Indeks gabungan')}</div>${badge(o.level, null)}</div>
+        <div class="ov-main">
+          <div class="ov-num">
+            <div class="hz-val"><span class="big">${o.v}</span><span class="of">/ 100</span></div>
+            <div class="bar" role="img" aria-label="${esc(t('Indeks gabungan {v} dari 100, {level}', { v: o.v, level: Lv.label }))}"><span style="width:${Math.max(2, o.v)}%;--c:${Lv.strong}"></span><i class="bar-ticks"></i></div>
+          </div>
+          <div class="ov-chips">${chips}</div>
+        </div>
+        <div class="hz-foot"><b>${esc(msg)}</b>${where ? ' · ' + where : ''}<br><span class="faint">${t('Diambil dari bahaya terburuk, bukan rata-rata. Longsor memakai batas bawah pita levelnya.')}</span></div>
+      </article>`;
+  }
+
+  // ---------- Kesiapsiagaan harian ----------
+  /** Warna kesiapsiagaan memakai palet level: rendah → Normal, sedang → Waspada, tinggi → Siaga. */
+  const READY_LV = { rendah: 'normal', sedang: 'waspada', tinggi: 'siaga' };
+  const READY_LABEL = { get rendah() { return t('Rendah'); }, get sedang() { return t('Sedang'); }, get tinggi() { return t('Tinggi'); } };
+  function readyLevel(lv) { return lv ? { key: lv, label: READY_LABEL[lv], lv: READY_LV[lv], L: LEVELS[READY_LV[lv]] } : null; }
+  function readyBadge(lv, cls = '') {
+    const R = readyLevel(lv);
+    return R ? `<span class="badge lv-${R.lv} ${cls}">${R.label}</span>` : `<span class="badge lv-none ${cls}">${t('Data belum cukup')}</span>`;
+  }
+  /** Alasan kesiapsiagaan dalam bahasa aktif (array teks). */
+  function readyReasons(rd) { return rd ? rd.reasons.map(x => t(x.id, x.values)) : []; }
+  /** Isi kartu kesiapsiagaan (alasan, angka ringkas, strip per hari). Dipakai Ringkasan & Detail node. */
+  function readyBody(rd) {
+    if (!rd) return '';
+    const LS = MT.config.landslide, R = MT.config.readiness, N = rd.days.length;
+    const why = readyReasons(rd).map(x => `<li>${esc(x)}</li>`).join('');
+    const stat = (v, unit, k) => `<div class="stat"><span class="v">${v}${unit ? `<small>${unit}</small>` : ''}</span><span class="k">${k}</span></div>`;
+    const maxRain = Math.max(R.apiSedang, ...rd.days.map(d => d.rain || 0));
+    const days = rd.days.slice().reverse().map(d => {
+      const wet = d.soilN >= R.minSamplesPerDay && d.soilMin >= LS.soilWet;
+      const h = d.rain == null ? 0 : Math.max(4, Math.round(d.rain / maxRain * 100));
+      return `<div class="ready-day${wet ? ' wet' : ''}${d.n ? '' : ' empty'}" title="${esc(t('24 jam s.d. {time}', { time: dateShort(d.end) + ' ' + time(d.end) }))}">
+          <span class="faint">${d.k === 0 ? t('24 jam terakhir') : esc(dateShort(d.end - 12 * 3600000))}</span>
+          <span class="rb" aria-hidden="true">${d.rain == null ? '' : `<i style="height:${h}%"></i>`}</span>
+          <b>${d.rain == null ? DASH : num(d.rain, 0, 'mm')}</b>
+          <span>${t('tanah min {v}', { v: d.soilN ? num(d.soilMin, 0, '%') : DASH })}</span>
+        </div>`;
+    }).join('');
+    return `<ul class="ready-reasons">${why}</ul>
+      <div class="stat-row">
+        ${stat(num(rd.api, 0), 'mm', t('Hujan anteseden {n} hari (bobot hujan lama makin kecil)', { n: N }))}
+        ${stat(num(rd.sum, 0), 'mm', t('Total hujan {n} hari', { n: N }))}
+        ${stat(rd.wetDays, t('hari'), t('Tanah tidak sempat kering'))}
+        ${stat(rd.dryDays == null ? DASH : rd.dryDays, t('hari'), t('Hari tanpa hujan'))}
+        ${rd.creep != null ? stat(num(rd.creep, 1), '°', t('Geser bertambah dalam {n} hari', { n: N })) : ''}
+      </div>
+      <div class="ready-days" style="grid-template-columns:repeat(${N},minmax(0,1fr))" role="img" aria-label="${esc(t('Hujan dan kelembapan tanah terendah per 24 jam, {n} hari terakhir', { n: N }))}">${days}</div>
+      <p class="xs muted ready-note">${t('Bukan ramalan. Status ini membaca pola {n} hari terakhir dan terpisah dari status real-time. Riwayat lebih dari 3 hari dibaca dari sampel tiap {h} jam. Data tersedia {d} dari {n} hari.', { n: N, h: R.sampleEveryH, d: rd.dataDays })}</p>`;
+  }
+  /** Laju kenaikan kelembapan 30 mnt, bertanda (+/−). */
+  function soilRate(r) { return r && r.soilRate != null ? signed(r.soilRate, 1, t('%/30 mnt')) : DASH; }
   function gatewayStatus(gw, now = Date.now()) {
     if (!gw || gw.lastSeenAt == null) return { online: false, label: t('Gateway offline') };
     const m = minutesAgo(gw.lastSeenAt, now);
@@ -194,6 +305,6 @@ window.MT = window.MT || {};
     HAZARDS, HAZARD, LEVELS, LEVEL_ORDER, IDW_STEPS, NODE_TYPE, DASH,
     levelOf, levelRank, idwColor, levelRanges, thresholds,
     num, signed, isNil, time, date, dateShort, dateTime, dayTime, iso, toInput, fromInput, minutesAgo, ago, duration, wib,
-    nodeStatus, gatewayStatus, esc, badge, virtualTag, alertNote, icon, $, $$, param, ls, toast, loadScript, hourly
+    nodeStatus, gatewayStatus, placementCheck, soilCategory, lsReasons, soilRate, overall, overallCard, readyLevel, readyBadge, readyReasons, readyBody, esc, badge, virtualTag, alertNote, icon, $, $$, param, ls, toast, loadScript, hourly
   };
 })(window.MT);

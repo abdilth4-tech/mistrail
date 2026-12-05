@@ -45,7 +45,7 @@
           <section class="card" aria-labelledby="ixT">
             <div class="card-head"><h2 data-i18n id="ixT">Empat indeks bahaya</h2></div>
             <div class="card-body prose">
-              <h3 data-i18n>Longsor</h3><p data-i18n>Dari curah hujan, kelembapan tanah di tiga kedalaman (20, 50, 100 cm), dan perubahan kemiringan lereng dari IMU. Tanah yang jenuh sampai lapisan dalam ditambah lereng yang mulai bergeser menaikkan indeks.</p>
+              <h3 data-i18n>Longsor</h3><p data-i18n>Dari satu sensor kelembapan tanah beserta laju kenaikannya dalam 30 menit, curah hujan 1 jam dan 24 jam, serta pergeseran lereng. Tanah jenuh yang diguyur hujan lebat, atau kelembapan yang naik cepat saat hujan, menaikkan status.</p>
               <h3 data-i18n>Banjir bandang</h3><p data-i18n>Pada pos duga sungai: tinggi dan laju kenaikan muka air (ultrasonik) ditambah hujan. Pada node lereng: dari curah hujan saja. Pos hulu memberi waktu tenggang sebelum air sampai ke desa.</p>
               <h3 data-i18n>Cuaca ekstrem</h3><p data-i18n>Dari hembusan angin, petir (jumlah sambaran dan jarak badai), serta penurunan tekanan udara yang biasanya mendahului badai.</p>
               <h3 data-i18n>Kebakaran hutan</h3><p data-i18n>Dari kadar asap MQ-2, sensor api inframerah, suhu, dan kekeringan udara. Api yang terdeteksi langsung memicu sirene.</p>
@@ -72,7 +72,7 @@
               <thead><tr><th data-i18n>Sensor</th><th data-i18n>Data</th><th data-i18n>Indeks</th></tr></thead>
               <tbody>
                 <tr><td data-i18n>Tipping-bucket</td><td data-i18n>Curah hujan (mm)</td><td data-i18n>Longsor, banjir</td></tr>
-                <tr><td data-i18n>3× kapasitif</td><td data-i18n>Kelembapan tanah 20/50/100 cm</td><td data-i18n>Longsor</td></tr>
+                <tr><td data-i18n>1× kapasitif</td><td data-i18n>Kelembapan tanah</td><td data-i18n>Longsor</td></tr>
                 <tr><td data-i18n>MPU6050</td><td data-i18n>Kemiringan lereng</td><td data-i18n>Longsor</td></tr>
                 <tr><td data-i18n>Anemometer &amp; wind vane</td><td data-i18n>Kecepatan &amp; arah angin</td><td data-i18n>Cuaca</td></tr>
                 <tr><td data-i18n>BME280</td><td data-i18n>Suhu, kelembapan, tekanan</td><td data-i18n>Cuaca</td></tr>
@@ -113,6 +113,7 @@
   <script src="assets/js/utils.js"></script>
   <script src="assets/js/simulator.js"></script>
   <script src="assets/js/guide-content.js"></script>
+  <script src="assets/js/indices.js"></script>
   <script src="assets/js/store.js"></script>
   <script src="assets/js/layout.js"></script>
   <script>MT.app.boot();</script>

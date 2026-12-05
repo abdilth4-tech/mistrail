@@ -11,7 +11,7 @@
   const tm = MT.tm;
   const GROUPS = [
     { key: 'rain', lbl: tm('Hujan'), cols: [['rain10', tm('Hujan 10 mnt'), 'mm', 1, r => r.rain.mm10m], ['rain1h', tm('Hujan 1 jam'), 'mm', 1, r => r.rain.mm1h], ['rain24h', tm('Hujan 24 jam'), 'mm', 1, r => r.rain.mm24h]] },
-    { key: 'soil', lbl: tm('Tanah'), cols: [['s20', tm('Tanah 20 cm'), '%', 1, r => r.soil.d20], ['s50', tm('Tanah 50 cm'), '%', 1, r => r.soil.d50], ['s100', tm('Tanah 100 cm'), '%', 1, r => r.soil.d100]] },
+    { key: 'soil', lbl: tm('Tanah'), cols: [['soil', tm('Kelembapan Tanah'), '%', 1, r => r.soil.pct], ['soilRate', tm('Laju kelembapan 30 mnt'), '%', 1, r => r.soilRate]] },
     { key: 'tilt', lbl: tm('Kemiringan'), cols: [['pitch', tm('Pitch'), '°', 2, r => r.tilt.pitchDeg], ['roll', tm('Roll'), '°', 2, r => r.tilt.rollDeg], ['dtilt', tm('Δ kemiringan'), '°', 2, r => r.tilt.deltaDeg]] },
     { key: 'wind', lbl: tm('Angin'), cols: [['wavg', tm('Angin rata-rata'), 'm/s', 1, r => r.wind.avgMs], ['wgust', tm('Hembusan'), 'm/s', 1, r => r.wind.gustMs], ['wdir', tm('Arah'), '°', 0, r => r.wind.dirDeg], ['wlbl', tm('Arah (label)'), '', null, r => r.wind.dirLabel]] },
     { key: 'air', lbl: tm('Udara'), cols: [['temp', tm('Suhu'), '°C', 1, r => r.air.tempC], ['rh', tm('Kelembapan'), '%', 0, r => r.air.rhPct], ['press', tm('Tekanan'), 'hPa', 1, r => r.air.pressureHpa], ['ptr', tm('Tren tekanan 3 j'), 'hPa', 1, r => r.air.pressureTrend3h]] },

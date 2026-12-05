@@ -142,7 +142,7 @@
       }
 
       const list = [];
-      let acc20 = 2, acc50 = 4, acc100 = 6;
+      let acc20 = 2, acc50 = 4;
       let prevLv = { landslide: null, flood: null, weather: null, fire: null };
       let prevWater = null;
       const pressHist = [];
@@ -163,10 +163,7 @@
         // Tanah (respons bertingkat terhadap hujan).
         acc20 = acc20 * Math.exp(-1 / 72) + mm;
         acc50 = acc50 * Math.exp(-1 / 200) + acc20 * 0.010;
-        acc100 = acc100 * Math.exp(-1 / 400) + acc50 * 0.005;
-        const d20 = rnd(clamp(30 + 62 * (1 - Math.exp(-acc20 / 30)) + nz(h, 1, 0.6), 0, 100), 1);
         const d50 = rnd(clamp(34 + 56 * (1 - Math.exp(-acc50 / 9)) + nz(h, 2, 0.4), 0, 100), 1);
-        const d100 = rnd(clamp(38 + 50 * (1 - Math.exp(-acc100 / 5)) + nz(h, 3, 0.3), 0, 100), 1);
 
         // Indeks longsor
         const ls = id === 'N01'
@@ -239,7 +236,7 @@
           const rec = {
             nodeId: id, ts, receivedAt: ts + 2000 + Math.round(u[1] * 6000), seq,
             rain: { mm10m: mm, mm1h, mm24h },
-            soil: { d20, d50, d100 },
+            soil: { pct: d50, raw: null, category: null },   // 1 sensor kelembapan tanah
             tilt: { pitchDeg: rnd(pitch0 + deltaDeg * 0.8, 2), rollDeg: rnd(roll0 + deltaDeg * 0.6, 2), deltaDeg },
             wind: { avgMs: windAvg, gustMs: gust, dirDeg, dirLabel: DIRS[Math.round(dirDeg / 45) % 8] },
             air: { tempC, rhPct, pressureHpa, pressureTrend3h },
@@ -281,7 +278,7 @@
         isVirtual,
         installedAt: start - (isVirtual ? 3 : 21) * 24 * H,
         calibration: {
-          soil: { d20: { dryRaw: 3120, wetRaw: 1380 }, d50: { dryRaw: 3085, wetRaw: 1402 }, d100: { dryRaw: 3150, wetRaw: 1366 } },
+          soil: { t1: { dryRaw: 3085, wetRaw: 1402 } },
           tiltBaseline: { pitchDeg: pitch0, rollDeg: roll0 },
           waterZeroCm: type === 'river_gauge' ? 420 : null
         },
@@ -337,7 +334,7 @@
 
   function noteFields(m) { return m ? { note: m.text, noteMsg: { id: m.id, values: m.values } } : { note: null }; }
   function noteFor(hz, rd, type) {
-    if (hz === 'landslide') return msg(tm('Tanah 50 cm {soil}% · kemiringan berubah {tilt}°'), { soil: f1(rd.soil.d50), tilt: f1(rd.tilt.deltaDeg) });
+    if (hz === 'landslide') return msg(tm('Kelembapan tanah {soil}% · kemiringan berubah {tilt}°'), { soil: f1(rd.soil.pct), tilt: f1(rd.tilt.deltaDeg) });
     if (hz === 'flood') return type === 'river_gauge' && rd.water
       ? msg(tm('Muka air {level} cm, naik {rise} cm/10 menit'), { level: rd.water.levelCm, rise: rd.water.rise10mCm })
       : msg(tm('Hujan 1 jam {mm} mm'), { mm: f1(rd.rain.mm1h) });

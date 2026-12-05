@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "mistrail-id",
     "public": ".",
     "ignore": [
       "firebase.json",
@@ -7,6 +8,7 @@
       "firestore.rules",
       "firestore.indexes.json",
       "scripts/**",
+      "tests/**",
       "**/node_modules/**",
       "*.md",
       "**/.*",
