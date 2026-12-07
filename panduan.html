@@ -28,6 +28,8 @@
       </div>
       <div class="status-list" id="stList"></div>
     </section>
+    <div id="recoBox" style="margin-top:20px"></div>
+    <div class="card push-card" id="pushBox" style="margin-top:16px"></div>
 
     <section style="margin-top:28px" aria-labelledby="lvTitle">
       <div class="section-title" style="flex-wrap:wrap">
@@ -46,9 +48,69 @@
       </div>
     </section>
 
-    <section class="card" style="margin-top:28px" aria-labelledby="evTitle">
-      <div class="card-head"><div class="card-title-ico"><span class="ico-box" style="background:#DCFCE7;color:#166534"><svg class="ico"><use href="#i-route"/></svg></span><div><h2 data-i18n id="evTitle">Jalur evakuasi &amp; titik kumpul</h2><div data-i18n class="sub">Ikuti garis hijau putus-putus menuju titik kumpul terdekat</div></div></div></div>
+    <section class="card" style="margin-top:28px" aria-labelledby="sbTitle">
+      <div class="card-head"><div class="card-title-ico"><span class="ico-box" style="background:#FEE2E2;color:#B91C1C"><svg class="ico"><use href="#i-alert"/></svg></span><div><h2 data-i18n id="sbTitle">Kapan sirine alat berbunyi?</h2><div data-i18n class="sub">Sirine di alat MISTRAIL berbunyi sendiri, tanpa perlu internet</div></div></div></div>
       <div class="card-body">
+        <ul class="guide-list">
+          <li data-i18n-html><b>Kebakaran:</b> api terlihat terus selama 30 detik.</li>
+          <li data-i18n-html><b>Longsor AWAS:</b> lereng miring 5 derajat atau lebih selama 30 detik, atau terus bertambah miring dengan cepat.</li>
+          <li data-i18n-html><b>Gas berbahaya</b> terdeteksi oleh sensor gas.</li>
+        </ul>
+        <div class="notice notice-danger" style="margin-top:14px"><svg class="ico"><use href="#i-siren"/></svg>
+          <span data-i18n-html><b>Yang harus dilakukan:</b> periksa keadaan sekitar dan utamakan keselamatan. Bila perlu, segera evakuasi ke titik kumpul dan ikuti arahan petugas. Sirine yang berhenti belum tentu berarti aman.</span></div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:28px" aria-labelledby="dvTitle">
+      <div class="card-head"><div class="card-title-ico"><span class="ico-box"><svg class="ico"><use href="#i-cpu"/></svg></span><div><h2 data-i18n id="dvTitle">Membaca layar alat MISTRAIL</h2><div data-i18n class="sub">Untuk warga yang tinggal dekat alat</div></div></div></div>
+      <div class="card-body">
+        <p data-i18n>Layar alat berganti halaman sendiri setiap 4 detik. Tekan angka 1–9 di tombol alat untuk langsung melihat halaman tertentu: 1 Status, 2 Banjir, 3 Hujan, 4 Angin, 5 Suhu, 6 Tanah, 7 Lereng, 8 Kebakaran, 9 LoRa.</p>
+        <h3 data-i18n class="guide-h3">Halaman 1 — status longsor</h3>
+        <p data-i18n class="muted small">Baris bawah layar menunjukkan penyebab atau anjuran, misalnya "STATUS: AMAN — Kondisi normal".</p>
+        <div class="table-wrap" style="border:1px solid var(--border);border-radius:10px">
+          <table class="data">
+            <thead><tr><th data-i18n>Status di layar</th><th data-i18n>Artinya</th><th data-i18n>Yang harus dilakukan</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge lv-normal" data-i18n>AMAN</span></td><td data-i18n>Kondisi normal.</td><td data-i18n>Tidak perlu tindakan.</td></tr>
+              <tr><td><span class="badge lv-waspada" data-i18n>WASPADA</span></td><td data-i18n>Tanah basah atau hujan lebat.</td><td data-i18n>Pantau terus kondisi lereng.</td></tr>
+              <tr><td><span class="badge lv-siaga" data-i18n>SIAGA</span></td><td data-i18n>Lereng mulai bergeser, atau tanah basah dan hujan lebat.</td><td data-i18n>Siapkan evakuasi, beri tahu tetangga.</td></tr>
+              <tr><td><span class="badge lv-awas" data-i18n>AWAS</span></td><td data-i18n>Lereng bergerak. Sirine berbunyi.</td><td data-i18n-html><b>Segera evakuasi.</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 data-i18n class="guide-h3">Halaman lain</h3>
+        <div class="table-wrap" style="border:1px solid var(--border);border-radius:10px">
+          <table class="data">
+            <thead><tr><th data-i18n>Tekan</th><th data-i18n>Yang ditampilkan</th></tr></thead>
+            <tbody>
+              <tr><td><b>2</b></td><td data-i18n>Banjir: Normal / Waspada / Siaga / BANJIR, dan tinggi air</td></tr>
+              <tr><td><b>6</b></td><td data-i18n>Tanah: Kering atau BASAH</td></tr>
+              <tr><td><b>7</b></td><td data-i18n>Lereng: Stabil / Bergeser / BERGERAK, dan getaran</td></tr>
+              <tr><td><b>8</b></td><td data-i18n>Kebakaran: Aman / "Api? cek" (sedang dipastikan) / KEBAKARAN!</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n class="xs muted" style="margin-top:10px">Pengaturan alat hanya dilakukan oleh petugas. Jangan menekan tombol C di alat.</p>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:28px" aria-labelledby="evTitle">
+      <div class="card-head"><div class="card-title-ico"><span class="ico-box" style="background:#DCFCE7;color:#166534"><svg class="ico"><use href="#i-route"/></svg></span><div><h2 data-i18n id="evTitle">Jalur evakuasi &amp; titik kumpul</h2><div data-i18n class="sub">Ikuti garis hijau putus-putus menuju titik kumpul terdekat</div></div></div><div id="apAdminBtn"></div></div>
+      <div class="card-body">
+        <div class="ap-edit" id="apEdit" hidden>
+          <div class="notice notice-info" style="margin-bottom:12px"><svg class="ico"><use href="#i-pin"/></svg><span data-i18n>Mode admin: klik peta atau tekan "Gunakan lokasi saya" untuk menaruh titik kumpul baru (penanda biru). Seret titik hijau untuk memindahkannya.</span></div>
+          <form class="ap-form" id="apForm" autocomplete="off">
+            <div class="field"><label data-i18n for="apName">Nama titik kumpul</label><input class="input" id="apName" maxlength="80" required></div>
+            <div class="field"><label data-i18n for="apNote">Keterangan (mis. kapasitas, bangunan)</label><input class="input" id="apNote" maxlength="120"></div>
+            <div class="ap-coord xs muted" id="apCoord"></div>
+            <div class="notice notice-danger" id="apErr" role="alert" hidden></div>
+            <div class="ap-btns">
+              <button class="btn btn-sm" type="button" id="apGps"><svg class="ico"><use href="#i-target"/></svg><span data-i18n>Gunakan lokasi saya</span></button>
+              <button class="btn btn-sm" type="button" id="apCancel"><span data-i18n>Batal</span></button>
+              <button class="btn btn-primary btn-sm" type="submit" id="apSave"><svg class="ico"><use href="#i-check"/></svg><span data-i18n>Simpan titik kumpul</span></button>
+            </div>
+          </form>
+        </div>
         <div class="map-wrap"><div data-i18n-attr="aria-label" class="map" id="evMap" role="region" aria-label="Peta jalur evakuasi dan titik kumpul" style="height:380px"></div></div>
         <div class="legend">
           <span class="sw"><i style="background:#16A34A;border-radius:50%"></i><span data-i18n>Titik kumpul</span></span>
@@ -57,6 +119,40 @@
           <span class="sw"><i style="background:rgba(220,38,38,.12);border:1.5px dashed #DC2626"></i><span data-i18n>Lereng rawan longsor</span></span>
         </div>
         <div class="grid g-2" id="apList" style="margin-top:16px;gap:12px"></div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:28px" aria-labelledby="ntTitle" id="notifikasi">
+      <div class="card-head"><div class="card-title-ico"><span class="ico-box" style="background:var(--brand-50);color:var(--brand)"><svg class="ico"><use href="#i-bell"/></svg></span><div><h2 data-i18n id="ntTitle">Cara mengaktifkan notifikasi di HP</h2><div data-i18n class="sub">Dapat pemberitahuan saat status bahaya naik</div></div></div></div>
+      <div class="card-body">
+        <div class="grid g-2" style="gap:16px">
+          <div>
+            <h3 data-i18n class="guide-h3" style="margin-top:0">HP Android (Chrome)</h3>
+            <ol class="guide-list">
+              <li data-i18n>Buka halaman ini langsung di aplikasi Chrome, bukan dari dalam WhatsApp atau Instagram.</li>
+              <li data-i18n-html>Tekan <b>Aktifkan</b> pada kotak "Notifikasi di HP" di bagian atas halaman ini.</li>
+              <li data-i18n-html>Pilih <b>Izinkan</b> saat browser bertanya.</li>
+              <li data-i18n-html>Tekan <b>Kirim uji</b>. Bila muncul "Uji notifikasi MISTRAIL", notifikasi sudah berfungsi.</li>
+              <li data-i18n-html><b>Biarkan halaman tetap terbuka</b> (boleh di latar belakang). Notifikasi hanya masuk selama halaman MISTRAIL terbuka.</li>
+            </ol>
+          </div>
+          <div>
+            <h3 data-i18n class="guide-h3" style="margin-top:0">iPhone</h3>
+            <ol class="guide-list">
+              <li data-i18n-html>Buka halaman ini di Safari, tekan <b>Bagikan</b>, lalu <b>Tambahkan ke Layar Utama</b>.</li>
+              <li data-i18n>Buka MISTRAIL dari ikon di layar utama.</li>
+              <li data-i18n-html>Tekan <b>Aktifkan</b> lalu <b>Izinkan</b>, kemudian <b>Kirim uji</b>.</li>
+            </ol>
+            <h3 data-i18n class="guide-h3">Notifikasi tidak muncul?</h3>
+            <ul class="guide-list">
+              <li data-i18n-html>Di HP: <b>Setelan → Aplikasi → Chrome → Notifikasi</b> harus aktif, dan mode "Jangan Ganggu" mati.</li>
+              <li data-i18n-html>Di Chrome: ketuk ikon gembok di samping alamat web → <b>Izin → Notifikasi → Izinkan</b>.</li>
+              <li data-i18n>Muat ulang halaman, matikan lalu aktifkan lagi notifikasinya.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="notice notice-warn" style="margin-top:14px"><svg class="ico"><use href="#i-alert"/></svg>
+          <span data-i18n>Notifikasi di HP adalah tambahan. Peringatan utama tetap sirine alat dan arahan petugas — jangan menunggu notifikasi untuk menyelamatkan diri.</span></div>
       </div>
     </section>
 
@@ -76,8 +172,10 @@
   <script src="assets/js/simulator.js"></script>
   <script src="assets/js/guide-content.js"></script>
   <script src="assets/js/indices.js"></script>
+  <script src="assets/js/recommend.js"></script>
   <script src="assets/js/store.js"></script>
   <script src="assets/js/layout.js"></script>
+  <script src="assets/js/notify.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script src="assets/js/map.js"></script>
   <script src="assets/js/pages/panduan.js"></script>

@@ -54,6 +54,31 @@
             </section>
           </div>
         </div>
+
+        <section class="card" id="aiCard" aria-labelledby="aiT" style="margin-top:20px" hidden>
+          <div class="card-head">
+            <div class="card-title-ico"><span class="ico-box"><svg class="ico"><use href="#i-sparkle"/></svg></span>
+              <div><h2 data-i18n id="aiT">Key AI (Gemini)</h2><div data-i18n class="sub">Khusus admin · dipakai sistem untuk menyusun rekomendasi tindakan</div></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="notice notice-info" style="margin-bottom:14px"><svg class="ico"><use href="#i-lock"/></svg>
+              <span data-i18n-html>Key dipakai sistem dari browser <b>pengguna yang login</b> untuk menyusun rekomendasi saat status bahaya berubah, jadi rekomendasi tidak menunggu admin online. Warga tanpa login hanya melihat hasilnya. Setelah disimpan, key tidak ditampilkan lagi di halaman ini.</span></div>
+            <dl class="kv" id="aiStatus"></dl>
+            <form id="aiForm" autocomplete="off" style="margin-top:16px">
+              <div class="field">
+                <label data-i18n for="aiKeys">Ganti semua key (satu key per baris)</label>
+                <textarea class="input" id="aiKeys" rows="5" spellcheck="false" autocomplete="off" style="font-family:Consolas,monospace;font-size:.85rem;-webkit-text-security:disc"></textarea>
+                <p data-i18n class="xs muted" style="margin-top:6px">Key dipakai berurutan. Bila satu key habis kuotanya, sistem otomatis pindah ke key berikutnya.</p>
+              </div>
+              <div class="notice notice-danger" id="aiErr" role="alert" hidden style="margin-top:10px"></div>
+              <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap">
+                <button class="btn btn-danger" type="button" id="aiClear"><span data-i18n>Hapus semua key</span></button>
+                <button class="btn btn-primary" type="submit"><svg class="ico"><use href="#i-check"/></svg><span data-i18n>Simpan key</span></button>
+              </div>
+            </form>
+          </div>
+        </section>
       </main>
     </div>
   </div>
@@ -66,8 +91,10 @@
   <script src="assets/js/simulator.js"></script>
   <script src="assets/js/guide-content.js"></script>
   <script src="assets/js/indices.js"></script>
+  <script src="assets/js/recommend.js"></script>
   <script src="assets/js/store.js"></script>
   <script src="assets/js/layout.js"></script>
+  <script src="assets/js/notify.js"></script>
   <script src="assets/js/pages/pengaturan.js"></script>
 </body>
 </html>

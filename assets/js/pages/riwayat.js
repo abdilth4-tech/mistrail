@@ -25,11 +25,17 @@
     cols: g.cols.map(([key, lbl, unit, d, get]) => ({ key, unit, d, get, group: g.key, get label() { return typeof lbl === 'function' ? lbl() : t(lbl); } }))
   }));
 
-  const allNodes = S.nodes();
+  let allNodes = S.nodes();
+  const nodeIds = () => allNodes.map(n => n.id);
+  /** Pilihan node yang tersimpan bisa berisi alat yang sudah dihapus/diganti (mis. NODE177): buang yang tidak ada lagi. */
+  function validNodes(list) {
+    const ok = (list || []).filter(id => nodeIds().includes(id));
+    return ok.length ? ok : nodeIds();
+  }
   const pre = u.param('node');
   const saved = u.ls.get('mt.hist', null);
   let st = {
-    nodes: pre ? [pre.toUpperCase()] : (saved && saved.nodes) || allNodes.map(n => n.id),
+    nodes: validNodes(pre ? [pre.toUpperCase()] : saved && saved.nodes),
     groups: (saved && saved.groups) || ['rain', 'soil', 'idx'],
     hours: 24, from: null, to: null, stat: (saved && saved.stat) || 'rain10', page: 0
   };
@@ -82,6 +88,7 @@
   async function query() {
     st.page = 0;
     if (st.from > st.to) { rows = []; render(); u.toast(t('Waktu "Dari" harus sebelum "Sampai".'), 'error'); return; }
+    if (!st.nodes.length) { rows = []; render(); return; }
     rows = (await S.getReadingsMulti(st.nodes, st.from, st.to)).sort((a, b) => b.ts - a.ts || a.nodeId.localeCompare(b.nodeId));
     render();
   }
@@ -137,7 +144,10 @@
     const tbl = $('#tbl');
     tbl.tHead.innerHTML = '<tr>' + cols.map((c, i) => `<th scope="col" class="${i === 0 ? 'sticky-col' : ''}${c.d != null ? ' r' : ''}">${u.esc(head(c))}</th>`).join('') + '</tr>';
     tbl.tBodies[0].innerHTML = slice.map(r => '<tr>' + cols.map((c, i) => `<td class="${i === 0 ? 'sticky-col nowrap tnum' : 'nowrap'}${c.d != null ? ' r tnum' : ''}">${cellHtml(c, r)}</td>`).join('') + '</tr>').join('')
-      || `<tr><td colspan="${cols.length}"><div class="empty">${u.icon('filter')}<b>${t('Tidak ada data')}</b><span class="small">${t('Ubah node atau rentang waktu pada filter.')}</span></div></td></tr>`;
+      || `<tr><td colspan="${cols.length}"><div class="empty">${u.icon('filter')}<b>${t('Tidak ada data')}</b><span class="small">${
+        !allNodes.length ? t('Belum ada alat yang ditambahkan. Admin perlu menambahkan alat di halaman Perangkat.')
+          : !st.nodes.length ? t('Pilih minimal satu node pada filter.')
+            : t('Ubah node atau rentang waktu pada filter.')}</span></div></td></tr>`;
     const a = rows.length ? st.page * PAGE + 1 : 0, b = Math.min(rows.length, (st.page + 1) * PAGE);
     $('#pager').innerHTML = `<span class="muted">${t('Menampilkan <b>{a}–{b}</b> dari {n}', { a: u.num(a), b: u.num(b), n: u.num(rows.length) })}</span>
       <div class="btns">
@@ -204,6 +214,16 @@
   await query();
   S.subscribe(reason => {
     if (reason === 'lang') { drawChecks(); fillStatSelect(); render(); return; }
-    if (reason === 'data') { /* data baru: biarkan filter tetap, segarkan bila rentang mencakup sekarang */ if (st.to >= latestTs() - 600000) query(); }
+    if (reason === 'data') {
+      // Daftar alat berubah (alat ditambah/dihapus): perbarui pilihan node; alat baru langsung ikut dipilih.
+      const before = nodeIds();
+      allNodes = S.nodes();
+      const now = nodeIds();
+      if (now.join() !== before.join()) {
+        st.nodes = validNodes(st.nodes.concat(now.filter(id => !before.includes(id))));
+        drawChecks(); persist(); setQuick(24); query(); return;
+      }
+      /* data baru: biarkan filter tetap, segarkan bila rentang mencakup sekarang */ if (st.to >= latestTs() - 600000) query();
+    }
   });
 })();

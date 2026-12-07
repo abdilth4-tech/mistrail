@@ -16,6 +16,7 @@ window.MT = window.MT || {};
     book: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M9 7h7M9 11h5"/>',
     sliders: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
     info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+    sparkle: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
     x: '<path d="M18 6 6 18M6 6l12 12"/>',
     more: '<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>',
@@ -74,6 +75,9 @@ window.MT = window.MT || {};
     { key: 'perangkat', href: 'perangkat.html', get label() { return t('Perangkat'); }, icon: 'radio', tab: true },
     { get group() { return t('Informasi'); } },
     { key: 'panduan', href: 'panduan.html', get label() { return t('Panduan warga'); }, icon: 'book' },
+    { key: 'ai', href: 'ai.html', get label() { return t('AI Rekomendasi'); }, icon: 'sparkle' },
+    { key: 'simulasi', href: 'simulasi.html', get label() { return t('Simulasi peringatan'); }, icon: 'siren', admin: true },
+    { key: 'panduan-admin', href: 'panduan-admin.html', get label() { return t('Panduan admin'); }, icon: 'shield', admin: true },
     { key: 'pengaturan', href: 'pengaturan.html', get label() { return t('Pengaturan ambang'); }, icon: 'sliders' },
     { key: 'tentang', href: 'tentang.html', get label() { return t('Tentang sistem'); }, icon: 'info' }
   ];
@@ -97,8 +101,10 @@ window.MT = window.MT || {};
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || '');
   function initials(name) { return (name || '?').split(/[\s._@-]+/).filter(Boolean).slice(0, 2).map(s => s[0].toUpperCase()).join(''); }
 
+  /** Menu yang boleh dilihat pengguna saat ini (item `admin: true` hanya untuk admin). */
+  function navItems() { const admin = MT.auth.isAdmin(); return NAV.filter(n => !n.admin || admin); }
   function navLinks(page, cls) {
-    return NAV.map(n => n.group
+    return navItems().map(n => n.group
       ? `<div class="nav-group">${n.group}</div>`
       : `<a class="${cls}${n.key === page ? ' active' : ''}" href="${n.href}" data-tip="${n.label}"${n.key === page ? ' aria-current="page"' : ''}>
            <span class="ni-ico">${u.icon(n.icon)}</span><span class="label">${n.label}</span>${n.count ? '<span class="nav-count" data-alert-count hidden></span>' : ''}
@@ -135,7 +141,10 @@ window.MT = window.MT || {};
       else { pop.style.left = Math.min(innerWidth - w - 12, r.right - w) + 'px'; pop.style.top = below + 'px'; }
     }
     requestAnimationFrame(() => pop && pop.classList.add('in'));
-    if (kind === 'notif') u.ls.set('mt.notifSeen', Date.now());
+    if (kind === 'notif') {
+      u.ls.set('mt.notifSeen', Date.now());
+      if (MT.notify) MT.notify.bind(pop, () => { const tr = popTrigger; closePop(); openPop(tr, 'notif'); });
+    }
     u.$$('[data-logout]', pop).forEach(b => b.addEventListener('click', () => MT.auth.logout()));
     const first = pop.querySelector('a, button'); if (first) first.focus({ preventScroll: true });
     renderStatus();
@@ -152,6 +161,7 @@ window.MT = window.MT || {};
     const list = risingAlerts().slice(0, 6);
     const seen = u.ls.get('mt.notifSeen', 0);
     return `<div class="pop-head"><b>${t('Notifikasi')}</b><span class="pop-sub">${list.length ? t('Kenaikan level terbaru') : t('Belum ada peringatan')}</span></div>
+      ${MT.notify ? MT.notify.toggleHtml() : ''}
       <div class="pop-list">${list.map(a => {
         const h = u.HAZARD[a.hazard], n = MT.store.node(a.nodeId);
         return `<a class="nf-item${a.ts > seen ? ' unread' : ''}" href="node.html?id=${encodeURIComponent(a.nodeId)}">
@@ -181,7 +191,7 @@ window.MT = window.MT || {};
   // =====================================================================
   let pal = null;
   function paletteItems() {
-    const items = NAV.filter(n => !n.group).map(n => ({ type: t('Halaman'), icon: n.icon, label: n.label, href: n.href }));
+    const items = navItems().filter(n => !n.group).map(n => ({ type: t('Halaman'), icon: n.icon, label: n.label, href: n.href }));
     for (const n of MT.store.nodes()) items.push({ type: t('Node'), icon: n.type === 'river_gauge' ? 'waves' : 'mountain', label: `${n.id} · ${n.name}`, sub: u.NODE_TYPE[n.type], href: 'node.html?id=' + encodeURIComponent(n.id) });
     items.push({ type: t('Aksi'), icon: 'download', label: t('Unduh data riwayat (CSV/Excel)'), href: 'riwayat.html' });
     items.push({ type: t('Aksi'), icon: 'cpu', label: t('Kelola perangkat & kalibrasi'), href: 'perangkat.html' });
@@ -344,7 +354,7 @@ window.MT = window.MT || {};
           <button class="icon-btn" type="button" data-sheet-close aria-label="${t('Tutup')}">${u.icon('x')}</button>
         </div>
         <div class="sheet-status" data-status-sheet></div>
-        <div class="sheet-grid">${NAV.filter(n => !n.group).map(n => `
+        <div class="sheet-grid">${navItems().filter(n => !n.group).map(n => `
           <a class="sheet-tile${n.key === page ? ' active' : ''}" href="${n.href}"${n.key === page ? ' aria-current="page"' : ''}><span class="st-ico">${u.icon(n.icon)}</span><span>${n.label}</span></a>`).join('')}
         </div>
         <button class="sheet-logout" type="button" data-logout>${u.icon('logout')} ${t('Keluar')}</button>
@@ -452,10 +462,13 @@ window.MT = window.MT || {};
       await MT.store.ready();
       if (needAuth && !MT.auth.user()) return toLogin();   // sesi kedaluwarsa
       if (opts.layout !== 'public') {
+        renderApp(page);   // gambar ulang menu setelah peran pengguna pasti (menu khusus admin)
         renderUser();
         renderStatus();
         MT.store.subscribe(renderStatus);
       }
+      renderDrill(opts.layout === 'public');
+      MT.store.subscribe(r => { if (r === 'data' || r === 'clock' || r === 'lang') renderDrill(opts.layout === 'public'); });
       MT.store.subscribe(reason => {
         if (reason !== 'lang') return;
         closePop(); closePalette();
@@ -466,4 +479,29 @@ window.MT = window.MT || {};
     sprite,
     LOGO
   };
+
+  // =====================================================================
+  // Banner SIMULASI peringatan (diaktifkan admin di simulasi.html) — tampil di semua halaman, semua pengguna
+  // =====================================================================
+  function renderDrill(pub) {
+    const d = MT.store.drill ? MT.store.drill() : null;
+    let el = document.getElementById('drillBanner');
+    if (!d) { if (el) el.remove(); return; }
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'drillBanner';
+      el.setAttribute('role', 'alert');
+      const host = pub ? document.querySelector('.pub-main') : document.querySelector('#main');
+      if (host) host.prepend(el); else document.body.prepend(el);
+    }
+    const L = u.LEVELS[d.level] || u.LEVELS.waspada, H = u.HAZARD[d.hazard] || u.HAZARDS[0];
+    const left = Math.max(0, Math.round((d.until - Date.now()) / 60000));
+    el.className = 'drill-banner';
+    el.style.cssText = `--hz:${L.strong};--hz-bg:${L.bg};--hz-fg:${L.fg}`;
+    el.innerHTML = `<div class="drill-tag">${u.icon('siren')}${t('SIMULASI')}</div>
+      <div class="drill-main"><b>${u.esc(L.label.toUpperCase())} ${u.esc(H.label)}${d.nodeId ? ' · ' + u.esc(d.nodeId) : ''}</b>
+        <span>${u.esc(d.judul || '')}</span>
+        ${d.warga && d.warga.length ? `<ol>${d.warga.slice(0, 3).map(x => `<li>${u.esc(x)}</li>`).join('')}</ol>` : ''}
+        <small>${t('Latihan peringatan, bukan kejadian nyata · berakhir ±{n} menit lagi', { n: left })}</small></div>`;
+  }
 })(window.MT);

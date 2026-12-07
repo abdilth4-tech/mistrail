@@ -43,8 +43,8 @@
   // Rasio gas MQ-2 terhadap garis dasar → skor
   const GAS = [[1.2, 0], [1.5, 25], [2, 50], [3, 75], [4, 100]];
 
-  /** Status teks alat (AMAN/NORMAL/WASPADA/SIAGA/AWAS/BAHAYA, huruf bebas) → kunci level; null bila tidak dikenal. */
-  const STATUS = { aman: 'normal', normal: 'normal', waspada: 'waspada', siaga: 'siaga', awas: 'awas', bahaya: 'awas' };
+  /** Status teks alat (AMAN/NORMAL/WASPADA/SIAGA/AWAS/BAHAYA; banjir ≥ 70 cm dikirim "BANJIR"; huruf bebas) → kunci level; null bila tidak dikenal. */
+  const STATUS = { aman: 'normal', normal: 'normal', waspada: 'waspada', siaga: 'siaga', awas: 'awas', bahaya: 'awas', banjir: 'awas' };
   function statusLevel(s) { return typeof s === 'string' ? STATUS[s.trim().toLowerCase()] || null : null; }
   /** tanah.t1.kondisi → 'basah' | 'kering' | null. */
   function soilState(k) { const v = typeof k === 'string' ? k.trim().toLowerCase() : ''; return v === 'basah' || v === 'kering' ? v : null; }

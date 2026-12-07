@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6F8FB">
+  <title data-i18n>Panduan admin · MISTRAIL</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/nav.css">
+  <link rel="stylesheet" href="assets/css/light.css">
+</head>
+<body data-page="panduan-admin">
+  <div class="shell" id="shell">
+    <div class="content">
+      <main id="main" class="main" tabindex="-1">
+        <div class="page-head">
+          <div>
+            <div data-i18n class="eyebrow">Khusus admin</div>
+            <h1 data-i18n>Panduan admin</h1>
+            <p data-i18n>Langkah pemasangan alat, pengaturan web, dan cara mengatasi masalah.</p>
+          </div>
+          <span class="chip"><svg class="ico"><use href="#i-lock"/></svg><span data-i18n>Khusus admin</span></span>
+        </div>
+
+        <div class="notice notice-info" id="agNoAdmin" hidden><svg class="ico"><use href="#i-lock"/></svg><span data-i18n>Halaman ini khusus admin. Masuk dengan akun admin untuk melihat isinya.</span></div>
+
+        <div id="agBody" class="ag" hidden translate="no">
+          <!-- Tugas cepat -->
+          <section class="ag-quick">
+            <a class="card ag-q" href="perangkat.html"><svg class="ico"><use href="#i-radio"/></svg><b>Tambah / kelola alat</b><span>Perangkat → Tambahkan</span></a>
+            <a class="card ag-q" href="panduan.html#evTitle"><svg class="ico"><use href="#i-flag"/></svg><b>Titik kumpul</b><span>Panduan warga → Kelola titik kumpul</span></a>
+            <a class="card ag-q" href="pengaturan.html"><svg class="ico"><use href="#i-sparkle"/></svg><b>Key AI (Gemini)</b><span>Pengaturan ambang → Key AI</span></a>
+            <a class="card ag-q" href="simulasi.html"><svg class="ico"><use href="#i-siren"/></svg><b>Simulasi peringatan</b><span>Latihan untuk semua pengguna</span></a>
+          </section>
+
+          <!-- Password alat (dari Firestore, hanya admin) -->
+          <section class="card ag-sec" id="pw">
+            <div class="card-head"><div class="card-title-ico"><span class="ico-box"><svg class="ico"><use href="#i-lock"/></svg></span><div><h2>Password pengaturan alat</h2><div class="sub">Dipakai di tombol C pada alat. Disimpan di server, hanya bisa dibaca admin.</div></div></div></div>
+            <div class="card-body">
+              <div class="ag-pw"><code id="agPw">—</code><button class="btn btn-sm" type="button" id="agPwShow">Tampilkan</button><button class="btn btn-sm" type="button" id="agPwEdit">Ubah</button></div>
+              <form id="agPwForm" class="ag-pwform" hidden autocomplete="off">
+                <input class="input" id="agPwInput" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="16" aria-label="Password pengaturan alat">
+                <button class="btn btn-primary btn-sm" type="submit">Simpan</button><button class="btn btn-sm" type="button" id="agPwCancel">Batal</button>
+              </form>
+              <p class="xs muted" id="agPwMeta" style="margin-top:8px"></p>
+              <p class="xs muted">Password ini sama dengan yang tertanam di firmware alat. Mengubahnya di sini <b>tidak</b> mengubah password di alat — hanya catatan untuk admin.</p>
+            </div>
+          </section>
+
+          <section class="card ag-sec">
+            <div class="card-head"><h2>Tombol pada alat</h2></div>
+            <div class="card-body">
+              <div class="table-wrap ag-tw"><table class="data">
+                <thead><tr><th>Tombol</th><th>Gunanya</th></tr></thead>
+                <tbody>
+                  <tr><td><b>1 – 9</b></td><td>Melihat data: 1 Status, 2 Banjir, 3 Hujan, 4 Angin, 5 Suhu, 6 Tanah, 7 Lereng, 8 Kebakaran, 9 LoRa</td></tr>
+                  <tr><td><b>0</b></td><td>Mematikan (membungkam) sirine saat berbunyi. Sirine berbunyi lagi bila muncul bahaya baru.</td></tr>
+                  <tr><td><b>C</b></td><td>Masuk pengaturan (diminta password)</td></tr>
+                  <tr><td><b>A</b></td><td>OK / lanjut</td></tr>
+                  <tr><td><b>B</b></td><td>Hapus angka</td></tr>
+                  <tr><td><b>D</b></td><td>Batal</td></tr>
+                </tbody>
+              </table></div>
+              <p class="xs muted" style="margin-top:8px">Layar berganti halaman sendiri setiap 4 detik.</p>
+            </div>
+          </section>
+
+          <section class="card ag-sec">
+            <div class="card-head"><h2>1. Memasang alat di lapangan</h2></div>
+            <div class="card-body">
+              <p>Lakukan 4 langkah ini setiap kali alat baru dipasang atau dipindahkan. <b>PW</b> = password pengaturan alat (lihat kotak di atas).</p>
+              <ol class="ag-steps">
+                <li><b>Tancapkan alat dan nyalakan.</b> Tancapkan tiang dengan kokoh dan tegak. Nyalakan alat dan hotspot HP bernama "mistrail" (jarak HP ±10–20 m dari alat). Tunggu 10–15 menit sampai tanah di sekitar tiang mapan.</li>
+                <li><b>Simpan posisi tegak (patokan lereng).</b> Tekan <kbd>C</kbd> → ketik PW → <kbd>A</kbd> → <kbd>2</kbd>. Layar menampilkan "Patokan disimpan".</li>
+                <li><b>Atur arah utara (sensor angin).</b> Pakai kompas HP, arahkan ujung baling-baling angin ke UTARA dan tahan. Tekan <kbd>C</kbd> → PW → <kbd>A</kbd> → <kbd>3</kbd>. Layar menampilkan "Utara disimpan".</li>
+                <li><b>Pilih nomor alat.</b> Tekan <kbd>C</kbd> → PW → <kbd>A</kbd> → <kbd>1</kbd>. Hapus angka lama dengan <kbd>B</kbd>, ketik ID, tekan <kbd>A</kbd>. Hapus lagi, ketik frekuensi, tekan <kbd>A</kbd>. Layar menampilkan "MISTRAIL-1 OK" dan data mulai terkirim.</li>
+              </ol>
+              <div class="table-wrap ag-tw" style="max-width:460px"><table class="data">
+                <thead><tr><th>Nomor alat</th><th>Ketik ID</th><th>Ketik frekuensi</th></tr></thead>
+                <tbody>
+                  <tr><td>MISTRAIL-1</td><td>101</td><td>920</td></tr>
+                  <tr><td>MISTRAIL-2</td><td>102</td><td>921</td></tr>
+                  <tr><td>MISTRAIL-3</td><td>103</td><td>922</td></tr>
+                  <tr><td>MISTRAIL-4</td><td>104</td><td>923</td></tr>
+                  <tr><td>MISTRAIL-5</td><td>105</td><td>920</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </section>
+
+          <section class="card ag-sec">
+            <div class="card-head"><h2>2. Menambahkan alat ke web</h2></div>
+            <div class="card-body">
+              <ol class="ag-steps">
+                <li>Selesaikan pemasangan sampai layar alat menampilkan "MISTRAIL-1 OK".</li>
+                <li>Buka <a href="perangkat.html">Perangkat</a>. Di kotak biru "alat terdeteksi", tekan <b>Tambahkan MISTRAIL-1</b>, lalu isi nama alat.</li>
+                <li>Berdiri di samping alat, buka detail alat → <b>Pasang di lokasi saya</b> agar titik alat di peta tepat (memakai GPS HP).</li>
+              </ol>
+              <p class="xs muted">Menghapus alat: Perangkat → buka alat → <b>Hapus perangkat</b> → ketik ID alat. Data sensor tidak ikut terhapus; bila alat masih mengirim data, alat muncul lagi di "alat terdeteksi".</p>
+            </div>
+          </section>
+
+          <section class="card ag-sec">
+            <div class="card-head"><h2>3. Titik kumpul, AI, dan simulasi</h2></div>
+            <div class="card-body">
+              <ul class="ag-steps">
+                <li><b>Titik kumpul:</b> <a href="panduan.html">Panduan warga</a> → <b>Kelola titik kumpul</b> → klik peta atau <b>Gunakan lokasi saya</b> → isi nama &amp; keterangan → simpan. Titik kumpul ini juga dipakai AI saat menyusun rekomendasi.</li>
+                <li><b>Key AI (Gemini):</b> <a href="pengaturan.html">Pengaturan ambang</a> → kotak <b>Key AI</b> → tempel key (satu per baris) → <b>Simpan key</b>. Kotak yang sama menampilkan jumlah panggilan AI hari ini dan key yang sedang istirahat karena kuota habis.</li>
+                <li><b>Simulasi peringatan:</b> <a href="simulasi.html">Simulasi peringatan</a> → pilih bahaya, level, alat, dan lama → <b>Aktifkan simulasi</b>. Semua pengguna melihat banner dan menerima notifikasi berlabel SIMULASI. Beri tahu warga sebelum latihan.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="card ag-sec">
+            <div class="card-head"><h2>4. Pengguna dan peran</h2></div>
+            <div class="card-body">
+              <p>Siapa pun yang masuk dengan akun Google otomatis menjadi <b>Pemantau</b> (hanya melihat). Untuk menjadikan seseorang admin atau operator:</p>
+              <ol class="ag-steps">
+                <li>Minta orang tersebut masuk ke web sekali.</li>
+                <li>Buka <a href="https://console.firebase.google.com/project/mistrail-id/firestore/data/~2Fusers" target="_blank" rel="noopener">Firebase Console → Firestore → users</a>, pilih dokumen akunnya.</li>
+                <li>Ubah kolom <code>role</code> menjadi <code>admin</code> atau <code>operator</code>. Berlaku setelah ia masuk ulang.</li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="card ag-sec">
+            <div class="card-head"><h2>5. Mengatasi masalah</h2></div>
+            <div class="card-body">
+              <h3 class="ag-h3">Di alat</h3>
+              <div class="table-wrap ag-tw"><table class="data">
+                <thead><tr><th>Masalah</th><th>Solusi</th></tr></thead>
+                <tbody>
+                  <tr><td>Sirine langsung bunyi saat alat dinyalakan</td><td>Posisi alat berubah. Tekan 0, lalu simpan patokan lagi (langkah 2 pemasangan).</td></tr>
+                  <tr><td>Layar halaman 9: "LoRa: blm diatur"</td><td>Nomor alat belum dipilih. Lakukan langkah 4 pemasangan.</td></tr>
+                  <tr><td>Layar: "Kode tdk dikenal"</td><td>ID atau frekuensi salah. Cek tabel nomor alat, lalu ulangi.</td></tr>
+                  <tr><td>Layar: "Password salah"</td><td>Ketik ulang password. Salah 3 kali = tunggu 30 detik.</td></tr>
+                  <tr><td>Layar: "Bungkam dulu (0)"</td><td>Sirine sedang aktif. Tekan 0 dulu, baru tekan C.</td></tr>
+                  <tr><td>Arah angin terbalik / salah</td><td>Ulangi langkah 3 (atur arah utara).</td></tr>
+                  <tr><td>"KEBAKARAN!" padahal tidak ada api</td><td>Sensor api terkena sinar matahari. Beri pelindung, atau putar sekrup biru di sensor api ke kiri sampai lampunya mati.</td></tr>
+                  <tr><td>Layar hanya kotak hitam</td><td>Kabel layar longgar. Matikan alat, periksa sambungan, lalu nyalakan lagi.</td></tr>
+                </tbody>
+              </table></div>
+              <h3 class="ag-h3">Di web</h3>
+              <div class="table-wrap ag-tw"><table class="data">
+                <thead><tr><th>Masalah</th><th>Solusi</th></tr></thead>
+                <tbody>
+                  <tr><td>Alat tidak muncul / data tidak berubah</td><td>Alat belum ditambahkan (Perangkat → Tambahkan), atau alat belum terhubung ke hotspot. Cek juga langkah 4 pemasangan.</td></tr>
+                  <tr><td>Tulisan "Terlambat" pada alat</td><td>Data tidak masuk lebih dari 20 menit. Cek daya alat dan hotspot "mistrail".</td></tr>
+                  <tr><td>Rekomendasi selalu "bawaan", bukan AI</td><td>Cek Pengaturan → Key AI: key tersimpan, kuota hari ini, dan galat terakhir. AI hanya dipanggil saat status berubah dan ada pengguna login yang membuka web.</td></tr>
+                  <tr><td>Kesiapsiagaan: "Data belum cukup"</td><td>Wajar untuk alat baru. Butuh riwayat data minimal 3 hari.</td></tr>
+                  <tr><td>Notifikasi HP tidak masuk</td><td>Lihat bagian "Cara mengaktifkan notifikasi di HP" di Panduan warga. Notifikasi hanya masuk selama web terbuka.</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/vendor/lingui-core.js"></script>
+  <script src="assets/js/i18n-catalogs.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/simulator.js"></script>
+  <script src="assets/js/guide-content.js"></script>
+  <script src="assets/js/indices.js"></script>
+  <script src="assets/js/recommend.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/notify.js"></script>
+  <script src="assets/js/pages/panduan-admin.js"></script>
+</body>
+</html>

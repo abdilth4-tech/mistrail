@@ -100,6 +100,13 @@ test('banjir: status alat jadi level, indeks hujan tetap dihitung sebagai pemban
   assert.ok(r2.indices.flood > 75);
 });
 
+test('banjir: status "BANJIR" dari firmware (air ≥ 70 cm) = Awas + sirene', () => {
+  const { r, alerts } = run([rec(), rec({ waktu: T0 + MIN, banjir: { status: 'BANJIR', tinggi_air_cm: 75 } })]);
+  assert.equal(r.levels.flood, 'awas');
+  assert.ok(alerts.some(a => a.hazard === 'flood' && a.toLevel === 'awas' && a.sirenTriggered));
+  assert.equal(run([rec({ banjir: { status: '--' } })]).r.flood.level, null);
+});
+
 test('api terkonfirmasi → Awas + sirene; api_terdeteksi → minimal Waspada', () => {
   const a = run([rec(), rec({ waktu: T0 + MIN, api: true })]);
   assert.equal(a.r.levels.fire, 'awas');

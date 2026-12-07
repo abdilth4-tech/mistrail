@@ -7,7 +7,7 @@ import globals from 'globals';
 import noUntranslated from './scripts/eslint/no-untranslated.mjs';
 
 export default [
-  { ignores: ['node_modules/**', 'scripts/node_modules/**', 'assets/js/vendor/**', 'assets/js/i18n-catalogs.js', 'src/locales/**', '.firebase/**'] },
+  { ignores: ['node_modules/**', 'scripts/node_modules/**', 'assets/js/vendor/**', 'assets/js/i18n-catalogs.js', 'src/locales/**', '.firebase/**', 'functions/**', 'docs/**', 'sw.js'] },
   js.configs.recommended,
   {
     files: ['assets/js/**/*.js'],

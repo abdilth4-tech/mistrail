@@ -17,5 +17,40 @@
     $('#meta').innerHTML = `<div><dt>${t('Diubah pada')}</dt><dd>${u.dateTime(th.updatedAt)}</dd></div><div><dt>${t('Oleh')}</dt><dd>${u.esc(th.updatedBy ? t(th.updatedBy) : u.DASH)}</dd></div>`;
   }
   render();
-  MT.store.subscribe(r => { if (r === 'data' || r === 'lang') render(); });
+  MT.store.subscribe(r => { if (r === 'data' || r === 'lang') render(); if (r === 'lang') renderAi(); });
+
+  // ---------- Key AI (khusus admin): hanya bisa diisi/diganti, tidak bisa dibaca ----------
+  const S = MT.store;
+  let ai = null;
+  async function loadAi() { ai = await S.aiStatus(); renderAi(); }
+  function renderAi() {
+    const card = $('#aiCard');
+    if (!MT.auth.isAdmin()) { card.hidden = true; return; }
+    card.hidden = false;
+    const info = ai && ai.info, g = ai && ai.gemini, q = ai && ai.quota, now = Date.now();
+    const n = info ? info.count || 0 : 0;
+    const today = new Date(now + 7 * 3600000).toISOString().slice(0, 10);
+    const resting = g && g.cool ? Object.entries(g.cool).filter(([, until]) => until > now).map(([i, until]) => t('Key #{n} istirahat sampai {time} WIB', { n: +i + 1, time: u.dayTime(until) })) : [];
+    $('#aiStatus').innerHTML = `
+      <div><dt>${t('Key tersimpan')}</dt><dd>${n ? `<b>${n}</b>` : `<span class="badge lv-waspada">${t('Belum ada')}</span>`}${info && info.updatedAt ? ` <small>${t('diisi {who} · {when} WIB', { who: u.esc(info.updatedBy || u.DASH), when: u.dayTime(info.updatedAt) })}</small>` : ''}</dd></div>
+      <div><dt>${t('Panggilan AI hari ini')}</dt><dd>${q && q.day === today ? q.count : 0} / 40</dd></div>
+      <div><dt>${t('Status key')}</dt><dd>${resting.length ? resting.map(u.esc).join('<br>') : t('Semua key siap dipakai')}</dd></div>
+      ${g && g.lastError ? `<div><dt>${t('Galat terakhir')}</dt><dd><small>${u.esc(g.lastError)}${g.lastErrorAt ? ' · ' + u.dayTime(g.lastErrorAt) + ' WIB' : ''}</small></dd></div>` : ''}`;
+  }
+  const err = (m) => { const b = $('#aiErr'); b.textContent = m || ''; b.hidden = !m; };
+  $('#aiForm').addEventListener('submit', async e => {
+    e.preventDefault(); err('');
+    const ta = $('#aiKeys');
+    try {
+      const n = await S.saveAiKeys(ta.value.split(/[\s,;]+/));
+      ta.value = '';
+      u.toast(t('{n} key disimpan.', { n }));
+      await loadAi();
+    } catch (ex) { err(ex.message); }
+  });
+  $('#aiClear').addEventListener('click', async () => {
+    err('');
+    try { await S.clearAiKeys(); u.toast(t('Semua key dihapus. Rekomendasi memakai templat.')); await loadAi(); } catch (ex) { err(ex.message); }
+  });
+  if (MT.auth.isAdmin()) loadAi(); else renderAi();
 })();

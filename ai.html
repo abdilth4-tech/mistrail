@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6F8FB">
+  <meta data-i18n-attr="content" name="description" content="Cara kerja AI Rekomendasi MISTRAIL: mengubah data sensor menjadi langkah tindakan untuk warga dan petugas.">
+  <title data-i18n>AI Rekomendasi · MISTRAIL</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/nav.css">
+  <link rel="stylesheet" href="assets/css/light.css">
+</head>
+<body data-page="ai">
+  <main id="main" class="pub-main ai-page" tabindex="-1">
+    <section class="ai-hero">
+      <div class="ai-kicker"><svg class="ico"><use href="#i-sparkle"/></svg><span data-i18n>AI Rekomendasi Tindakan</span></div>
+      <h1 data-i18n>Dari peringatan menjadi tindakan</h1>
+      <p data-i18n>Sensor MISTRAIL tahu statusnya — misalnya SIAGA longsor. AI Rekomendasi menjawab pertanyaan berikutnya: apa yang harus dilakukan sekarang, oleh siapa, dan ke mana.</p>
+    </section>
+
+    <section class="ai-two">
+      <div class="card ai-box ai-problem">
+        <h2 data-i18n>Masalahnya</h2>
+        <p data-i18n>Status seperti "SIAGA" belum memberi tahu warga harus berbuat apa. Kondisinya juga berbeda-beda: malam atau siang, satu bahaya atau beberapa sekaligus, dekat atau jauh dari titik kumpul.</p>
+      </div>
+      <div class="card ai-box ai-solution">
+        <h2 data-i18n>Solusinya</h2>
+        <p data-i18n>AI membaca kondisi saat itu dan menyusun 2–3 langkah singkat untuk warga dan 2–3 langkah untuk petugas, lengkap dengan alasannya, lalu menampilkannya di web dan notifikasi HP.</p>
+      </div>
+    </section>
+
+    <section class="card ai-section">
+      <h2 data-i18n>Cara kerjanya</h2>
+      <ol class="ai-flow">
+        <li><b data-i18n>1. Alat menentukan status</b><span data-i18n>Sensor di lereng membaca hujan, tanah, pergeseran, air, angin, dan api, lalu menentukan status dengan aturan ambang. Sirene bunyi tanpa AI.</span></li>
+        <li><b data-i18n>2. Status berubah?</b><span data-i18n>AI hanya dipanggil saat situasi bahaya berubah. Status aman atau situasi yang sama tidak memanggil AI.</span></li>
+        <li><b data-i18n>3. AI menyusun langkah</b><span data-i18n>Gemini menerima ringkasan kondisi dan daftar titik kumpul asli, lalu menulis langkah untuk warga dan petugas.</span></li>
+        <li><b data-i18n>4. Diperiksa otomatis</b><span data-i18n>Jawaban harus sesuai format. Bila tidak sesuai atau AI gagal, sistem memakai rekomendasi bawaan.</span></li>
+        <li><b data-i18n>5. Sampai ke semua orang</b><span data-i18n>Hasilnya disimpan sekali, lalu tampil untuk semua pengguna di web, Panduan warga, dan notifikasi HP.</span></li>
+      </ol>
+    </section>
+
+    <section class="ai-two">
+      <div class="card ai-box">
+        <h2 data-i18n>Yang dikirim ke AI</h2>
+        <ul class="ai-list">
+          <li data-i18n>Status tiap bahaya dan alasan dari alat</li>
+          <li data-i18n>Angka sensor penting (pergeseran, hujan, tinggi air, angin, api)</li>
+          <li data-i18n>Jam saat itu (pagi, siang, malam)</li>
+          <li data-i18n>Titik kumpul asli: nama, jarak, dan arah dari alat</li>
+        </ul>
+      </div>
+      <div class="card ai-box">
+        <h2 data-i18n>Yang tidak dikirim</h2>
+        <ul class="ai-list ai-no">
+          <li data-i18n>Data pribadi warga dan pengguna</li>
+          <li data-i18n>Lokasi HP warga</li>
+          <li data-i18n>Riwayat data panjang</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card ai-section">
+      <h2 data-i18n>Pengaman</h2>
+      <div class="ai-guard">
+        <div><b data-i18n>AI tidak menentukan bahaya</b><span data-i18n>Status dan sirene ditentukan alat dengan aturan yang jelas. AI hanya membantu orang bertindak.</span></div>
+        <div><b data-i18n>Tidak mengarang tempat</b><span data-i18n>AI hanya boleh menyebut titik kumpul yang didaftarkan admin.</span></div>
+        <div><b data-i18n>Selalu ada cadangan</b><span data-i18n>Bila AI gagal, lambat, atau kuota habis, rekomendasi bawaan dari Panduan warga langsung dipakai.</span></div>
+        <div><b data-i18n>Ditandai jelas</b><span data-i18n>Setiap rekomendasi diberi label "Disusun AI" dan "utamakan arahan petugas dan kondisi di lapangan".</span></div>
+        <div><b data-i18n>Hemat</b><span data-i18n>Satu panggilan dipakai bersama semua pengguna, maksimal 40 panggilan per hari, dan berpindah ke key cadangan bila kuota satu key habis.</span></div>
+        <div><b data-i18n>Tetap jalan tanpa internet</b><span data-i18n>Peringatan utama (sirene dan layar alat) tidak bergantung pada AI maupun internet.</span></div>
+      </div>
+    </section>
+
+    <section class="ai-section">
+      <h2 data-i18n>Contoh rekomendasi</h2>
+      <p class="muted" id="aiExNote"></p>
+      <div id="aiExample"></div>
+    </section>
+
+    <p class="ai-foot"><a class="btn btn-primary" href="panduan.html"><svg class="ico"><use href="#i-book"/></svg><span data-i18n>Buka Panduan warga</span></a></p>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/vendor/lingui-core.js"></script>
+  <script src="assets/js/i18n-catalogs.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/simulator.js"></script>
+  <script src="assets/js/guide-content.js"></script>
+  <script src="assets/js/indices.js"></script>
+  <script src="assets/js/recommend.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/notify.js"></script>
+  <script src="assets/js/pages/ai.js"></script>
+</body>
+</html>

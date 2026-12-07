@@ -17,7 +17,7 @@ window.MT = window.MT || {};
   let readyPromise = null;
   let state = {
     nodes: [], readings: {}, alerts: [], sirenEvents: [], gateways: [],
-    thresholds: cfg.defaultThresholds, analysis: null, guide: null, publicStatus: null
+    thresholds: cfg.defaultThresholds, analysis: null, guide: null, publicStatus: null, reco: {}, ap: [], drill: null
   };
   // Login dan sumber data dipisah: login bisa memakai Firebase Auth sementara data masih dummy (simulator).
   const authMode = cfg.firebase ? 'firebase' : 'demo';
@@ -125,6 +125,27 @@ window.MT = window.MT || {};
     const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
     return list.includes(hex);
   }
+  /** Simulasi peringatan (drill/active) yang diaktifkan admin; dibaca semua orang termasuk tanpa login. */
+  function watchDrill(db) {
+    db.doc('drill/active').onSnapshot(s => { state.drill = s.exists ? s.data() : null; emit('data'); }, () => {});
+  }
+  /** Titik kumpul asli (assemblyPoints/*) yang ditambahkan admin; boleh dibaca tanpa login. */
+  function watchAssembly(db) {
+    db.collection('assemblyPoints').onSnapshot(s => {
+      state.ap = s.docs.map(d => Object.assign({ id: d.id }, d.data()))
+        .filter(a => typeof a.lat === 'number' && typeof a.lng === 'number')
+        .sort((a, b) => String(a.name).localeCompare(String(b.name)));
+      emit('data');
+    }, () => {});
+  }
+  /** Rekomendasi tindakan dari Cloud Function (recommendations/{ID}); boleh dibaca tanpa login. */
+  function watchReco(db) {
+    db.collection('recommendations').onSnapshot(s => {
+      const m = {};
+      s.docs.forEach(d => { const x = d.data(); m[d.id] = Object.assign({}, x, { at: x.at && x.at.toMillis ? x.at.toMillis() : null }); });
+      state.reco = m; emit('data');
+    }, () => {});
+  }
   // Firebase Auth (+ peran dari users/{uid})
   const fbAuth = {
     async init() {
@@ -175,6 +196,7 @@ window.MT = window.MT || {};
       // Publik
       watch(db.doc('content/guide'), s => { state.guide = s.exists ? s.data() : MT.guideDefault; });
       watch(db.doc('public/status'), s => { state.publicStatus = s.exists ? s.data() : null; });
+      watchReco(db); watchAssembly(db); watchDrill(db);
       if (fb.user) {
         watch(db.doc('settings/thresholds'), s => { if (s.exists) state.thresholds = Object.assign({}, cfg.defaultThresholds, s.data(), { updatedAt: toMs(s.data().updatedAt) }); });
         watch(db.doc('analysis/latest'), s => { state.analysis = s.exists ? s.data() : null; });
@@ -273,7 +295,7 @@ window.MT = window.MT || {};
           name: 'Node ' + key.replace(/^\D+/, ''),   // eslint-disable-line mistrail/no-untranslated -- nama bawaan perangkat (data)
           type: 'slope', isVirtual: false, gatewayId: 'NET-' + id, calibration: {}, location: null
         }, m, {
-          id, rtdbKey: key, registered: !!metas[id], sendIntervalMin: 5, latest, lastSeenAt: latest ? latest.receivedAt : null,
+          id, rtdbKey: key, registered: !!metas[id], sendIntervalMin: 5, latest, raw: p.raw || null, lastSeenAt: latest ? latest.receivedAt : null,
           installedAt: toMs(m.installedAt), placement: m.placement ? Object.assign({}, m.placement, { at: toMs(m.placement.at) }) : null
         });
         nodes.push(node);
@@ -323,10 +345,11 @@ window.MT = window.MT || {};
       }
       const t = await ref(key, 'terkini').once('value');
       p.terkini = X.normalize(idOf(key), t.val());
+      p.raw = t.val();
     }
     function live(key) {
       const p = per[key];
-      ref(key, 'terkini').on('value', s => { p.terkini = X.normalize(idOf(key), s.val()); rebuild(); emit('data'); });
+      ref(key, 'terkini').on('value', s => { p.terkini = X.normalize(idOf(key), s.val()); p.raw = s.val(); rebuild(); emit('data'); });
       const q = ref(key, 'riwayat').orderByKey().startAt(p.lastKey || X.pushKeyAt(Date.now()));
       q.on('child_added', c => {
         if (c.key === p.lastKey) return;
@@ -344,6 +367,7 @@ window.MT = window.MT || {};
         const db = fb.db;
         state.guide = MT.guideDefault;
         db.doc('content/guide').onSnapshot(s => { state.guide = s.exists ? s.data() : MT.guideDefault; state.realGuide = s.exists; }, () => {});
+        watchReco(db); watchAssembly(db); watchDrill(db);
         // Metadata node (nama, lokasi, pemasangan) & ambang dari Firestore
         const firstMeta = new Promise(res => {
           if (!fb.user) { res(); return; }
@@ -422,6 +446,99 @@ window.MT = window.MT || {};
     thresholds() { return state.thresholds; },
     analysis() { return state.analysis; },
     guide() { return state.guide || MT.guideDefault; },
+    /** Rekomendasi tersimpan untuk satu alat (atau null). */
+    recommendation(id) { return (state.reco || {})[id] || null; },
+    /** Semua rekomendasi tersimpan (dipakai Panduan warga tanpa login). */
+    recommendations() { return Object.values(state.reco || {}); },
+    /** Catatan rahasia admin (adminGuide/device: password pengaturan alat) — hanya bisa dibaca admin. */
+    async deviceSecret() {
+      if (!MT.auth.isAdmin() || !fb.db) return null;
+      const s = await fb.db.doc('adminGuide/device').get();
+      if (!s.exists) return null;
+      const x = s.data();
+      return Object.assign({}, x, { updatedAt: x.updatedAt && x.updatedAt.toMillis ? x.updatedAt.toMillis() : null });
+    },
+    /** Simpan password pengaturan alat (catatan admin; tidak mengubah firmware). */
+    async saveDevicePassword(pw) {
+      if (!MT.auth.isAdmin()) throw new Error(MT.t('Hanya admin yang dapat mengubah catatan ini.'));
+      const v = String(pw || '').trim();
+      if (!/^\d{4,16}$/.test(v)) throw new Error(MT.t('Password alat berupa 4–16 angka.'));
+      const usr = MT.auth.user() || {};
+      await fb.db.doc('adminGuide/device').set({ password: v, updatedAt: firebase.firestore.FieldValue.serverTimestamp(), updatedBy: usr.name || usr.email || '' });
+    },
+    /** Simulasi peringatan yang sedang aktif (atau null bila tidak ada / sudah lewat waktunya). */
+    drill() { const d = state.drill; return d && d.active && d.until > Date.now() ? d : null; },
+    /**
+     * Aktifkan simulasi peringatan — khusus admin. Rekomendasi disusun AI (bila key tersedia & opt.ai) atau templat.
+     * @param {{hazard:string, level:string, nodeId?:string, minutes:number, ai?:boolean}} opt
+     */
+    async startDrill(opt) {
+      if (!MT.auth.isAdmin()) throw new Error(MT.t('Hanya admin yang dapat mengaktifkan simulasi.'));
+      if (!fb.db) throw new Error(MT.t('Fitur ini membutuhkan konfigurasi Firebase.'));
+      const R = MT.reco, hz = opt.hazard, lv = opt.level;
+      if (!R || !R.HAZARDS.includes(hz) || !['waspada', 'siaga', 'awas'].includes(lv)) throw new Error(MT.t('Pilih bahaya dan level simulasi.'));
+      const levels = { landslide: 'normal', flood: 'normal', weather: 'normal', fire: 'normal' };
+      levels[hz] = lv;
+      const n = opt.nodeId ? MT.store.node(opt.nodeId) : null;
+      const usr = MT.auth.user() || {};
+      let rec = null, source = 'template', model = null;
+      if (opt.ai) {
+        try {
+          const keys = await aiKeys();
+          if (keys.length && await aiQuota()) {
+            const stRef = fb.db.doc('aiState/gemini');
+            const st = await stRef.get().then(s => (s.exists ? s.data() : null)).catch(() => null);
+            const sit = Object.assign(R.situation(opt.nodeId || 'MISTRAIL', (n && n.raw) || {}, levels, Date.now(), R.nearPlaces(state.ap, n && n.location)), { simulasi_latihan: true });
+            const out = await R.gemini(keys, sit, st);
+            await stRef.set(out.state);
+            if (out.ok) { rec = out.data; source = 'ai'; model = out.model; }
+          }
+        } catch (e) { console.warn('[MISTRAIL] simulasi AI:', e.message); }
+      }
+      if (!rec) {
+        const tpl = R.template(levels, MT.store.guide(), { id: opt.nodeId || '' });
+        const tr = (x) => MT.t(x.id, x.values);
+        rec = { judul: tr(tpl.judul), warga: tpl.warga.map(tr), petugas: tpl.petugas.map(tr), alasan: tpl.alasan ? tr(tpl.alasan) : '' };
+      }
+      const now = Date.now(), minutes = Math.min(120, Math.max(1, +opt.minutes || 15));
+      const doc = { active: true, hazard: hz, level: lv, nodeId: opt.nodeId || '', startedAt: now, until: now + minutes * 60000,
+        by: usr.name || usr.email || '', source, model: model || '', judul: rec.judul, warga: rec.warga, petugas: rec.petugas, alasan: rec.alasan || '' };
+      await fb.db.doc('drill/active').set(doc);
+      return doc;
+    },
+    /** Hentikan simulasi — khusus admin. */
+    async stopDrill() {
+      if (!MT.auth.isAdmin()) throw new Error(MT.t('Hanya admin yang dapat mengaktifkan simulasi.'));
+      const d = state.drill || {};
+      await fb.db.doc('drill/active').set(Object.assign({}, d, { active: false, until: Date.now() }));
+    },
+    /** Titik kumpul asli yang ditambahkan admin ({id, name, note, lat, lng}); kosong → Panduan memakai contoh bawaan. */
+    assemblyPoints() { return state.ap || []; },
+    /** Tambah (tanpa id) atau ubah titik kumpul — khusus admin. */
+    async saveAssemblyPoint(p) {
+      if (!MT.auth.isAdmin()) throw new Error(MT.t('Hanya admin yang dapat mengatur titik kumpul.'));
+      if (!fb.db) throw new Error(MT.t('Fitur ini membutuhkan konfigurasi Firebase.'));
+      const name = String(p.name || '').trim(), note = String(p.note || '').trim();
+      const lat = +(+p.lat).toFixed(6), lng = +(+p.lng).toFixed(6);
+      if (!name) throw new Error(MT.t('Nama titik kumpul wajib diisi.'));
+      if (name.length > 80 || note.length > 120) throw new Error(MT.t('Nama maksimal 80 karakter, keterangan maksimal 120 karakter.'));
+      if (!(Math.abs(lat) <= 90 && Math.abs(lng) <= 180) || (lat === 0 && lng === 0)) throw new Error(MT.t('Pilih lokasi titik kumpul di peta.'));
+      const usr = MT.auth.user() || {};
+      const doc = { name, note, lat, lng, updatedAt: firebase.firestore.FieldValue.serverTimestamp(), updatedBy: usr.name || usr.email || '' };
+      if (p.id) await fb.db.doc('assemblyPoints/' + p.id).set(doc);
+      else await fb.db.collection('assemblyPoints').add(doc);
+    },
+    /** Pindahkan titik kumpul (seret di peta) — khusus admin. */
+    moveAssemblyPoint(id, ll) {
+      const a = (state.ap || []).find(x => x.id === id);
+      if (!a) return Promise.reject(new Error(MT.t('Titik kumpul tidak ditemukan.')));
+      return MT.store.saveAssemblyPoint(Object.assign({}, a, { lat: ll.lat, lng: ll.lng }));
+    },
+    /** Hapus titik kumpul — khusus admin. */
+    async deleteAssemblyPoint(id) {
+      if (!MT.auth.isAdmin()) throw new Error(MT.t('Hanya admin yang dapat mengatur titik kumpul.'));
+      await fb.db.doc('assemblyPoints/' + id).delete();
+    },
     nodes(opts = {}) {
       const showVirtual = opts.includeVirtual !== undefined ? opts.includeVirtual : true;
       return state.nodes.filter(n => showVirtual || !n.isVirtual);
@@ -531,6 +648,41 @@ window.MT = window.MT || {};
     saveThresholds(th) {
       if (!MT.auth.isAdmin()) return Promise.reject(new Error(MT.t('Hanya admin yang dapat mengubah ambang.')));
       return src.saveThresholds(th);
+    },
+    /**
+     * Simpan/ganti SEMUA key Gemini — khusus admin. Disimpan di secrets/gemini yang tidak bisa dibaca dari web
+     * (siapa pun); hanya Cloud Function `rekomendasi` yang membacanya. Yang bisa dilihat hanya jumlah & siapa/kapan.
+     */
+    async saveAiKeys(list) {
+      if (!MT.auth.isAdmin()) throw new Error(MT.t('Hanya admin yang dapat mengatur key AI.'));
+      if (!fb.db) throw new Error(MT.t('Fitur ini membutuhkan konfigurasi Firebase.'));
+      const keys = Array.from(new Set((list || []).map(s => String(s).trim()).filter(Boolean)));
+      if (!keys.length) throw new Error(MT.t('Tempel minimal satu key.'));
+      if (keys.length > 20) throw new Error(MT.t('Maksimal 20 key.'));
+      if (keys.some(k => k.length < 20 || /\s/.test(k))) throw new Error(MT.t('Ada key yang formatnya tidak sesuai. Tempel satu key per baris.'));
+      const usr = MT.auth.user() || {};
+      const batch = fb.db.batch();
+      batch.set(fb.db.doc('secrets/gemini'), { apiKeys: keys });
+      batch.set(fb.db.doc('aiState/keysInfo'), { count: keys.length, updatedAt: firebase.firestore.FieldValue.serverTimestamp(), updatedBy: usr.name || usr.email || '' });
+      await batch.commit();
+      return keys.length;
+    },
+    /** Hapus semua key Gemini — khusus admin. Rekomendasi kembali memakai templat. */
+    async clearAiKeys() {
+      if (!MT.auth.isAdmin()) throw new Error(MT.t('Hanya admin yang dapat mengatur key AI.'));
+      const usr = MT.auth.user() || {};
+      const batch = fb.db.batch();
+      batch.delete(fb.db.doc('secrets/gemini'));
+      batch.set(fb.db.doc('aiState/keysInfo'), { count: 0, updatedAt: firebase.firestore.FieldValue.serverTimestamp(), updatedBy: usr.name || usr.email || '' });
+      await batch.commit();
+    },
+    /** Status AI tanpa rahasia (khusus admin): jumlah key, kuota hari ini, key yang diistirahatkan, galat terakhir. */
+    async aiStatus() {
+      if (!fb.db) return null;
+      if (!MT.auth.user()) return null;
+      const [info, gem, quota] = await Promise.all(['keysInfo', 'gemini', 'quota'].map(id => fb.db.doc('aiState/' + id).get().then(s => (s.exists ? s.data() : null)).catch(() => null)));
+      const ms = (x) => (x && x.toMillis ? x.toMillis() : x || null);
+      return { info: info && Object.assign({}, info, { updatedAt: ms(info.updatedAt) }), gemini: gem, quota };
     }
   };
 
@@ -589,4 +741,76 @@ window.MT = window.MT || {};
       location.href = 'login.html';
     }
   };
+
+  // =====================================================================
+  // Rekomendasi AI dari browser admin/operator (tanpa server)
+  //  - Semua pengguna yang login (termasuk Pemantau) bisa memicu AI; warga tanpa login hanya membaca hasilnya.
+  //  - AI dipanggil hanya bila situasi bahaya alat BERUBAH; hasil disimpan di recommendations/{ID} untuk semua orang.
+  //  - Kunci "pending" (transaksi) mencegah beberapa browser memanggil AI untuk situasi yang sama bersamaan.
+  //  - Batas harian & pergantian key otomatis: MT.reco.gemini (assets/js/recommend.js).
+  // =====================================================================
+  const ai = { busy: new Set(), timer: null, keys: null, keysAt: 0 };
+  const isStaff = () => !!MT.auth.user();   // semua pengguna yang login
+  const stamp = () => firebase.firestore.FieldValue.serverTimestamp();
+  async function aiKeys() {
+    if (ai.keys && Date.now() - ai.keysAt < 5 * 60000) return ai.keys;
+    const s = await fb.db.doc('secrets/gemini').get();
+    ai.keys = s.exists && Array.isArray(s.data().apiKeys) ? s.data().apiKeys.filter(Boolean) : [];
+    ai.keysAt = Date.now();
+    return ai.keys;
+  }
+  async function aiQuota() {
+    const ref = fb.db.doc('aiState/quota');
+    return fb.db.runTransaction(async tx => {
+      const s = await tx.get(ref), x = s.exists ? s.data() : {};
+      const day = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
+      const count = x.day === day ? x.count || 0 : 0;
+      if (count >= MT.reco.DAILY_LIMIT) return false;
+      tx.set(ref, { day, count: count + 1 });
+      return true;
+    });
+  }
+  async function aiFor(n) {
+    const R = MT.reco, levels = n.latest.levels, key = R.key(levels);
+    const ref = fb.db.doc('recommendations/' + n.id);
+    const prev = state.reco[n.id];
+    const base = { id: n.id, key, levels, worst: R.worst(levels), reason: n.latest.deviceReason || null, statusAt: n.latest.ts };
+    if (!key) { if (!prev || prev.key !== '') await ref.set(Object.assign(base, { source: 'aman', at: stamp() })); return; }   // eslint-disable-line mistrail/no-untranslated -- kunci status internal
+    if (prev && prev.key === key && (prev.source === 'ai' || Date.now() - (prev.at || 0) < R.RETRY_AFTER_FAIL_MS)) return;
+    if (ai.busy.has(n.id)) return;
+    ai.busy.add(n.id);
+    try {
+      const mine = await fb.db.runTransaction(async tx => {
+        const s = await tx.get(ref), x = s.exists ? s.data() : null;
+        if (x && x.key === key && (x.source === 'ai' || (x.source === 'pending' && Date.now() - (x.pendingAt || 0) < 120000))) return false;
+        tx.set(ref, Object.assign({}, base, { source: 'pending', pendingAt: Date.now(), at: stamp() }));
+        return true;
+      });
+      if (!mine) return;
+      let doc;
+      const keys = await aiKeys();
+      if (!keys.length) doc = Object.assign(base, { source: 'template', error: 'belum ada key Gemini' });   // eslint-disable-line mistrail/no-untranslated -- catatan teknis
+      else if (!(await aiQuota())) doc = Object.assign(base, { source: 'template', error: 'batas harian panggilan AI tercapai' });    
+      else {
+        const stRef = fb.db.doc('aiState/gemini');
+        const st = await stRef.get().then(s => (s.exists ? s.data() : null)).catch(() => null);
+        const places = R.nearPlaces(state.ap, n.location);
+        const out = await R.gemini(keys, R.situation(n.id, n.raw || {}, levels, Date.now(), places), st);
+        await stRef.set(out.state);
+        doc = out.ok ? Object.assign(base, { source: 'ai', model: out.model }, out.data)
+          : Object.assign(base, { source: 'template', error: String(out.error).slice(0, 200) });
+      }
+      doc.at = stamp();
+      await ref.set(doc);
+    } finally { ai.busy.delete(n.id); }
+  }
+  function aiAutoGenerate() {
+    if (mode !== 'rtdb' || !fb.db || !MT.reco || !isStaff()) return;
+    clearTimeout(ai.timer);
+    ai.timer = setTimeout(() => {
+      for (const n of state.nodes) if (n.latest && n.registered && n.latest.levels) aiFor(n).catch(e => console.warn('[MISTRAIL] rekomendasi AI:', e.message));
+    }, 3000);
+  }
+  // Dipicu setiap data baru (termasuk pemuatan pertama); tidak memicu pemuatan Firebase sendiri.
+  MT.store.subscribe(r => { if (r === 'data') aiAutoGenerate(); });
 })(window.MT);

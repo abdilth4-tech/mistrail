@@ -56,8 +56,10 @@
       const o = u.overall(n.latest);
       if (o && (!top || u.levelRank(o.level) > u.levelRank(top.o.level) || (o.level === top.o.level && o.v > top.o.v))) top = { o, n };
     }
-    $('#overallCard').innerHTML = u.overallCard(top && top.n.latest,
-      top ? `${t('Tertinggi di')} <a href="node.html?id=${encodeURIComponent(top.n.id)}"><b>${u.esc(top.n.id)}</b></a>` : '');
+    const where = top ? `${t('Tertinggi di')} <a href="node.html?id=${encodeURIComponent(top.n.id)}"><b>${u.esc(top.n.id)}</b></a>` : '';
+    $('#overallCard').innerHTML = u.overallCard(top && top.n.latest, where);
+    // Rekomendasi tindakan untuk alat dengan kondisi terburuk
+    $('#recoCard').innerHTML = top ? u.recoCard(u.recoView(top.n.latest.levels, S.recommendation(top.n.id), { id: top.n.id, reason: top.n.latest.deviceReason }), 'all', where) : '';
   }
 
   // ---------- Kesiapsiagaan harian (pola beberapa hari terakhir) ----------

@@ -48,6 +48,7 @@
   function renderCards() {
     const n = node(), l = n.latest;
     $('#nodeOverall').innerHTML = u.overallCard(l);
+    $('#nodeReco').innerHTML = l ? u.recoCard(u.recoView(l.levels, S.recommendation(n.id), { id: n.id, reason: l.deviceReason })) : '';
     $('#nodeCards').innerHTML = u.HAZARDS.map(h => {
       if (!l) return `<article class="card hz-card"><div class="hz-top"><div class="hz-name"><span class="ico-box">${u.icon(h.icon)}</span>${h.label}</div>${u.badge(null)}</div><div class="hz-val"><span class="big">${u.DASH}</span></div><div class="hz-foot">${t('Belum ada data.')}</div></article>`;
       const v = l.indices[h.key], lv = l.levels[h.key], L = u.LEVELS[lv];

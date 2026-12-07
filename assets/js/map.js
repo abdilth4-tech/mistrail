@@ -269,28 +269,64 @@ window.MT = window.MT || {};
     };
   }
 
-  /** Peta evakuasi (Panduan warga) — tanpa data teknis. */
-  function evacuationMap(el, guide) {
+  /**
+   * Peta evakuasi (Panduan warga) — tanpa data teknis.
+   * @param {object} guide  isi panduan (contoh jalur/titik kumpul bawaan)
+   * @param {object} [opt]
+   *   points   titik kumpul asli [{id,name,note,lat,lng}] — bila ada, contoh bawaan (jalur, titik, zona) disembunyikan
+   *   editable admin: klik peta → onPick(latlng); seret titik → onMove(id, latlng)
+   *   draft    {lat,lng} titik baru yang sedang diisi (penanda sementara)
+   *   focus    id titik yang disorot
+   */
+  function evacuationMap(el, guide, opt = {}) {
     if (!hasLeaflet()) { fail(el); return null; }
-    const map = baseMap(el);
-    riverLayer().addTo(map);
+    const map = baseMap(el, { satellite: !!opt.editable });
+    const real = (opt.points || []).length > 0;
     const all = [];
-    for (const r of guide.routes || []) {
-      const pts = r.points.map(([x, y]) => { const p = kmToLatLng(x, y); return [p.lat, p.lng]; });
-      all.push(...pts);
-      L.polyline(pts, { color: '#fff', weight: 8, opacity: .9 }).addTo(map);
-      L.polyline(pts, { color: '#16A34A', weight: 4.5, dashArray: '10 8' }).addTo(map).bindTooltip(u.esc(MT.t(r.name)), { sticky: true });
+    const flag = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>';
+    const pin = (color, extra = '') => L.divIcon({ className: 'node-marker', iconSize: [34, 34], iconAnchor: [17, 17], html: `<div class="node-pin${extra}" style="background:${color};width:34px;height:34px">${flag}</div>` });
+    if (!real) {
+      // Contoh bawaan (koordinat area contoh) — tampil sampai admin menambahkan titik kumpul asli
+      riverLayer().addTo(map);
+      for (const r of guide.routes || []) {
+        const pts = r.points.map(([x, y]) => { const p = kmToLatLng(x, y); return [p.lat, p.lng]; });
+        all.push(...pts);
+        L.polyline(pts, { color: '#fff', weight: 8, opacity: .9 }).addTo(map);
+        L.polyline(pts, { color: '#16A34A', weight: 4.5, dashArray: '10 8' }).addTo(map).bindTooltip(u.esc(MT.t(r.name)), { sticky: true });
+      }
+      for (const a of guide.assemblyPoints || []) {
+        const p = kmToLatLng(a.xKm, a.yKm);
+        all.push([p.lat, p.lng]);
+        L.marker([p.lat, p.lng], { icon: pin('#16A34A'), title: MT.t(a.name) }).addTo(map).bindPopup(`<b>${u.esc(MT.t(a.name))}</b><br>${u.esc(MT.t(a.note || ''))}`);
+      }
+      const zone = [[0.3, 0.3], [3.7, 0.3], [3.7, 2.1], [0.3, 2.1]].map(([x, y]) => { const p = kmToLatLng(x, y); return [p.lat, p.lng]; });
+      L.polygon(zone, { color: '#DC2626', weight: 1.5, fillColor: '#DC2626', fillOpacity: .08, dashArray: '4 4', interactive: false }).addTo(map);
+      all.push(...zone);
+    } else {
+      for (const a of opt.points) {
+        all.push([a.lat, a.lng]);
+        const m = L.marker([a.lat, a.lng], { icon: pin('#16A34A', a.id === opt.focus ? ' moved' : ''), title: a.name, draggable: !!opt.editable, autoPan: true }).addTo(map);
+        const dir = `https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lng}&travelmode=walking`;
+        m.bindPopup(`<b>${u.esc(a.name)}</b>${a.note ? '<br>' + u.esc(a.note) : ''}<br><a href="${dir}" target="_blank" rel="noopener">${u.esc(MT.t('Petunjuk arah'))}</a>`);
+        if (opt.editable && opt.onMove) m.on('dragend', () => { const ll = m.getLatLng(); opt.onMove(a.id, { lat: ll.lat, lng: ll.lng }); });
+      }
     }
-    for (const a of guide.assemblyPoints || []) {
-      const p = kmToLatLng(a.xKm, a.yKm);
-      all.push([p.lat, p.lng]);
-      const icon = L.divIcon({ className: 'node-marker', iconSize: [34, 34], iconAnchor: [17, 17], html: `<div class="node-pin" style="background:#16A34A;width:34px;height:34px">${'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>'}</div>` });
-      L.marker([p.lat, p.lng], { icon, title: MT.t(a.name) }).addTo(map).bindPopup(`<b>${u.esc(MT.t(a.name))}</b><br>${u.esc(MT.t(a.note || ''))}`);
+    // Posisi alat (admin, mode atur titik kumpul) sebagai patokan
+    const devs = opt.devices || [];
+    if (devs.length && !real) all.length = 0;   // contoh bawaan jauh dari lokasi asli → jangan ikut dibingkai
+    for (const d of devs) {
+      all.push([d.lat, d.lng]);
+      L.circleMarker([d.lat, d.lng], { radius: 7, color: '#fff', weight: 2, fillColor: '#0E1726', fillOpacity: 1 }).addTo(map).bindTooltip(u.esc(d.id), { direction: 'top' });
     }
-    // area rawan: lereng atas (indikatif)
-    const zone = [[0.3, 0.3], [3.7, 0.3], [3.7, 2.1], [0.3, 2.1]].map(([x, y]) => { const p = kmToLatLng(x, y); return [p.lat, p.lng]; });
-    L.polygon(zone, { color: '#DC2626', weight: 1.5, fillColor: '#DC2626', fillOpacity: .08, dashArray: '4 4', interactive: false }).addTo(map);
-    if (all.length) map.fitBounds(L.latLngBounds(all.concat(zone)), { padding: [16, 16] });
+    if (opt.draft) {
+      all.push([opt.draft.lat, opt.draft.lng]);
+      const d = L.marker([opt.draft.lat, opt.draft.lng], { icon: pin('#2563EB'), draggable: true, autoPan: true }).addTo(map);
+      if (opt.onPick) d.on('dragend', () => { const ll = d.getLatLng(); opt.onPick({ lat: ll.lat, lng: ll.lng }, true); });
+    }
+    if (opt.editable && opt.onPick) map.on('click', (e) => opt.onPick({ lat: e.latlng.lat, lng: e.latlng.lng }));
+    if (opt.view) map.setView([opt.view.lat, opt.view.lng], opt.view.zoom);
+    else if (all.length === 1) map.setView(all[0], 17);
+    else if (all.length) map.fitBounds(L.latLngBounds(all), { padding: [24, 24], maxZoom: 17 });
     return map;
   }
 

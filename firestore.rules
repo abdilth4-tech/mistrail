@@ -6,6 +6,9 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     function role() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role; }
     function isAdmin() { return signedIn() && role() == 'admin'; }
+    // Pengguna yang login (semua peran): browser mereka bisa memanggil AI (membaca key Gemini) dan menyimpan hasil
+    // rekomendasi, supaya rekomendasi tetap dibuat tanpa menunggu admin online. Warga tanpa login hanya membaca hasil.
+    function isStaff() { return signedIn(); }
     // Akun khusus gateway: custom claim { gateway: true } yang diset lewat Admin SDK.
     function isGateway() { return signedIn() && request.auth.token.gateway == true; }
     // Admin bawaan: SHA-256 email terverifikasi (sama dengan adminEmailHashes di assets/js/config.js).
@@ -45,6 +48,58 @@ service cloud.firestore {
     match /sirenEvents/{id} { allow read: if signedIn(); allow write: if isGateway(); }
     match /analysis/{id}    { allow read: if signedIn(); allow write: if isAdmin(); }
     match /settings/{id}    { allow read: if signedIn(); allow write: if isAdmin(); }
+    // Catatan rahasia admin (password pengaturan alat): hanya admin yang bisa membaca & mengubah.
+    match /adminGuide/{id} {
+      allow read, write: if isAdmin();
+    }
+    // Simulasi peringatan (latihan): dibaca semua orang (banner & notifikasi), hanya admin yang mengaktifkan/menghentikan.
+    match /drill/{id} {
+      allow read: if true;
+      allow write: if isAdmin() && id == 'active'
+        && request.resource.data.keys().hasOnly(['active', 'hazard', 'level', 'nodeId', 'startedAt', 'until', 'by', 'source',
+             'model', 'judul', 'warga', 'petugas', 'alasan'])
+        && request.resource.data.active is bool
+        && request.resource.data.hazard in ['landslide', 'flood', 'weather', 'fire']
+        && request.resource.data.level in ['waspada', 'siaga', 'awas']
+        && request.resource.data.warga is list && request.resource.data.warga.size() <= 4
+        && request.resource.data.petugas is list && request.resource.data.petugas.size() <= 4;
+    }
+    // Titik kumpul evakuasi (Panduan warga): dibaca semua orang termasuk tanpa login; hanya admin yang mengatur.
+    match /assemblyPoints/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['name', 'note', 'lat', 'lng', 'updatedAt', 'updatedBy'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80
+        && request.resource.data.note is string && request.resource.data.note.size() <= 120
+        && request.resource.data.lat is number && request.resource.data.lat >= -90 && request.resource.data.lat <= 90
+        && request.resource.data.lng is number && request.resource.data.lng >= -180 && request.resource.data.lng <= 180;
+      allow delete: if isAdmin();
+    }
+    // Rekomendasi tindakan: dibaca semua orang (termasuk Panduan warga tanpa login); ditulis browser admin/operator
+    // (atau Cloud Function bila dipakai). Hanya field & format yang dikenal.
+    match /recommendations/{id} {
+      allow read: if true;
+      allow write: if isStaff()
+        && request.resource.data.keys().hasOnly(['id', 'key', 'levels', 'worst', 'reason', 'statusAt', 'source', 'model',
+             'judul', 'warga', 'petugas', 'alasan', 'error', 'at', 'pendingAt'])
+        && request.resource.data.source in ['ai', 'template', 'aman', 'pending']
+        && (!('warga' in request.resource.data) || (request.resource.data.warga is list && request.resource.data.warga.size() <= 4))
+        && (!('petugas' in request.resource.data) || (request.resource.data.petugas is list && request.resource.data.petugas.size() <= 4));
+    }
+    // Key AI (Gemini): bisa dibaca pengguna yang login (untuk memanggil AI). Warga tanpa login tidak.
+    // Hanya admin yang bisa mengisi, mengganti, atau menghapus.
+    match /secrets/{id} {
+      allow read: if isStaff();
+      allow create, update: if isAdmin() && request.resource.data.keys().hasOnly(['apiKeys'])
+        && request.resource.data.apiKeys is list && request.resource.data.apiKeys.size() <= 20;
+      allow delete: if isAdmin();
+    }
+    // Info AI tanpa rahasia (jumlah key, kuota harian, key yang diistirahatkan): pengguna login baca/tulis
+    // status kuota & pergantian key; hanya admin yang menulis keysInfo (siapa/kapan mengisi key).
+    match /aiState/{id} {
+      allow read: if isStaff();
+      allow write: if (isStaff() && (id == 'gemini' || id == 'quota')) || (isAdmin() && id == 'keysInfo');
+    }
 
     match /users/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin());

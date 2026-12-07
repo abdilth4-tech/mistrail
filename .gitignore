@@ -19,3 +19,9 @@ Thumbs.db
 
 # Katalog Lingui terkompilasi (antara; hasil akhirnya assets/js/i18n-catalogs.js)
 src/locales/*/messages.mjs
+
+# Cloud Functions: salinan modul (dibuat saat deploy) & secret lokal (API key Gemini) — jangan di-commit
+functions/lib/
+functions/.secret.local
+functions/.runtimeconfig.json
+*.local

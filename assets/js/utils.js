@@ -195,6 +195,53 @@ window.MT = window.MT || {};
       </article>`;
   }
 
+  // ---------- Rekomendasi tindakan (AI / templat) ----------
+  /**
+   * Pilih rekomendasi yang ditampilkan untuk kondisi `levels`.
+   * Rekomendasi AI dipakai hanya bila dibuat untuk situasi yang SAMA (key sama); selain itu templat dari Panduan warga.
+   * @param {object|null} levels  level per bahaya (null → pakai level di dokumen)
+   * @param {object|null} doc     recommendations/{ID}
+   * @param {object} [o]          { id, reason }
+   */
+  function recoView(levels, doc, o = {}) {
+    const R = MT.reco;
+    if (!R) return null;
+    const lv = levels || (doc && doc.levels) || null;
+    if (!lv) return null;
+    const key = R.key(lv);
+    if (!key) return { aman: true };
+    const worstLv = R.worst(lv);
+    if (doc && doc.source === 'ai' && doc.key === key) {
+      return { source: 'ai', worst: worstLv, judul: doc.judul, warga: doc.warga || [], petugas: doc.petugas || [], alasan: doc.alasan || '', at: doc.at, model: doc.model };
+    }
+    const tpl = R.template(lv, MT.store ? MT.store.guide() : MT.guideDefault, { id: o.id || (doc && doc.id) || '', reason: o.reason || (doc && doc.reason) || '' });
+    if (!tpl) return { aman: true };
+    const tr = (x) => t(x.id, x.values);
+    return { source: 'template', worst: worstLv, judul: tr(tpl.judul), warga: tpl.warga.map(tr), petugas: tpl.petugas.map(tr), alasan: tpl.alasan ? tr(tpl.alasan) : '', pending: !!doc && (doc.source === 'pending' || doc.key !== key) };
+  }
+  /** Kartu rekomendasi. audience: 'all' (petugas + warga) | 'warga'. */
+  function recoCard(v, audience = 'all', where = '') {
+    if (!v) return '';
+    if (v.aman) {
+      return `<article class="card reco-card reco-aman"><div class="reco-head"><span class="ico-box">${icon('check')}</span><div><b>${t('Rekomendasi')}</b><span class="faint">${t('Kondisi aman — tidak ada tindakan khusus.')}</span></div></div></article>`;
+    }
+    const L = LEVELS[v.worst] || LEVELS.normal;
+    const list = (arr) => `<ol class="reco-list">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
+    const col = (title, ic, arr) => `<div class="reco-col"><h4>${icon(ic)}${title}</h4>${list(arr)}</div>`;
+    const cols = audience === 'warga'
+      ? col(t('Yang harus Anda lakukan'), 'user', v.warga)
+      : col(t('Untuk warga'), 'user', v.warga) + col(t('Untuk petugas'), 'shield', v.petugas);
+    const src = v.source === 'ai'
+      ? `${icon('sparkle')}${t('Disusun AI · {time} WIB', { time: v.at ? time(v.at) : DASH })}${MT.i18n && MT.i18n.lang() !== 'id' ? ' · ' + t('teks AI dalam Bahasa Indonesia') : ''}`
+      : `${icon('book')}${v.pending ? t('Rekomendasi bawaan · rekomendasi AI sedang disiapkan') : t('Rekomendasi bawaan')}`;
+    return `<article class="card reco-card" style="--hz:${L.strong};--hz-bg:${L.bg};--hz-fg:${L.fg}">
+        <div class="reco-head"><span class="ico-box">${icon('sparkle')}</span><div><b>${t('Rekomendasi')}</b><span class="reco-title">${esc(v.judul)}</span></div>${badge(v.worst)}</div>
+        <div class="reco-cols${audience === 'warga' ? ' one' : ''}">${cols}</div>
+        ${v.alasan ? `<p class="reco-why"><b>${t('Alasan')}:</b> ${esc(v.alasan)}</p>` : ''}
+        <div class="reco-foot">${src}${where ? ' · ' + where : ''} · <a href="ai.html">${t('Cara kerja AI')}</a><br><span>${t('Saran otomatis — utamakan arahan petugas dan kondisi di lapangan.')}</span></div>
+      </article>`;
+  }
+
   // ---------- Kesiapsiagaan harian ----------
   /** Warna kesiapsiagaan memakai palet level: rendah → Normal, sedang → Waspada, tinggi → Siaga. */
   const READY_LV = { rendah: 'normal', sedang: 'waspada', tinggi: 'siaga' };
@@ -308,6 +355,6 @@ window.MT = window.MT || {};
     HAZARDS, HAZARD, LEVELS, LEVEL_ORDER, IDW_STEPS, NODE_TYPE, DASH,
     levelOf, levelRank, idwColor, levelRanges, thresholds,
     num, signed, isNil, time, date, dateShort, dateTime, dayTime, iso, toInput, fromInput, minutesAgo, ago, duration, wib,
-    nodeStatus, gatewayStatus, placementCheck, soilState, soilBadge, lsReasons, overall, overallCard, readyLevel, readyBadge, readyReasons, readyBody, esc, badge, virtualTag, alertNote, icon, $, $$, param, ls, toast, loadScript, hourly
+    nodeStatus, gatewayStatus, placementCheck, soilState, soilBadge, lsReasons, overall, overallCard, recoView, recoCard, readyLevel, readyBadge, readyReasons, readyBody, esc, badge, virtualTag, alertNote, icon, $, $$, param, ls, toast, loadScript, hourly
   };
 })(window.MT);
